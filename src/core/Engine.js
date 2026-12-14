@@ -134,16 +134,19 @@ export class Engine {
             this._unsubscribeSettings();
             this._unsubscribeSettings = null;
         }
+        // Scenes still use input, audio and shared assets while releasing their resources.
+        this.scenes?.destroy();
+        this.scenes = null;
+        this.input?.destroy();
         this.input = null;
-        this.assets.clear();
+        this.assets?.clear();
         this.assets = null;
         if (this.audio) {
             this.audio.destroy();
             this.audio = null;
         }
-        this.scenes.destroy();
-        this.scenes = null;
         this.renderStats?.delete();
+        this.renderStats = null;
         this.gl = null;
         console.log('Engine destroyed.');
     }

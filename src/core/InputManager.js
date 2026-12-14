@@ -89,6 +89,7 @@ export function getKeyDisplayName(code) {
 export class InputManager {
     constructor(canvas) {
         this.canvas = canvas;
+        this._listeners = [];
         this.keys = {};
         this._prevKeys = {};
         this._pressedKeys = new Set();
@@ -279,7 +280,7 @@ export class InputManager {
     }
 
     releasePointerLock() {
-        if (typeof document === 'undefined' || document.pointerLockElement !== this.canvas) return false;
+        if (!this.canvas || typeof document === 'undefined' || document.pointerLockElement !== this.canvas) return false;
         try {
             document.exitPointerLock();
             return true;
@@ -293,9 +294,9 @@ export class InputManager {
         if (typeof window === 'undefined') return;
 
         // A release outside this window may never produce a keyup/mouseup here.
-        window.addEventListener('blur', () => this.clearHeldInput());
+        this._listen(window, 'blur', () => this.clearHeldInput());
 
-        window.addEventListener('keydown', (e) => {
+        this._listen(window, 'keydown', (e) => {
             if (this._rebindCallback) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -333,7 +334,7 @@ export class InputManager {
             }
         }, { capture: true });
 
-        window.addEventListener('keyup', (e) => {
+        this._listen(window, 'keyup', (e) => {
             if (this.pointerLockEnabled && !this._isEditableTarget(e.target)) {
                 e.preventDefault();
             }
@@ -342,11 +343,11 @@ export class InputManager {
         }, { capture: true });
 
         if (this.canvas) {
-            this.canvas.addEventListener('contextmenu', (e) => {
+            this._listen(this.canvas, 'contextmenu', (e) => {
                 e.preventDefault();
             });
 
-            this.canvas.addEventListener('mousedown', (e) => {
+            this._listen(this.canvas, 'mousedown', (e) => {
                 if (this.pointerLockEnabled && !this.mouse.isLocked) {
                     if (e.preventDefault) e.preventDefault();
                     this.requestPointerLock();
@@ -357,11 +358,11 @@ export class InputManager {
                 this.mouse.lastY = e.clientY;
             });
 
-            window.addEventListener('mouseup', (e) => {
+            this._listen(window, 'mouseup', (e) => {
                 this.mouse.buttons[e.button] = false;
             });
 
-            window.addEventListener('mousemove', (e) => {
+            this._listen(window, 'mousemove', (e) => {
                 if (this.mouse.isLocked) {
                     this.mouse.deltaX += e.movementX;
                     this.mouse.deltaY += e.movementY;
@@ -373,17 +374,17 @@ export class InputManager {
                 }
             });
 
-            this.canvas.addEventListener('wheel', (e) => {
+            this._listen(this.canvas, 'wheel', (e) => {
                 if (this.pointerLockEnabled) e.preventDefault();
                 this.mouse.wheelDelta = Math.sign(e.deltaY);
             }, { passive: false });
         }
 
         if (typeof document !== 'undefined') {
-            document.addEventListener('visibilitychange', () => {
+            this._listen(document, 'visibilitychange', () => {
                 if (document.hidden) this.clearHeldInput();
             });
-            document.addEventListener('pointerlockchange', () => {
+            this._listen(document, 'pointerlockchange', () => {
                 const wasLocked = this.mouse.isLocked;
                 const isLocked = document.pointerLockElement === this.canvas;
                 this.mouse.isLocked = isLocked;
@@ -398,6 +399,25 @@ export class InputManager {
                 if (this.onPointerLockChange) this.onPointerLockChange(isLocked, wasLocked);
             });
         }
+    }
+
+    _listen(target, type, callback, options) {
+        target.addEventListener(type, callback, options);
+        this._listeners.push({ target, type, callback, options });
+    }
+
+    destroy() {
+        this.onPointerLockChange = null;
+        this.releasePointerLock();
+        for (const { target, type, callback, options } of this._listeners) {
+            target.removeEventListener(type, callback, options);
+        }
+        this._listeners.length = 0;
+        this._rebindCallback = null;
+        this.pointerLockEnabled = false;
+        this.clearHeldInput();
+        this.mouse.isLocked = false;
+        this.canvas = null;
     }
 
     _isEditableTarget(target) {

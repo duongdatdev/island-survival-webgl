@@ -38,9 +38,12 @@ test('Campaign tools preserve their equipped identity, use timed impact and draw
         assert.equal(view.beginAttack(id), true); assert.equal(view.update(profile.impactTime - 0.01, false), null);
         assert.deepEqual(view.update(0.02, false), { type: 'impact', weaponId: id });
         assert.equal(combat.resolveImpact(pending).damage, profile.damage); assert.equal(view.update(0.1, false), null);
-        let drawn = 0, deleted = 0; const model = { draw(shader, matrix, mode) { assert.equal(mode, 4); assert.ok(matrix); drawn++; }, delete() { deleted++; } };
+        let drawn = 0, deleted = 0; const model = { drawables: [], draw(shader, matrix, mode) { assert.equal(mode, 4); assert.ok(matrix); drawn++; }, delete() { deleted++; } };
         view.load({ models: { 'campaign:survival_tool-axe-upgraded': model, 'campaign:survival_tool-pickaxe': model, 'campaign:survival_tool-pickaxe-upgraded': model } });
-        view._axeMatrix = new Float32Array(16); view._drawEquippedWeapon({}, 4, 0, 0, view._getWeaponPose());
+        view._axeMatrix = new Float32Array(16); view._weaponMatrix = new Float32Array(16);
+        const motion = view.getMotion();
+        view._toolTransform(view._axeMatrix, motion.right.position, motion.tool.rotation);
+        view._drawMotionTool({ setUniformMatrix4fv() {} }, 4, motion, motion.right.position);
         assert.equal(drawn, 1); view.delete(); assert.equal(deleted, 0);
     }
 });

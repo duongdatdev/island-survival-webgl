@@ -134,7 +134,8 @@ export class ResourceManager {
 
         this._updatePickupHint(this.nearestPickable, inputManager);
 
-        if (this.nearestPickable && inputManager && (inputManager.isActionPressed('interact') || inputManager.isKeyPressed('KeyE'))) {
+        if (this.nearestPickable && inputManager?.isActionPressed('interact')) {
+            inputManager.consumeAction('interact');
             this._pickupResource(this.nearestPickable, inventory);
         }
 

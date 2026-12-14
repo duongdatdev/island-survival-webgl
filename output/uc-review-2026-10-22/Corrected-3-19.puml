@@ -1,0 +1,57 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 1
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+skinparam maxMessageSize 225
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Người chơi" as P
+participant "ui :\nCampaignUI" as UI
+participant "ending :\nCampaignEndings" as E
+participant "save :\nGameSaveController" as S
+participant "repository :\nWorldRepository" as R
+note over P,R : Thử thách đã có kết quả; người chơi chọn về căn cứ\nhoặc thử lại. Kết quả chưa tự động xác nhận hoàn tất tuyến.
+P -> UI : Trở về / thử lại
+UI -> E : returnToBase(retry) [await]
+activate E
+E -> R : loadWorld(id, 'checkpoint') [await]
+R --> E : checkpoint / null / lỗi
+alt Không đọc được checkpoint
+ E -> UI : report(lỗi); giữ phiên hiện tại
+else Đọc được checkpoint
+ E -> S : apply(checkpoint)
+ E -> E : controller.restore(...); giữ thời gian chơi,\nkhôi phục căn cứ và các tuyến đã đạt
+ opt attempt.status == completed
+  E -> E : Phát endingCompleted,\npendingRoute = attempt.route
+ end
+ E -> E : challenge.state = null
+ E -> S : save(false) [await]
+ S -> R : saveWorld(id, snapshot, {completedRoute})
+ R --> S : true / false
+ alt Ghi thành công
+  opt Có completedRoute
+   S -> E : onCommitted(completedRoute)
+   E -> E : Xác nhận completedRoutes,\nmở thành tựu
+  end
+  S --> E : true
+  E -> UI : close()
+  opt retry == true
+   E -> E : start(attempt.route)\n[thực hiện lại Hình 3.18]
+  end
+ else Ghi thất bại
+  S --> E : false
+  E -> UI : open('ending-save-error'); report(lỗi)
+ end
+end
+deactivate E
+@enduml

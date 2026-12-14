@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 5
+|Người chơi|
+start
+:Chọn thoát đảo hoặc tuyến kết thúc;
+|Hệ thống Game|
+if (Chế độ Campaign?) then ([Có])
+ :Kiểm tra chương, tọa độ,\nthiết bị tuyến và vật tư;
+ if (Đủ điều kiện?) then ([Có])
+  :Thử lưu checkpoint;
+  if (Lưu checkpoint thành công?) then ([Có])
+   :Chụp túi và giao dịch trừ vật tư;
+   if (Trừ thành công?) then ([Có])
+    :Khởi tạo thử thách,\ngiữ mô phỏng chờ, lưu chuyến đi;
+    if (Lưu chuyến đi thành công?) then ([Có])
+     :Cho phép chơi thử thách,\nkết quả xử lý theo Hình 3.19;
+    else ([Không])
+     :Hoàn vật tư, hủy thử thách,\nbáo lỗi ghi;
+    endif
+   else ([Không])
+    :Báo vật tư đã thay đổi;
+   endif
+  else ([Không])
+   :Dừng, báo lỗi; giữ vật tư;
+  endif
+ else ([Không])
+  :Hiện điều kiện còn thiếu;
+ endif
+else ([Classic])
+ :Kiểm tra bè và phạm vi,\nđủ điều kiện thì chạy cảnh rời đảo,\nngược lại tiếp tục chuẩn bị;
+endif
+stop
+@enduml

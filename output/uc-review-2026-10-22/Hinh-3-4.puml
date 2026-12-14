@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+left to right direction
+actor "Người chơi" as P
+rectangle "Campaign · Sinh tồn và căn cứ" {
+usecase "UC08 · Xây dựng công trình\nvà căn cứ" as U0
+usecase "UC17 · Vận hành trạm sản xuất" as U1
+usecase "UC18 · Quản lý rương lưu trữ" as U2
+usecase "UC20 · Trồng và thu hoạch cây" as U3
+usecase "UC21 · Ngủ qua đêm" as U4
+usecase "UC22 · Hồi sinh và thu hồi túi đồ" as U5
+}
+P -- U0
+P -- U1
+P -- U2
+P -- U3
+P -- U4
+P -- U5
+@enduml

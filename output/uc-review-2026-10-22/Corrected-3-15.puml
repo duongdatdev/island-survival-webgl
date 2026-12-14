@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 1
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+skinparam maxMessageSize 225
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Người chơi" as P
+participant "scene :\nGameScene" as G
+participant "ItemContainer.js\n«module»" as T
+participant "inventory :\nInventory" as I
+participant "chest :\nWorldResource" as C
+note over P,C : Classic: rương gần nhất đã được phát hiện.\nInteractionController chuyển thao tác mở rương tới scene.
+P -> G : Mở rương\n[qua InteractionController]
+activate G
+G -> G : _openTreasureChest(chest)\nkiểm tra chưa thu; xác định rewards
+G -> T : transactCraft([inventory], {}, rewards)
+activate T
+T -> I : snapshot()
+I --> T : slots trước giao dịch
+loop Từng phần thưởng; dừng nếu thêm thất bại
+ T -> I : addItem(id, count)
+ I --> T : true / false
+end
+alt Không nhận đủ toàn bộ
+ T -> T : Khôi phục slots từ snapshot
+else Nhận toàn bộ thành công
+ T -> I : _notify() [nếu slots thay đổi]
+end
+T --> G : success
+deactivate T
+alt success == true
+ G -> C : collect()
+ G -> G : Mở blueprint nếu có,\ntăng chestsOpened; cập nhật giao diện
+else success == false
+ G -> G : _showNotification(túi thiếu chỗ)
+end
+deactivate G
+@enduml

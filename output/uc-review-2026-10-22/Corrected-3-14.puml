@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 1
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+skinparam maxMessageSize 225
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Người chơi" as P
+participant "menu :\nMainMenuScene" as M
+participant "repository :\nWorldRepository" as R
+database "IndexedDB" as DB
+P -> M : Nhập cấu hình và tạo thế giới
+M -> R : createWorld(config)
+activate R
+R -> R : Kiểm tra cấu hình và tên trùng
+alt Cấu hình không hợp lệ
+ R --> M : {ok:false, error}
+else Cấu hình hợp lệ
+ R -> DB : Giao dịch ghi metadata thế giới\n[qua _writeInitial() của repository]
+ DB --> R : complete / error
+ R --> M : {ok:true, world} hoặc lỗi ghi
+end
+deactivate R
+M -> M : Cập nhật danh sách / báo lỗi
+P -> M : Chọn thế giới và bắt đầu
+M -> R : getWorld(id), loadWorld(id)
+activate R
+loop Lần lượt latest, previous, checkpoint\nkhi chưa tìm thấy snapshot hợp lệ
+ R -> DB : Đọc snapshot theo khóa id:slot\n[qua _read() của repository]
+ DB --> R : record / không có
+ R -> R : Giải mã; kiểm tra seed, mode, version
+end
+R --> M : snapshot / null / lỗi
+deactivate R
+alt Thế giới mở được
+ M -> R : prepareWorld(id)
+ R --> M : world
+ M -> M : Sinh thế giới; gán pendingLoad,\n_enterGame()
+else Không còn bản lưu hợp lệ
+ M -> M : Hiện lỗi; giữ dữ liệu gốc
+end
+note over M,R : Thế giới mới có thể trả null snapshot.\nĐổi tên và xóa là các kịch bản riêng của UC01.
+@enduml

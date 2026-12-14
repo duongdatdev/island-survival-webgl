@@ -1,0 +1,18 @@
+{
+  "author": "Kenney",
+  "pack": "Animated Characters Survivors",
+  "version": "1.1",
+  "source": "https://kenney.nl/assets/animated-characters-survivors",
+  "download": "https://kenney.nl/media/pages/assets/animated-characters-survivors/27b16052a7-1774772958/kenney_animated-characters-survivors.zip",
+  "archiveSHA256": "fdadced07a0454c9b7f0b46507be6144a072b4d03b4ffa37f225893c76c62845",
+  "license": "CC0-1.0",
+  "skin": "survivorMaleB",
+  "runtime": [
+    "survivor-male-b.glb",
+    "arm-right.glb",
+    "arm-left.glb",
+    "License.txt"
+  ],
+  "bodyHeightMetres": 1.8,
+  "animation": "Unmodified source idle hand pose; original FBX arm geometry; fixed-length elbow IK; hand follows forearm without independent wrist bending."
+}

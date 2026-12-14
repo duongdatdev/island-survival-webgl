@@ -1,5 +1,6 @@
 import { getSleepPlan, sleepUntilDawn } from './SleepSystem.js';
 import { ParticleSystem } from './ParticleSystem.js';
+import { transactCraft } from './ItemContainer.js';
 
 const RAW_FOODS = ['raw_fish', 'raw_crab_meat', 'raw_seagull_meat', 'raw_boar_meat', 'coconut'];
 
@@ -31,12 +32,13 @@ export class InteractionController {
             // Keep cooking/collection available whenever sleeping is unavailable.
             if (plan.allowed) return;
         }
-        const campfirePrompt = this._updateCampfire(interactKey);
-        const waterPrompt = this._updateWaterCollector(interactKey);
-        const raft = this._updateRaft(interactKey);
+        // Resolve actions in the same priority order used by the visible prompt.
         const showWaterfallPrompt = this._updateWaterfall();
         const showFishingPrompt = this._updateFishing();
         const showChestPrompt = this._updateTreasureChest();
+        const campfirePrompt = this._updateCampfire(interactKey);
+        const waterPrompt = this._updateWaterCollector(interactKey);
+        const raft = this._updateRaft(interactKey);
 
         this._updatePickups(deltaTime);
         this._renderPrompt({
@@ -69,8 +71,10 @@ export class InteractionController {
             scene.engine.input.consumeAction('interact');
             const food = RAW_FOODS.find(id => scene.inventory.hasItem(id));
             if (food) {
-                scene.inventory.removeItem(food, 1);
-                scene.inventory.addItem('cooked_meal', 1);
+                if (!transactCraft([scene.inventory], { [food]: 1 }, { id: 'cooked_meal', count: 1 })) {
+                    scene._showNotification('Túi đồ không đủ chỗ nhận thức ăn chín.');
+                    return `<span class="hint-key">${interactKey}</span> Nấu thức ăn 🔥 · Cần chỗ trong túi`;
+                }
                 scene.stats.mealsCooked++;
                 scene.firstPersonViewModel?.playAction('cook');
                 scene._showNotification('🔥 Đã nấu: 🍖 Thức Ăn Chín!');
@@ -106,9 +110,10 @@ export class InteractionController {
 
         if (stored > 0 && scene.engine.input.isKeyPressed('interact')) {
             scene.engine.input.consumeAction('interact');
-            if (scene.waterCollector.collectWater()) {
+            if (!scene.inventory.addItem('fresh_water', 1)) {
+                scene._showNotification('Túi đồ không đủ chỗ nhận nước. Nước vẫn được giữ trong bình.');
+            } else if (scene.waterCollector.collectWater()) {
                 scene.firstPersonViewModel?.playAction('pickup');
-                scene.inventory.addItem('fresh_water', 1);
                 scene._showNotification('💧 Đã lấy: Nước Ngọt!');
                 scene.engine.audio.playDrink();
             }
@@ -194,8 +199,7 @@ export class InteractionController {
         if (!chest || chest.resourceId !== 'treasure_chest') return false;
         if (scene.engine.input.isKeyPressed('interact')) {
             scene.engine.input.consumeAction('interact');
-            scene._openTreasureChest(chest);
-            scene.firstPersonViewModel?.playAction('pickup');
+            if (scene._openTreasureChest(chest)) scene.firstPersonViewModel?.playAction('pickup');
         }
         return true;
     }
@@ -233,13 +237,16 @@ export class InteractionController {
     _renderPrompt(prompts) {
         const hint = this.scene._domCache.pickupHint;
         if (!hint) return;
+        const structurePrompts = [prompts.campfirePrompt, prompts.waterPrompt, prompts.raftPrompt];
+        const actionPrompt = structurePrompts.find(prompt => prompt?.includes('hint-key'));
+        const hasPickup = this.scene.resourceManager.nearestPickable || this.scene.debrisManager.nearestPickable;
         const text = prompts.showWaterfallPrompt
             ? `<span class="hint-key">${prompts.interactKey}</span> Uống nước thác ngọt mát 💧`
             : prompts.showFishingPrompt
                 ? `<span class="hint-key">${prompts.interactKey}</span> Thả cần câu cá 🎣`
                 : prompts.showChestPrompt
                     ? `<span class="hint-key">${prompts.interactKey}</span> Mở Rương Kho Báu 📦`
-                    : prompts.campfirePrompt || prompts.waterPrompt || prompts.raftPrompt;
+                    : actionPrompt || (!hasPickup && structurePrompts.find(Boolean));
         if (!text) return;
         hint.innerHTML = text;
         hint.classList.remove('hidden');

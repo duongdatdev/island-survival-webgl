@@ -23,10 +23,16 @@ const CHARACTER_FILES = [
 ];
 
 export class CharacterRegistry {
+    static DEFAULT_ID = 'kenney_survivor_male_b';
+    static SURVIVOR_PATH = 'assets/characters/kenney-survivors/';
     static BASE_PATH = 'assets/Ultimate Animated Character Pack - Nov 2019/OBJ/';
 
     static createAll() {
-        return CHARACTER_FILES.map(filename => {
+        return [new CharacterDefinition({
+            id: CharacterRegistry.DEFAULT_ID,
+            displayName: 'Survivor Male B — Kenney',
+            model: CharacterRegistry.SURVIVOR_PATH + 'survivor-male-b.glb',
+        }), ...CHARACTER_FILES.map(filename => {
             const id = filename.replace('.obj', '').toLowerCase();
             const displayName = filename.replace('.obj', '').replace(/_/g, ' ');
             return new CharacterDefinition({
@@ -38,7 +44,7 @@ export class CharacterRegistry {
                 rotation: [0, 0, 0],
                 offset: [0, 0, 0],
             });
-        });
+        })];
     }
 
     static get(id) {

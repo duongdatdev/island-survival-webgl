@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam maxMessageSize 180
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+actor "Người chơi" as P
+participant "Điều phối kết thúc" as E
+participant "WorldRepository" as R
+participant "Cảnh / thử thách" as C
+P -> E : Chọn rời đảo / tuyến cứu hộ
+E -> E : Kiểm tra điều kiện theo chế độ và tuyến
+alt Thiếu điều kiện
+E --> P : Hiện yêu cầu còn thiếu
+else Classic đủ điều kiện
+E -> C : Bắt đầu cảnh bè rời đảo
+C --> E : Cảnh chuyển tiếp hoàn tất
+E -> R : Ghi trạng thái hoàn thành
+E --> P : Hiện chiến thắng và thành tựu
+else Campaign đủ điều kiện
+E -> R : Lưu checkpoint trước khởi hành
+alt Ghi checkpoint thành công
+R --> E : Đã commit
+E -> C : Bắt đầu thử thách thời gian thực
+P -> C : Điều khiển bè / cứu hộ
+C --> E : Kết quả thử thách
+alt Thành công
+E -> R : Lưu tuyến hoàn tất
+R --> E : Kết quả commit
+E --> P : Kết quả; trở lại thế giới nếu muốn
+else Thất bại
+E --> P : Cho phép thử lại từ checkpoint
+end
+else Ghi thất bại
+R --> E : Lỗi lưu
+E --> P : Dừng khởi hành; cho phép thử lại
+end
+end
+@enduml

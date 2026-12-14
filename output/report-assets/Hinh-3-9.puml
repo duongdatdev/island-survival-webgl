@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam maxMessageSize 180
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+actor "Người chơi" as P
+participant "MenuUI" as UI
+participant "WorldRepository" as R
+database "IndexedDB" as DB
+P -> UI : Tạo / chọn thế giới
+UI -> R : createWorld / loadWorld
+R -> DB : Đọc metadata và snapshot
+DB --> R : Dữ liệu worlds / snapshots
+R -> R : Kiểm tra snapshot, mode, generatorVersion
+alt Dữ liệu hợp lệ
+R --> UI : Thế giới và snapshot đã kiểm tra
+UI --> P : Bắt đầu hoặc tiếp tục chơi
+else Snapshot lỗi
+R -> DB : Tìm previous / checkpoint hợp lệ
+R --> UI : Kết quả phục hồi hoặc cảnh báo
+UI --> P : Chọn phương án phục hồi
+end
+note over R,DB : Bản Classic cũ được chuyển từ localStorage;\nkhông ghi đè dữ liệu chưa xác minh.
+@enduml

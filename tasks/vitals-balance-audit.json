@@ -1,0 +1,1218 @@
+{
+  "seedCount": 24,
+  "method": "4 m dry-land grid; 1 m terrain samples on graded trails. Excludes props, interiors, search and combat. Water routes follow the trail graph; offshore wreck is excluded.",
+  "ranges": {
+    "radius": {
+      "min": 260.8334641624242,
+      "max": 278.10193811077625
+    },
+    "dryAreaSquareMeters": {
+      "min": 196160,
+      "max": 223856
+    },
+    "spawnToWaterMeters": {
+      "min": 93.26219450458574,
+      "max": 98.52419036565873
+    },
+    "farthestLandPOIToWaterTrailMeters": {
+      "min": 497.6623024256967,
+      "max": 530.1298495598119
+    },
+    "farthestLandPOIToWaterWalkingSeconds": {
+      "min": 155.5194695080302,
+      "max": 165.6655779874412
+    },
+    "completeTrailNetworkMeters": {
+      "min": 1104.5810638574824,
+      "max": 1175.0950079424028
+    },
+    "wreckDepthMeters": {
+      "min": 10.066900161760133,
+      "max": 10.51607286046089
+    }
+  },
+  "baselineExposure": {
+    "nightRain": {
+      "coldAt": 180,
+      "freezingAt": 225,
+      "damageOverTenMinutes": 123.79629661875036
+    },
+    "dayWater": {
+      "coldAt": 137,
+      "freezingAt": 181,
+      "damageOverTenMinutes": 139.02778750000132
+    },
+    "nightWater": {
+      "coldAt": 116,
+      "freezingAt": 154,
+      "damageOverTenMinutes": 149.74055599999684
+    },
+    "dryNight": {
+      "coldAt": null,
+      "freezingAt": null,
+      "damageOverTenMinutes": 0
+    }
+  },
+  "campaignExposure": {
+    "nightRain": {
+      "coldAt": 235,
+      "freezingAt": 297,
+      "damageOverTenMinutes": 67.96874906249761
+    },
+    "dayWater": {
+      "coldAt": 191,
+      "freezingAt": 253,
+      "damageOverTenMinutes": 78.98437499999436
+    },
+    "nightWater": {
+      "coldAt": 161,
+      "freezingAt": 213,
+      "damageOverTenMinutes": 90.19736499999637
+    },
+    "dryNight": {
+      "coldAt": null,
+      "freezingAt": null,
+      "damageOverTenMinutes": 0
+    }
+  },
+  "currentMetabolism": {
+    "hungerMinutes": 30,
+    "thirstMinutes": 20
+  },
+  "historicalTraversal": {
+    "source": "tasks/island-traversal.json",
+    "warning": "Historical traversal with full vitals/protection; not a balance acceptance test.",
+    "walkedMeters": 1028.6600741239022,
+    "playSeconds": 321.9349999999583
+  },
+  "samples": [
+    {
+      "seed": "vitals-audit-0",
+      "radius": 269.49823478702456,
+      "dryAreaSquareMeters": 209728,
+      "spawnToWaterMeters": 95.83510704071512,
+      "farthestLandPOIToWaterTrailMeters": 513.7088056026423,
+      "farthestLandPOIToWaterWalkingSeconds": 160.53400175082572,
+      "completeTrailNetworkMeters": 1139.9404159573796,
+      "wreckDepthMeters": 10.291790586445897,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 99.9655088369949
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 168.20415187416492
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 153.1244982197021
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 204.93745142387536
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 132.63053017656526
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 180.12918204930557
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 200.9490933767715
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-1",
+      "radius": 265.6259069638327,
+      "dryAreaSquareMeters": 203568,
+      "spawnToWaterMeters": 94.43563442496368,
+      "farthestLandPOIToWaterTrailMeters": 506.32300069500576,
+      "farthestLandPOIToWaterWalkingSeconds": 158.22593771718928,
+      "completeTrailNetworkMeters": 1123.4055345660615,
+      "wreckDepthMeters": 10.191163184678567,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 98.50667912470033
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 165.76160644472074
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 150.94519468911346
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 201.86905361252124
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 130.6586145880874
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 177.65935587049432
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 198.00503023642403
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-2",
+      "radius": 261.80798349902034,
+      "dryAreaSquareMeters": 197552,
+      "spawnToWaterMeters": 93.45996172836348,
+      "farthestLandPOIToWaterTrailMeters": 499.1966989106634,
+      "farthestLandPOIToWaterWalkingSeconds": 155.9989684095823,
+      "completeTrailNetworkMeters": 1108.3295303363273,
+      "wreckDepthMeters": 10.092143713784886,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 97.47264307823013
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 163.06914207216573
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 149.2102929992158
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 199.38075327605222
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 128.79847411686677
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 175.11276456808912
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 195.28546022570748
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-3",
+      "radius": 268.93206124193966,
+      "dryAreaSquareMeters": 208944,
+      "spawnToWaterMeters": 95.71829386580268,
+      "farthestLandPOIToWaterTrailMeters": 512.6305474848948,
+      "farthestLandPOIToWaterWalkingSeconds": 160.1970460890296,
+      "completeTrailNetworkMeters": 1137.351570319404,
+      "wreckDepthMeters": 10.277065507337738,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 99.84005090601157
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 167.6359820431605
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 152.8635436246677
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 204.3814462606694
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 132.40637074097748
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 179.74717983326101
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 200.47699691065628
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-4",
+      "radius": 264.34977172873914,
+      "dryAreaSquareMeters": 201824,
+      "spawnToWaterMeters": 94.3980456907915,
+      "farthestLandPOIToWaterTrailMeters": 504.08388775056574,
+      "farthestLandPOIToWaterWalkingSeconds": 157.5262149220518,
+      "completeTrailNetworkMeters": 1118.7523644776375,
+      "wreckDepthMeters": 10.158044567127348,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 98.44969581185552
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 164.90817005327926
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 150.2351522432136
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 201.07545861872333
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 129.96827889348413
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 176.85626896979255
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 197.25933988728903
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-5",
+      "radius": 270.53309814073145,
+      "dryAreaSquareMeters": 211504,
+      "spawnToWaterMeters": 95.75118813145981,
+      "farthestLandPOIToWaterTrailMeters": 515.401510574549,
+      "farthestLandPOIToWaterWalkingSeconds": 161.06297205454655,
+      "completeTrailNetworkMeters": 1143.4068017393129,
+      "wreckDepthMeters": 10.318716271260692,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 99.89726997259876
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 168.57859073435984
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 153.8768986693686
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 205.6525317884367
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 133.1926927740602
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 180.7307447228362
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 201.47807307765257
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-6",
+      "radius": 270.8985201874748,
+      "dryAreaSquareMeters": 212208,
+      "spawnToWaterMeters": 96.17707150415828,
+      "farthestLandPOIToWaterTrailMeters": 516.2729824597266,
+      "farthestLandPOIToWaterWalkingSeconds": 161.33530701866454,
+      "completeTrailNetworkMeters": 1145.3669829952555,
+      "wreckDepthMeters": 10.3282273974017,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 100.32887137501766
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 168.86360594226383
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 153.9974034199281
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 205.90411979831933
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 133.23375611116984
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 181.1243118517041
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 201.91491449685253
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-7",
+      "radius": 265.3275940660387,
+      "dryAreaSquareMeters": 203232,
+      "spawnToWaterMeters": 94.38635433808389,
+      "farthestLandPOIToWaterTrailMeters": 505.7771588991748,
+      "farthestLandPOIToWaterWalkingSeconds": 158.05536215599213,
+      "completeTrailNetworkMeters": 1122.4912477618896,
+      "wreckDepthMeters": 10.183419354560051,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 98.45284947063199
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 165.27464033078988
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 151.0778913351111
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 201.9087077261818
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 130.5761189368144
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 177.37963283205093
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 197.8214071303095
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-8",
+      "radius": 278.10193811077625,
+      "dryAreaSquareMeters": 223856,
+      "spawnToWaterMeters": 98.10957047667074,
+      "farthestLandPOIToWaterTrailMeters": 530.1298495598119,
+      "farthestLandPOIToWaterWalkingSeconds": 165.6655779874412,
+      "completeTrailNetworkMeters": 1175.0950079424028,
+      "wreckDepthMeters": 10.51607286046089,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 102.37151894936117
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 173.4237268538993
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 158.01954156677405
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 211.15037101255646
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 137.3133181559316
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 185.71810562234177
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 207.09842578153854
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-9",
+      "radius": 274.9579944368452,
+      "dryAreaSquareMeters": 218864,
+      "spawnToWaterMeters": 97.9765694484861,
+      "farthestLandPOIToWaterTrailMeters": 524.0583702112049,
+      "farthestLandPOIToWaterWalkingSeconds": 163.76824069100152,
+      "completeTrailNetworkMeters": 1162.74910943834,
+      "wreckDepthMeters": 10.434004140500289,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 102.19073494853002
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 171.47890374454977
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 156.17859995277087
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 208.8425005812844
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 135.34142504031107
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 183.71971630524106
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 204.99722886565274
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-10",
+      "radius": 268.1878524692729,
+      "dryAreaSquareMeters": 207760,
+      "spawnToWaterMeters": 95.87894454824,
+      "farthestLandPOIToWaterTrailMeters": 511.43493594892107,
+      "farthestLandPOIToWaterWalkingSeconds": 159.82341748403783,
+      "completeTrailNetworkMeters": 1134.7922183805606,
+      "wreckDepthMeters": 10.257716493557611,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 99.98946015471617
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 167.1265501124524
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 152.41042720099307
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 203.83084496347792
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 132.0902325096304
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 179.2504838227346
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 200.09421961655607
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-11",
+      "radius": 277.0651296712458,
+      "dryAreaSquareMeters": 222256,
+      "spawnToWaterMeters": 97.82176701086576,
+      "farthestLandPOIToWaterTrailMeters": 527.696215340406,
+      "farthestLandPOIToWaterWalkingSeconds": 164.90506729387684,
+      "completeTrailNetworkMeters": 1170.5633637982191,
+      "wreckDepthMeters": 10.488994064268462,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 102.06785852113639
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 172.8914932320593
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 157.3855221116045
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 210.522274593013
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 136.29462724245096
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 185.06731616904725
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 206.33427192890778
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-12",
+      "radius": 266.12199754919857,
+      "dryAreaSquareMeters": 204416,
+      "spawnToWaterMeters": 94.68225639241555,
+      "farthestLandPOIToWaterTrailMeters": 507.3594578595503,
+      "farthestLandPOIToWaterWalkingSeconds": 158.54983058110946,
+      "completeTrailNetworkMeters": 1125.760407189692,
+      "wreckDepthMeters": 10.204043682428644,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 98.76093198592355
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 165.8337095500624
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 151.3796296129171
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 202.4266781812385
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 131.0374000291374
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 177.8723323566815
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 198.44972547373138
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-13",
+      "radius": 277.8613811638206,
+      "dryAreaSquareMeters": 223424,
+      "spawnToWaterMeters": 98.52419036565873,
+      "farthestLandPOIToWaterTrailMeters": 529.2493014757465,
+      "farthestLandPOIToWaterWalkingSeconds": 165.39040671117078,
+      "completeTrailNetworkMeters": 1174.1200542375284,
+      "wreckDepthMeters": 10.509788881715656,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 102.78266122593584
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 173.1759550121585
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 157.83776451952377
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 211.07437200416376
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 136.77867225713064
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 185.53473205205378
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 206.93589716656206
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-14",
+      "radius": 277.57153445854783,
+      "dryAreaSquareMeters": 223008,
+      "spawnToWaterMeters": 98.18549100113592,
+      "farthestLandPOIToWaterTrailMeters": 528.7452163437556,
+      "farthestLandPOIToWaterWalkingSeconds": 165.23288010742363,
+      "completeTrailNetworkMeters": 1172.6840184295982,
+      "wreckDepthMeters": 10.502218323230766,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 102.43942554037157
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 172.9384370064298
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 157.71332139019512
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 210.84761814884604
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 136.75784498947476
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 185.32683969784546
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 206.6605316564354
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-15",
+      "radius": 275.4559035971761,
+      "dryAreaSquareMeters": 219568,
+      "spawnToWaterMeters": 97.66234526750804,
+      "farthestLandPOIToWaterTrailMeters": 524.8282049200777,
+      "farthestLandPOIToWaterWalkingSeconds": 164.00881403752427,
+      "completeTrailNetworkMeters": 1164.085870450849,
+      "wreckDepthMeters": 10.446992861873674,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 101.88393835222408
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 171.65958293963612
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 156.50365182811365
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 209.21049241079726
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 135.63781731270012
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 183.99151839094688
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 205.19886921643072
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-16",
+      "radius": 273.59489634167403,
+      "dryAreaSquareMeters": 216496,
+      "spawnToWaterMeters": 97.08092744932064,
+      "farthestLandPOIToWaterTrailMeters": 521.1328049277504,
+      "farthestLandPOIToWaterWalkingSeconds": 162.854001539922,
+      "completeTrailNetworkMeters": 1156.5722542127696,
+      "wreckDepthMeters": 10.398462191208955,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 101.2740303024508
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 170.7637096563024
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 155.41574109342687
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 207.98596823283907
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 134.42739077923528
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 182.85643367201496
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 203.84898047650017
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-17",
+      "radius": 261.0787547612563,
+      "dryAreaSquareMeters": 196464,
+      "spawnToWaterMeters": 93.38531186268595,
+      "farthestLandPOIToWaterTrailMeters": 498.271785036717,
+      "farthestLandPOIToWaterWalkingSeconds": 155.70993282397404,
+      "completeTrailNetworkMeters": 1105.5909683554878,
+      "wreckDepthMeters": 10.073252878628411,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 97.38688868392185
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 162.76719992421815
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 148.54807279336862
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 198.61702191726215
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 128.74565706500448
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 174.61264118351605
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 194.9134867881965
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-18",
+      "radius": 268.5275755962357,
+      "dryAreaSquareMeters": 208368,
+      "spawnToWaterMeters": 95.14908328485586,
+      "farthestLandPOIToWaterTrailMeters": 511.67240005492226,
+      "farthestLandPOIToWaterWalkingSeconds": 159.8976250171632,
+      "completeTrailNetworkMeters": 1135.1719480685008,
+      "wreckDepthMeters": 10.266548201033492,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 99.26447288344332
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 167.67450820472368
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 152.54700595879947
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 204.01356096661212
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 132.26643405712812
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 179.39522917652758
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 200.01073682126662
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-19",
+      "radius": 277.4471964268014,
+      "dryAreaSquareMeters": 222816,
+      "spawnToWaterMeters": 98.2865556315071,
+      "farthestLandPOIToWaterTrailMeters": 528.4937931472911,
+      "farthestLandPOIToWaterWalkingSeconds": 165.15431035852845,
+      "completeTrailNetworkMeters": 1172.4866292327529,
+      "wreckDepthMeters": 10.498971050160495,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 102.53864338575704
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 172.90907180268815
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 157.63238417743025
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 210.91273671958658
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 136.4201662382546
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 185.3310585008875
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 206.74256840814888
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-20",
+      "radius": 260.8334641624242,
+      "dryAreaSquareMeters": 196160,
+      "spawnToWaterMeters": 93.26219450458574,
+      "farthestLandPOIToWaterTrailMeters": 497.6623024256967,
+      "farthestLandPOIToWaterWalkingSeconds": 155.5194695080302,
+      "completeTrailNetworkMeters": 1104.5810638574824,
+      "wreckDepthMeters": 10.066900161760133,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 97.25999830518762
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 162.55158850827334
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 148.50159606418228
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 198.6055785541424
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 128.34096013568058
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 174.56376066213411
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 194.757581627882
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-21",
+      "radius": 274.21325750183314,
+      "dryAreaSquareMeters": 217600,
+      "spawnToWaterMeters": 97.59596379139727,
+      "farthestLandPOIToWaterTrailMeters": 522.4817504695841,
+      "farthestLandPOIToWaterWalkingSeconds": 163.275547021745,
+      "completeTrailNetworkMeters": 1159.1723701427065,
+      "wreckDepthMeters": 10.414582574414812,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 101.7986602920386
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 170.84237766238928
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 155.77182119900138
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 208.27776051969323
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 134.99239490765632
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 183.14383472561107
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 204.34552083631675
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-22",
+      "radius": 266.5581340761855,
+      "dryAreaSquareMeters": 205200,
+      "spawnToWaterMeters": 94.8385067886702,
+      "farthestLandPOIToWaterTrailMeters": 508.16437973861474,
+      "farthestLandPOIToWaterWalkingSeconds": 158.8013686683171,
+      "completeTrailNetworkMeters": 1127.788705800789,
+      "wreckDepthMeters": 10.215370219608012,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 98.92386854697239
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 166.26604108127563
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 151.5853602205647
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 202.84905621336165
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 131.14862556125348
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 178.23037994868156
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 198.78537422867973
+        }
+      ]
+    },
+    {
+      "seed": "vitals-audit-23",
+      "radius": 268.5497546149418,
+      "dryAreaSquareMeters": 208416,
+      "spawnToWaterMeters": 95.46291167362267,
+      "farthestLandPOIToWaterTrailMeters": 511.85323840751505,
+      "farthestLandPOIToWaterWalkingSeconds": 159.95413700234843,
+      "completeTrailNetworkMeters": 1135.537022891945,
+      "wreckDepthMeters": 10.267124836964669,
+      "edges": [
+        {
+          "a": "wreck_beach",
+          "b": "waterfall",
+          "meters": 99.57876225362666
+        },
+        {
+          "a": "waterfall",
+          "b": "abandoned_camp",
+          "meters": 167.2096849206904
+        },
+        {
+          "a": "abandoned_camp",
+          "b": "mine",
+          "meters": 152.73873361556252
+        },
+        {
+          "a": "mine",
+          "b": "weather_station",
+          "meters": 204.1566036945504
+        },
+        {
+          "a": "weather_station",
+          "b": "signal_tower",
+          "meters": 132.21641748083937
+        },
+        {
+          "a": "signal_tower",
+          "b": "coastal_depot",
+          "meters": 179.4344850793759
+        },
+        {
+          "a": "coastal_depot",
+          "b": "waterfall",
+          "meters": 200.20233584729982
+        }
+      ]
+    }
+  ]
+}

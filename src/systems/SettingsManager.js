@@ -85,6 +85,7 @@ const CLAMPS = {
     masterVolume: [0, 1],
     sfxVolume: [0, 1],
     ambientVolume: [0, 1],
+    musicVolume: [0, 1],
     mouseSensitivity: [0.2, 3.0],
     renderScale: [0.5, 1.0],
     bloomIntensity: [0, 2],
@@ -116,14 +117,7 @@ export class SettingsManager {
                 const parsed = JSON.parse(raw);
                 for (const key of Object.keys(DEFAULTS)) {
                     if (parsed[key] !== undefined) {
-                        if (key === 'keyBindings' && typeof parsed[key] === 'object') {
-                            this.values[key] = Object.assign(
-                                JSON.parse(JSON.stringify(DEFAULT_KEY_BINDINGS)),
-                                parsed[key]
-                            );
-                        } else {
-                            this.values[key] = parsed[key];
-                        }
+                        this.values[key] = this._clamp(key, parsed[key]);
                     }
                 }
             }
@@ -212,13 +206,22 @@ export class SettingsManager {
 
 
     _clamp(key, value) {
+        if (key === 'keyBindings') {
+            return Object.fromEntries(Object.entries(DEFAULT_KEY_BINDINGS).map(([action, defaults]) => {
+                const codes = value?.[action];
+                const valid = Array.isArray(codes) && codes.every(code => typeof code === 'string' && code.length > 0 && code.length <= 64);
+                return [action, valid ? [...new Set(codes)] : [...defaults]];
+            }));
+        }
         const range = CLAMPS[key];
-        if (!range || typeof value !== 'number' || Number.isNaN(value)) return value;
-        return Math.max(range[0], Math.min(range[1], value));
+        if (range) return Number.isFinite(value) ? Math.max(range[0], Math.min(range[1], value)) : DEFAULTS[key];
+        if (typeof DEFAULTS[key] === 'boolean') return typeof value === 'boolean' ? value : DEFAULTS[key];
+        if (key === 'quality') return value === 'custom' || Object.hasOwn(QualityPresets, value) ? value : DEFAULTS.quality;
+        return value;
     }
 
     _clampAll() {
-        for (const key of Object.keys(CLAMPS)) {
+        for (const key of Object.keys(DEFAULTS)) {
             this.values[key] = this._clamp(key, this.values[key]);
         }
         if (this.values.quality !== 'custom' && !QualityPresets[this.values.quality]) {

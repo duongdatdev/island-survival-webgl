@@ -3,9 +3,12 @@ import assert from 'node:assert/strict';
 import { StructureRegistry } from '../src/systems/StructureRegistry.js';
 import { ProductionSystem } from '../src/systems/ProductionSystem.js';
 import { ItemContainer } from '../src/systems/ItemContainer.js';
+import { CAMPAIGN_BALANCE, CAMPAIGN_RESOURCES } from '../src/gameplay/CampaignDatabase.js';
+import { getResourceDef } from '../src/systems/ResourceDatabase.js';
 
 function fixture(type = 'smelter') {
-    const registry = new StructureRegistry({ level: () => 3 });
+    const registry = new StructureRegistry({ level: () => 3,
+        terrain: { getHeight: () => type === 'fish_trap' ? -0.8 : 1 } });
     const inventory = new ItemContainer(20);
     for (const id of ['wood', 'stone', 'rope', 'fiber', 'iron_ore', 'carrot_seed', 'herb_seed', 'fresh_water']) inventory.addItem(id, 50);
     const { structure } = registry.place(type, [0, 0, 0], 0, inventory);
@@ -108,8 +111,9 @@ test('crops stop without water, grow while watered and harvest atomically', () =
     assert.equal(production.plant(structure, 'carrot', inventory), true);
     production.update(1800);
     assert.equal(structure.crop.progress, 0);
-    for (let i = 0; i < 3; i++) production.water(structure, inventory);
-    production.update(1800);
+    production.water(structure, inventory);
+    production.update(900);
+    assert.equal(inventory.getCount('fresh_water'), 49);
     assert.equal(production.cropStage(structure), 4);
     const full = new ItemContainer(1);
     full.addItem('wood', 99);
@@ -119,4 +123,59 @@ test('crops stop without water, grow while watered and harvest atomically', () =
     assert.equal(inventory.getCount('carrot'), 3);
     assert.equal(inventory.getCount('carrot_seed'), 50);
     assert.equal(structure.crop, null);
+});
+
+test('one trap sustains Standard hunger with a small reserve while farming produces expedition surplus', () => {
+    const meal = getResourceDef('cooked_meal').vitalEffect.amount;
+    const demand = CAMPAIGN_BALANCE.hungerDrainPerSecond;
+    const { production, structure } = fixture('fish_trap');
+    production.update(599);
+    assert.equal(structure.container.getCount('raw_fish'), 0);
+    production.update(1);
+    assert.equal(structure.container.getCount('raw_fish'), 1);
+    production.update(1200);
+    assert.equal(structure.container.getCount('raw_fish'), 3);
+    assert.ok(Math.abs(meal / CAMPAIGN_BALANCE.fishTrapSeconds / demand - 1.2) < 1e-9);
+    assert.equal(3 * meal / CAMPAIGN_BALANCE.cropFoodSeconds / demand, 2.4);
+    assert.ok(CAMPAIGN_RESOURCES.smoked_meal.vitalEffect.amount >= meal * 1.5);
+});
+
+test('large fish yields two meals, charges per meal and rolls back when output is full', () => {
+    const { production, inventory, structure } = fixture('campfire');
+    inventory.addItem('ocean_fish', 1);
+    structure.fuelSeconds = 19;
+    assert.equal(production.cook(structure, 'ocean_fish', inventory, [0, 0, 0]), false);
+    assert.equal(inventory.getCount('ocean_fish'), 1);
+    structure.fuelSeconds = 20;
+    const full = new ItemContainer(1);
+    full.addItem('ocean_fish', 2);
+    assert.equal(production.cook(structure, 'ocean_fish', full, [0, 0, 0]), false);
+    assert.equal(full.getCount('ocean_fish'), 2);
+    assert.equal(structure.fuelSeconds, 20);
+    assert.equal(production.cook(structure, 'ocean_fish', inventory, [0, 0, 0]), true);
+    assert.equal(inventory.getCount('ocean_fish'), 0);
+    assert.equal(inventory.getCount('cooked_meal'), 2);
+    assert.equal(structure.fuelSeconds, 0);
+});
+
+test('old crops beyond the new growth duration stay harvestable without gaining water', () => {
+    const { production, inventory, structure } = fixture('planter');
+    structure.crop = { type: 'carrot', progress: 1500, waterSeconds: 100 };
+    production.update(60);
+    assert.equal(structure.crop.progress, 1500);
+    assert.equal(structure.crop.waterSeconds, 100);
+    assert.equal(production.harvest(structure, inventory), true);
+});
+
+test('herbs stop when irrigation runs out and rain completes the remaining growth', () => {
+    const { production, inventory, structure } = fixture('planter');
+    production.plant(structure, 'herb', inventory);
+    production.water(structure, inventory);
+    production.update(1200);
+    assert.equal(structure.crop.progress, 900);
+    assert.equal(structure.crop.waterSeconds, 0);
+    assert.equal(production.harvest(structure, inventory), false);
+    production.update(300, { rainFactor: 1 });
+    assert.equal(production.harvest(structure, inventory), true);
+    assert.equal(inventory.getCount('herb'), 3);
 });

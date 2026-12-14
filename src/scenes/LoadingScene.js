@@ -65,11 +65,19 @@ export class LoadingScene extends Scene {
         this._stageIndex = 0;
         this._stageTimer = 0;
 
-        Promise.all([this.loadingDelay, metadataPromise, creatureModelsPromise, chestModelPromise, survivalModelsPromise, this.engine.worldRepository.initialize()])
+        Promise.all([this.loadingDelay, metadataPromise, creatureModelsPromise, chestModelPromise, survivalModelsPromise,
+            this._loadFirstPersonProps(), this.engine.worldRepository.initialize()])
             .then(async () => {
                 const uniquePaths = [];
-                const characterDef = CharacterRegistry.get('casual_male');
-                if (characterDef) {
+                const characterDef = CharacterRegistry.get(CharacterRegistry.DEFAULT_ID);
+                if (characterDef?.model) {
+                    const paths = [characterDef.model, ...['right', 'left'].map(side =>
+                        CharacterRegistry.SURVIVOR_PATH + `arm-${side}.glb`)];
+                    const models = await Promise.all(paths.map(path =>
+                        this.engine.assets.loadGLTFModel(path, path, { nativeScale: true, targetSize: [1, 1, 1],
+                            viewArm: path !== characterDef.model })));
+                    if (models.some(model => !model)) throw new Error('Could not load Kenney survivor character.');
+                } else if (characterDef) {
                     uniquePaths.push(CharacterRegistry.getObjPath(characterDef));
                     const mtlPath = CharacterRegistry.getMtlPath(characterDef);
                     const mtlText = await this.engine.assets.loadText(mtlPath, mtlPath);
@@ -150,6 +158,20 @@ export class LoadingScene extends Scene {
     destroy() {
         clearTimeout(this._tipTimeout);
         console.log('LoadingScene destroyed.');
+    }
+
+    async _loadFirstPersonProps() {
+        const response = await fetch('assets/campaign/manifest.json');
+        if (!response.ok) throw new Error(`First-person props: HTTP ${response.status}`);
+        const manifest = await response.json();
+        const ids = new Set(['food_coconut-half', 'food_carrot', 'food_meat-cooked', 'food_fish',
+            'food_mushroom', 'food_bowl-soup', 'food_bag', 'campaign_hook', 'quaternius_fishing_rod',
+            'survival_tool-hammer', 'survival_tool-axe-upgraded', 'survival_tool-pickaxe', 'survival_tool-pickaxe-upgraded']);
+        await Promise.all(manifest.models.filter(model => ids.has(model.id)).map(model =>
+            this.engine.assets.loadGLTFModel(`campaign:${model.id}`, model.path, {
+                targetSize: model.targetSize, preserveAspect: true, nativeScale: model.nativeScale,
+                grounded: true, retainGeometry: true,
+            })));
     }
 
     async _loadSurvivalPack(gl) {

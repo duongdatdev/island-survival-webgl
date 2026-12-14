@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+left to right direction
+actor "Người chơi" as P
+rectangle "Campaign · Tiến trình và kết thúc" {
+usecase "UC19 · Theo dõi tiến trình Campaign\nNhật ký · mục tiêu · bản đồ" as U0
+usecase "UC05 · Thu thập tài nguyên\nMỏ · xác tàu · tài liệu" as U1
+usecase "UC23 · Sửa thiết bị Campaign\nTrạm khí tượng · tháp tín hiệu" as U2
+usecase "UC12 · Lắp ráp bè" as U3
+usecase "UC13 · Thoát khỏi đảo\nTuyến bè buồm / cứu hộ" as U4
+}
+P -- U0
+P -- U1
+P -- U2
+P -- U3
+P -- U4
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+!pragma useVerticalIf on
+|Người chơi|
+start
+:Chọn thiết bị Campaign cần sửa;
+|Hệ thống Game|
+if (Là tháp tín hiệu?) then (Có)
+ if (Chưa sửa, đủ công nghệ,\ntọa độ và vật tư?) then (Có)
+  :Trừ vật tư bằng giao dịch;\nđánh dấu radio / máy phát đã sửa;
+  :Cập nhật điều kiện tuyến cứu hộ;
+ else (Không)
+  :Hiện điều kiện thiếu / đã sửa;\nkhông trừ thêm vật tư;
+ endif
+else (Trạm khí tượng)
+ :Kiểm tra vị trí, tiến trình\nvà vật tư lắp mạch;
+ if (Đủ điều kiện lắp hoặc đã lắp?) then (Có)
+  :Lắp vật tư một lần;
+  |Người chơi|
+  :Xoay đầu nối; thử mạch;
+  |Hệ thống Game|
+  if (Nối đúng nguồn và cảm biến?) then (Có)
+   :Ghi nhận thiết bị hoạt động;\ncập nhật tiến trình;
+  else (Không)
+   :Chỉ ra mạch chưa đạt;\ngiữ vật tư đã lắp để chỉnh tiếp;
+  endif
+ else (Không)
+  :Từ chối và chỉ ra điều kiện thiếu;
+ endif
+endif
+:Yêu cầu lưu mốc;\nbáo lỗi nếu ghi chưa thành công;
+stop
+@enduml

@@ -1,6 +1,8 @@
 import { Mat4 } from '../math/Mat4.js';
 import { Mesh } from '../renderer/Mesh.js';
-import { createViewHandData } from './ViewHandGeometry.js';
+import { firstPersonMotion, ARM_SHOULDERS } from './FirstPersonMotion.js';
+import { frameFirstPerson, VIEWMODEL_FOV } from './FirstPersonFraming.js';
+import { CharacterRegistry } from './CharacterRegistry.js';
 import { strikePose, workPose, WORK_DURATIONS } from './ActionAnimation.js';
 import {
     AXE_IMPACT_TIME,
@@ -9,12 +11,9 @@ import {
 } from '../systems/CombatConfig.js';
 
 const DEG_TO_RAD = Math.PI / 180;
-const SKIN_COLOR = [0.68, 0.46, 0.32, 1.0];
-const SLEEVE_COLOR = [0.18, 0.24, 0.18, 1.0];
 const WOOD_COLOR = [0.42, 0.24, 0.10, 1.0];
 const STONE_COLOR = [0.36, 0.40, 0.43, 1.0];
 const STRING_COLOR = [0.82, 0.78, 0.62, 1.0];
-const SHOULDER_PIVOT = [0.60, -0.82, -0.62];
 
 function smoothStep(value) {
     const t = Math.max(0, Math.min(1, value));
@@ -27,29 +26,21 @@ export class FirstPersonViewModel {
         this.reducedMotion = false;
         this.axe = null;
 
-        this.sleeve = new Mesh(gl, this._createTaperedCylinderData(SLEEVE_COLOR, 8, 1.08, 0.88));
-        this.forearm = new Mesh(gl, this._createTaperedCylinderData(SKIN_COLOR, 8, 1.0, 0.76));
-        this.hand = new Mesh(gl, createViewHandData(1));
-        this.leftHand = new Mesh(gl, createViewHandData(-1));
         this.spearShaft = new Mesh(gl, this._createTaperedCylinderData(WOOD_COLOR, 6, 1, 0.92));
         this.spearTip = new Mesh(gl, this._createTaperedCylinderData(STONE_COLOR, 6, 0.9, 0.05));
         this.bowLimb = new Mesh(gl, this._createTaperedCylinderData(WOOD_COLOR, 6, 0.8, 0.65));
         this.bowString = new Mesh(gl, this._createTaperedCylinderData(STRING_COLOR, 5, 0.35, 0.35));
         this.arrow = new Mesh(gl, this._createTaperedCylinderData(WOOD_COLOR, 5, 0.55, 0.45));
 
-        this._sleeveMatrix = Mat4.create();
-        this._forearmMatrix = Mat4.create();
-        this._handMatrix = Mat4.create();
+        this._armIdentity = Mat4.create();
+        this._viewProjection = Mat4.create();
         this._axeMatrix = Mat4.create();
         this._weaponMatrix = Mat4.create();
-        this._weaponMatrix2 = Mat4.create();
-        this._weaponMatrix3 = Mat4.create();
-        this._identityView = Mat4.create();
+        this._viewFraming = Mat4.create();
 
         this._work = null;
         this._workElapsed = 0;
         this._workBlend = 0;
-        this._armMatrix = Mat4.create();
         this._time = 0;
         this._moveAmount = 0;
         this._swingElapsed = Infinity;
@@ -64,6 +55,8 @@ export class FirstPersonViewModel {
     }
 
     load(assetManager) {
+        this.survivorArms = Object.fromEntries(['right', 'left'].map(side => [side,
+            assetManager.models[CharacterRegistry.SURVIVOR_PATH + `arm-${side}.glb`]]));
         this.axe = assetManager.models['survival:axe'] || null;
         this.tools = {
             hammer: assetManager.models['campaign:survival_tool-hammer'],
@@ -71,6 +64,10 @@ export class FirstPersonViewModel {
             stone_pickaxe: assetManager.models['campaign:survival_tool-pickaxe'],
             iron_pickaxe: assetManager.models['campaign:survival_tool-pickaxe-upgraded'],
         };
+        this.fishingRod = assetManager.models['campaign:quaternius_fishing_rod'];
+        this.props = Object.fromEntries(['food_coconut-half', 'food_carrot', 'food_meat-cooked',
+            'food_fish', 'food_mushroom', 'food_bowl-soup', 'food_bag', 'campaign_hook'].map(id =>
+            [id, assetManager.models[`campaign:${id}`]]));
     }
 
     update(deltaTime, isMoving) {
@@ -78,6 +75,7 @@ export class FirstPersonViewModel {
         this._workElapsed = (this._workElapsed || 0) + deltaTime;
         if (this._work?.once && this._workElapsed >= WORK_DURATIONS[this._work.kind]) {
             this._lastWorkPose = this._getWorkPose();
+            this._lastWorkState = { ...this._work, elapsed: WORK_DURATIONS[this._work.kind] };
             this._work = null;
         }
         this._workBlend = Math.max(0, Math.min(1, (this._workBlend || 0) + (this._work ? 1 : -1) * deltaTime * 8));
@@ -99,25 +97,28 @@ export class FirstPersonViewModel {
 
     setActivity(activity) {
         if (activity) {
-            if (this._work?.kind !== activity.kind) this._workElapsed = 0;
+            if (this._work?.kind !== activity.kind || (activity.kind === 'hook' && this._work?.phase !== activity.phase)) this._workElapsed = 0;
             this._work = { ...activity, once: false };
         } else if (this._work && !this._work.once) {
             // Keep the final pose while blending back to the equipped weapon.
             this._lastWorkPose = this._getWorkPose();
+            this._lastWorkState = { ...this._work, elapsed: this._workElapsed };
             this._work = null;
         }
     }
 
-    playAction(kind) {
+    playAction(kind, itemId = null) {
         if (!WORK_DURATIONS[kind] || this._work && !this._work.once) return;
         if (this._bowCharging || this._swingElapsed < this._swingDuration) return;
-        this._work = { kind, once: true };
+        if (this._work?.once && this._work.kind === kind && this._workElapsed < 0.08) return;
+        this._work = { kind, once: true, itemId };
         this._workElapsed = 0;
     }
 
     cancelActivity() {
         this._work = null;
         this._lastWorkPose = null;
+        this._lastWorkState = null;
         this._workElapsed = 0;
         this._workBlend = 0;
     }
@@ -178,6 +179,7 @@ export class FirstPersonViewModel {
 
     releaseBow() {
         const charge = this.getBowCharge();
+        this._releasedBowCharge = charge;
         this._bowCharging = false;
         this._bowReleaseElapsed = 0;
         return charge;
@@ -191,19 +193,54 @@ export class FirstPersonViewModel {
         this._bowReleaseElapsed = Infinity;
     }
 
-    draw(shader, projectionMatrix, drawMode) {
-        const gl = this.gl;
-        const walkPhase = this._time * 8;
-        const idlePhase = this._time * 1.7;
-        const bobX = this.reducedMotion ? 0 : Math.sin(walkPhase) * 0.010 * this._moveAmount
-            + Math.sin(idlePhase) * 0.002;
-        const bobY = this.reducedMotion ? 0 : Math.abs(Math.cos(walkPhase)) * -0.013 * this._moveAmount
-            + Math.cos(idlePhase * 0.8) * 0.002;
-        const pose = this._getWeaponPose();
+    getMotion() {
+        const work = this._work || (this._workBlend > 0 ? this._lastWorkState : null);
+        const mining = work?.kind === 'mine';
+        const weapon = mining ? work.weapon : this.weaponId;
+        const profile = getWeaponProfile(weapon) || getWeaponProfile('fist');
+        const motion = firstPersonMotion({ weapon, profile,
+            elapsed: mining ? (this._work ? this._workElapsed : work.elapsed) % profile.duration : this._swingElapsed,
+            direction: this._activeSwingDirection,
+            work: mining ? null : work?.kind,
+            workElapsed: this._work ? this._workElapsed : work?.elapsed || 0,
+            workDuration: work?.once ? WORK_DURATIONS[work.kind] : 0,
+            workWeight: this._workBlend, phase: work?.phase,
+            charge: this._bowCharging ? this.getBowCharge()
+                : (this._releasedBowCharge || 0) * (1 - smoothStep(this._bowReleaseElapsed / 0.18)),
+            release: this._bowReleaseElapsed,
+            time: this._time, moving: this._moveAmount, reducedMotion: this.reducedMotion });
+        if (mining && this._workBlend < 1) {
+            const base = firstPersonMotion({ weapon: this.weaponId, profile: getWeaponProfile(this.weaponId),
+                elapsed: this._swingElapsed, reducedMotion: true });
+            const weight = smoothStep(this._workBlend);
+            for (const side of ['left', 'right']) motion[side].position = base[side].position.map((v, i) =>
+                v + (motion[side].position[i] - v) * weight);
+            if (weight < 0.32) { motion.tool = base.tool; motion.twoHands = base.twoHands; }
+            if (motion.tool) motion.tool.position = motion[motion.tool.id === 'bow' ? 'left' : 'right'].position;
+        }
+        motion.work = work?.kind || null;
+        const food = { coconut: 'food_coconut-half', carrot: 'food_carrot', cooked_meat: 'food_meat-cooked',
+            cooked_fish: 'food_fish', mushroom: 'food_mushroom', soup: 'food_bowl-soup' };
+        if (motion.prop && work?.itemId && food[work.itemId]) motion.prop.id = food[work.itemId];
+        return motion;
+    }
 
+    draw(shader, projectionMatrix, drawMode, headPitch = 0) {
+        const gl = this.gl, motion = this.getMotion();
+        this.lastMotion = motion;
+        this.lastToolSocket = null;
+        this.lastBowNock = null;
         shader.use();
-        shader.setUniformMatrix4fv('uViewMatrix', this._identityView);
-        shader.setUniformMatrix4fv('uProjectionMatrix', projectionMatrix);
+        const stroke = Number.isFinite(this._swingElapsed) && this._swingElapsed < this._swingDuration
+            ? Math.sin(Math.PI * this._swingElapsed / this._swingDuration) : 0;
+        const bow = this._bowCharging ? smoothStep(this.getBowCharge() * 3)
+            : (1 - smoothStep(this._bowReleaseElapsed / 0.25)) * (this._releasedBowCharge || 0);
+        frameFirstPerson(this._viewFraming, headPitch, Math.max(stroke, bow, this._workBlend || 0));
+        shader.setUniformMatrix4fv('uViewMatrix', this._viewFraming);
+        // One presentation transform applies to arms, grip sockets and tools.
+        const aspect = projectionMatrix[5] / projectionMatrix[0];
+        Mat4.perspective(this._viewProjection, VIEWMODEL_FOV, aspect, 0.025, 12);
+        shader.setUniformMatrix4fv('uProjectionMatrix', this._viewProjection);
         shader.setUniform3fv('uViewPosition', [0, 0, 0]);
         shader.setUniform3fv('uLightDirection', [-0.35, 0.78, 0.52]);
         shader.setUniform3fv('uLightColor', [1.0, 0.92, 0.82]);
@@ -211,28 +248,152 @@ export class FirstPersonViewModel {
         shader.setUniform3fv('uAmbientColor', [0.58, 0.64, 0.72]);
         shader.setUniform1f('uAmbientIntensity', 0.78);
         shader.setUniform1f('uFirstPersonHeadCutoff', 1000000.0);
-
-        // Reserve near depth for held hands without erasing world depth used by AO/diving.
         gl.depthRange?.(0, 0.002);
         gl.enable(gl.DEPTH_TEST);
         gl.depthMask(true);
 
-        this._drawArm(shader, drawMode, bobX, bobY, pose);
-        // A second hand braces tools, grips the bow, reels and alternates punches.
-        const support = { ...pose, shoulderSide: -(pose.shoulderSide || 1) };
-        if (this.visualWeaponId === 'fist' && !pose.work) {
-            support.z = 0;
-            support.pitch = 0;
-            support.roll = 0;
-        } else if (pose.work === 'swim') {
-            support.z *= -1;
-            support.roll *= -1;
-            support.pitch *= -1;
+        const primary = motion.tool?.id === 'bow' ? 'left' : 'right';
+        const secondary = primary === 'right' ? 'left' : 'right';
+        let up = motion[primary].up;
+        if (motion.tool) {
+            this._toolTransform(this._axeMatrix, motion.tool.position, motion.tool.rotation);
+            up = Array.from(this._axeMatrix.slice(4, 7));
         }
-        this._drawArm(shader, drawMode, bobX, bobY, support, true);
-
-        this._drawEquippedWeapon(shader, drawMode, bobX, bobY, pose);
+        this._poseMotionArm(primary, motion[primary], up);
+        const grip = this.survivorArms?.[primary]?.lastGrip || motion[primary].position;
+        if (motion.tool) {
+            this._toolTransform(this._axeMatrix, grip, motion.tool.rotation);
+            if (motion.twoHands) {
+                const offset = -0.115;
+                motion[secondary].position = [0, 1, 2].map(i => grip[i] + this._axeMatrix[4 + i] * offset);
+                motion[secondary].up = up;
+            }
+        }
+        this._poseMotionArm(secondary, motion[secondary], motion[secondary].up);
+        for (const side of ['right', 'left']) this.survivorArms?.[side]?.draw(shader, this._armIdentity, drawMode);
+        this._drawMotionTool(shader, drawMode, motion, grip);
+        if (motion.prop) this._drawMotionProp(shader, drawMode, motion.prop);
+        if (motion.stir && this._workBlend > 0.65) {
+            const hand = this.survivorArms.right.lastGrip;
+            this._cameraSegment(shader, drawMode, this.spearShaft, hand,
+                [hand[0] - 0.025, hand[1] - 0.10, hand[2] - 0.01], 0.006);
+        }
+        if (motion.rope) {
+            const left = this.survivorArms.left.lastGrip, right = this.survivorArms.right.lastGrip;
+            this._cameraSegment(shader, drawMode, this.bowString, left, right, 0.004);
+            this._cameraSegment(shader, drawMode, this.bowString, left, [0, -0.18, -1.2], 0.004);
+        }
         gl.depthRange?.(0, 1);
+    }
+
+    _poseMotionArm(side, target, up) {
+        const arm = this.survivorArms?.[side];
+        if (!arm) return;
+        arm.poseGrip(target.position, ARM_SHOULDERS[side], side === 'right' ? 1 : -1,
+            up, target.pole || [side === 'right' ? 0.42 : -0.42, -0.60, 0.03]);
+    }
+
+    _toolTransform(out, position, rotation = [0, 0, 0]) {
+        Mat4.identity(out);
+        Mat4.translate(out, out, position);
+        Mat4.rotateY(out, out, rotation[1]);
+        Mat4.rotateX(out, out, rotation[0]);
+        Mat4.rotateZ(out, out, rotation[2]);
+    }
+
+    _heldCalibration(model, desiredHeight) {
+        if (!model) return null;
+        if (model === this.axe) return { scale: desiredHeight / 0.55, socket: [0.03656, 0.11, 0] };
+        const height = model.targetSize?.[1] || 0.7;
+        let x = 0, z = 0;
+        const data = model.collisionGeometry;
+        if (data?.length) {
+            let count = 0;
+            for (let i = 0; i < data.length; i += 3) if (data[i + 1] < height * 0.22) {
+                x += data[i]; z += data[i + 2]; count++;
+            }
+            if (count) { x /= count; z /= count; }
+        }
+        return { scale: desiredHeight / height, socket: [x, height * 0.20, z] };
+    }
+
+    _drawHeldModel(shader, mode, model, desiredHeight) {
+        if (!model) return;
+        const calibration = this._heldCalibration(model, desiredHeight);
+        Mat4.copy(this._weaponMatrix, this._axeMatrix);
+        Mat4.scale(this._weaponMatrix, this._weaponMatrix, Array(3).fill(calibration.scale));
+        Mat4.translate(this._weaponMatrix, this._weaponMatrix, calibration.socket.map(v => -v));
+        this.lastToolSocket = [0, 1, 2].map(row => this._weaponMatrix[row] * calibration.socket[0]
+            + this._weaponMatrix[4 + row] * calibration.socket[1] + this._weaponMatrix[8 + row] * calibration.socket[2]
+            + this._weaponMatrix[12 + row]);
+        if (model.drawables) model.draw(shader, this._weaponMatrix, mode);
+        else { shader.setUniformMatrix4fv('uModelMatrix', this._weaponMatrix); model.draw(mode); }
+    }
+
+    _drawMotionTool(shader, mode, motion, grip) {
+        const id = motion.tool?.id;
+        if (!id) return;
+        if (id === 'bow') { this._drawMotionBow(shader, mode, motion); return; }
+        if (id === 'spear') {
+            Mat4.copy(this._weaponMatrix, this._axeMatrix);
+            Mat4.translate(this._weaponMatrix, this._weaponMatrix, [0, -0.23, 0]);
+            Mat4.scale(this._weaponMatrix, this._weaponMatrix, [0.018, 1.15, 0.018]);
+            shader.setUniformMatrix4fv('uModelMatrix', this._weaponMatrix); this.spearShaft.draw(mode);
+            Mat4.copy(this._weaponMatrix, this._axeMatrix);
+            Mat4.translate(this._weaponMatrix, this._weaponMatrix, [0, 0.92, 0]);
+            Mat4.scale(this._weaponMatrix, this._weaponMatrix, [0.038, 0.16, 0.025]);
+            shader.setUniformMatrix4fv('uModelMatrix', this._weaponMatrix); this.spearTip.draw(mode);
+            this.lastToolSocket = grip.slice();
+            return;
+        }
+        const model = id === 'stone_axe' ? this.axe : id === 'fishing_rod' ? this.fishingRod : this.tools?.[id];
+        const height = id.includes('pickaxe') ? 0.56 : id === 'hammer' ? 0.34 : id === 'fishing_rod' ? 0.84 : 0.46;
+        this._drawHeldModel(shader, mode, model, height);
+    }
+
+    _segmentBetween(out, start, end, radius) {
+        const dx = end[0] - start[0], dy = end[1] - start[1], dz = end[2] - start[2];
+        Mat4.translate(out, out, start);
+        Mat4.rotateY(out, out, Math.atan2(dx, dz));
+        Mat4.rotateX(out, out, Math.atan2(Math.hypot(dx, dz), dy));
+        Mat4.scale(out, out, [radius, Math.hypot(dx, dy, dz), radius]);
+    }
+
+    _cameraSegment(shader, mode, mesh, a, b, radius) {
+        Mat4.identity(this._weaponMatrix);
+        this._segmentBetween(this._weaponMatrix, a, b, radius);
+        shader.setUniformMatrix4fv('uModelMatrix', this._weaponMatrix);
+        mesh.draw(mode);
+    }
+
+    _drawMotionBow(shader, mode, motion) {
+        const hold = this.survivorArms.left.lastGrip;
+        const nock = this.survivorArms.right.lastGrip;
+        const c = motion.charge || 0;
+        const curve = [[0, -0.27, 0.09 + c * 0.025], [0, -0.15, 0.025], [0, 0, 0],
+            [0, 0.15, 0.025], [0, 0.27, 0.09 + c * 0.025]].map(p => p.map((v, i) => v + hold[i]));
+        for (let i = 0; i < curve.length - 1; i++) this._cameraSegment(shader, mode, this.bowLimb, curve[i], curve[i + 1], 0.012);
+        // On release the string springs forward immediately while the drawing
+        // hand follows through separately, then returns to the next arrow.
+        const release = this._bowReleaseElapsed;
+        const stringNock = release < 0.18 ? nock.map((v, i) => v
+            + ([hold[0], hold[1], hold[2] + 0.09 + c * 0.025][i] - v) * smoothStep(release / 0.045)) : nock;
+        for (const end of [curve[0], curve.at(-1)]) this._cameraSegment(shader, mode, this.bowString, end, stringNock, 0.003);
+        if (this._bowReleaseElapsed < 0.18) return;
+        const tip = [hold[0], hold[1], hold[2] - 0.48];
+        this._cameraSegment(shader, mode, this.arrow, nock, tip, 0.006);
+        this.lastBowNock = nock.slice();
+    }
+
+    _drawMotionProp(shader, mode, prop) {
+        const model = this.props?.[prop.id], grip = this.survivorArms?.[prop.side]?.lastGrip;
+        if (!model || !grip) return;
+        const size = model.targetSize || [1, 1, 1], scale = prop.size / Math.max(...size);
+        const offset = prop.id === 'campaign_hook' ? [0, 0, 0] : [0, 0.06, -0.07];
+        this._toolTransform(this._weaponMatrix, grip.map((v, i) => v + offset[i]), [prop.tilt || 0, 0, 0]);
+        Mat4.scale(this._weaponMatrix, this._weaponMatrix, [scale, scale, scale]);
+        Mat4.translate(this._weaponMatrix, this._weaponMatrix, [0, -size[1] * 0.35, 0]);
+        model.draw(shader, this._weaponMatrix, mode);
     }
 
     _getWeaponPose() {
@@ -256,148 +417,7 @@ export class FirstPersonViewModel {
         return strikePose(this._swingElapsed, getWeaponProfile(this.weaponId) || getWeaponProfile('stone_axe'), this._activeSwingDirection);
     }
 
-    _drawArm(shader, mode, bobX, bobY, pose, support = false) {
-        const side = pose.shoulderSide || 1;
-        // Connected shoulder/elbow/wrist segments keep the grip attached throughout a stroke.
-        const weapon = this.visualWeaponId;
-        const unarmed = weapon === 'fist' && !pose.work;
-        // Low relaxed guard: hands rise into the strike, rather than filling the view at rest.
-        const extension = unarmed ? Math.min(1, Math.abs(pose.z || 0) / 0.30) : 1;
-        let hand = [0.325 * side, -0.345 - (1 - extension) * 0.20, -0.84];
-        if (weapon === 'bow') hand = support ? [-0.22, -0.25, -1.04] : [-0.12, -0.24, -0.82 + (pose.charge || 0) * 0.28];
-        else if (support && weapon !== 'fist') hand = weapon === 'spear' ? [0.30, -0.39, -1.18] : [0.27, -0.16, -0.88];
-        // Bend the elbow during anticipation and extend it on the strike.
-        const elbow = [0.46 * side, -0.64 - Math.min(0.04, Math.abs(pose.pitch) * 0.1), -0.70 + (pose.z || 0) * 0.2];
-        const shoulder = [0.60 * side, -0.9, -0.48];
-        const wrist = [hand[0], hand[1] - 0.052, hand[2] + 0.012];
-        const cuff = elbow.map((value, axis) => value + (wrist[axis] - value) * 0.70);
-        for (const [mesh, start, end, radius] of [
-            [this.sleeve, shoulder, elbow, 0.077], [this.sleeve, elbow, cuff, 0.062],
-            [this.forearm, cuff, wrist, 0.044],
-        ]) {
-            this._applyRootTransform(this._armMatrix, bobX, bobY, { ...pose, shoulderSide: weapon === 'fist' && !pose.work ? side : 1 });
-            this._segmentBetween(this._armMatrix, start, end, radius);
-            shader.setUniformMatrix4fv('uModelMatrix', this._armMatrix);
-            mesh.draw(mode);
-        }
-        this._applyRootTransform(this._handMatrix, bobX, bobY, { ...pose, shoulderSide: weapon === 'fist' && !pose.work ? side : 1 });
-        Mat4.translate(this._handMatrix, this._handMatrix, hand);
-        Mat4.rotateZ(this._handMatrix, this._handMatrix, -14 * DEG_TO_RAD * side);
-        Mat4.rotateX(this._handMatrix, this._handMatrix, -0.12);
-        shader.setUniformMatrix4fv('uModelMatrix', this._handMatrix);
-        (side > 0 ? this.hand : this.leftHand).draw(mode);
-    }
 
-    _segmentBetween(out, start, end, radius) {
-        const dx = end[0] - start[0], dy = end[1] - start[1], dz = end[2] - start[2];
-        const length = Math.hypot(dx, dy, dz);
-        Mat4.translate(out, out, start);
-        Mat4.rotateY(out, out, Math.atan2(dx, dz));
-        Mat4.rotateX(out, out, Math.atan2(Math.hypot(dx, dz), dy));
-        Mat4.scale(out, out, [radius, length, radius]);
-    }
-
-    _applyRootTransform(out, bobX, bobY, pose) {
-        Mat4.identity(out);
-        Mat4.translate(out, out, [bobX, bobY, 0]);
-        Mat4.translate(out, out, [pose.x || 0, pose.y || 0, pose.z || 0]);
-        const shoulderSide = pose.shoulderSide || 1;
-        Mat4.translate(out, out, [SHOULDER_PIVOT[0] * shoulderSide, SHOULDER_PIVOT[1], SHOULDER_PIVOT[2]]);
-        Mat4.rotateZ(out, out, pose.roll);
-        Mat4.rotateX(out, out, pose.pitch);
-        Mat4.translate(out, out, [
-            -SHOULDER_PIVOT[0] * shoulderSide,
-            -SHOULDER_PIVOT[1],
-            -SHOULDER_PIVOT[2],
-        ]);
-    }
-
-    _buildAxeMatrix(out, bobX, bobY, pose) {
-        this._applyRootTransform(out, bobX, bobY, pose);
-        Mat4.translate(out, out, [0.285, -0.475, -0.89]);
-        Mat4.rotateZ(out, out, -14 * DEG_TO_RAD);
-        Mat4.scale(out, out, [0.94, 0.94, 0.94]);
-    }
-
-    _drawEquippedWeapon(shader, drawMode, bobX, bobY, pose) {
-        const weaponId = this.visualWeaponId;
-        const tool = this.tools?.[weaponId];
-        if (tool) {
-            this._buildAxeMatrix(this._axeMatrix, bobX, bobY, pose);
-            tool.draw(shader, this._axeMatrix, drawMode);
-            return;
-        }
-        if (weaponId === 'stone_axe') {
-            if (!this.axe) return;
-            this._buildAxeMatrix(this._axeMatrix, bobX, bobY, pose);
-            shader.setUniformMatrix4fv('uModelMatrix', this._axeMatrix);
-            this.axe.draw(drawMode);
-            return;
-        }
-        if (weaponId === 'spear') {
-            this._buildSpearMatrices(bobX, bobY, pose);
-            shader.setUniformMatrix4fv('uModelMatrix', this._weaponMatrix);
-            this.spearShaft.draw(drawMode);
-            shader.setUniformMatrix4fv('uModelMatrix', this._weaponMatrix2);
-            this.spearTip.draw(drawMode);
-            return;
-        }
-        if (weaponId === 'fishing_rod') {
-            this._applyRootTransform(this._weaponMatrix, bobX, bobY, pose);
-            Mat4.translate(this._weaponMatrix, this._weaponMatrix, [0.325, -0.40, -0.84]);
-            Mat4.rotateX(this._weaponMatrix, this._weaponMatrix, -0.85);
-            Mat4.scale(this._weaponMatrix, this._weaponMatrix, [0.018, 1.35, 0.018]);
-            shader.setUniformMatrix4fv('uModelMatrix', this._weaponMatrix);
-            this.spearShaft.draw(drawMode);
-            return;
-        }
-        if (weaponId === 'bow') {
-            this._drawBow(shader, drawMode, bobX, bobY, pose);
-        }
-    }
-
-    _buildSpearMatrices(bobX, bobY, pose) {
-        this._applyRootTransform(this._weaponMatrix, bobX, bobY, pose);
-        Mat4.translate(this._weaponMatrix, this._weaponMatrix, [0.30, -0.39, -0.84]);
-        Mat4.rotateX(this._weaponMatrix, this._weaponMatrix, -Math.PI * 0.5);
-        Mat4.scale(this._weaponMatrix, this._weaponMatrix, [0.035, 1.35, 0.035]);
-
-        this._applyRootTransform(this._weaponMatrix2, bobX, bobY, pose);
-        Mat4.translate(this._weaponMatrix2, this._weaponMatrix2, [0.30, -0.39, -2.19]);
-        Mat4.rotateX(this._weaponMatrix2, this._weaponMatrix2, -Math.PI * 0.5);
-        Mat4.scale(this._weaponMatrix2, this._weaponMatrix2, [0.075, 0.22, 0.075]);
-    }
-
-    _drawBow(shader, drawMode, bobX, bobY, pose) {
-        const charge = pose.charge || 0;
-        const bend = charge * 0.035;
-        const curve = [
-            [-0.22, -0.72, -0.82 + bend], [-0.22, -0.52, -0.98],
-            [-0.22, -0.25, -1.04], [-0.22, 0.02, -0.98], [-0.22, 0.22, -0.82 + bend],
-        ];
-        for (let index = 0; index < curve.length - 1; index++) {
-            this._applyRootTransform(this._weaponMatrix, bobX, bobY, pose);
-            this._segmentBetween(this._weaponMatrix, curve[index], curve[index + 1], 0.025);
-            shader.setUniformMatrix4fv('uModelMatrix', this._weaponMatrix);
-            this.bowLimb.draw(drawMode);
-        }
-
-        // Two string halves meet at the drawing hand; a straight translated string cannot draw a bow.
-        const nock = [-0.12, -0.24, -0.82 + charge * 0.28];
-        for (const end of [curve[0], curve[curve.length - 1]]) {
-            this._applyRootTransform(this._weaponMatrix3, bobX, bobY, pose);
-            this._segmentBetween(this._weaponMatrix3, end, nock, 0.009);
-            shader.setUniformMatrix4fv('uModelMatrix', this._weaponMatrix3);
-            this.bowString.draw(drawMode);
-        }
-        if (this._bowReleaseElapsed < 0.30) return;
-        this._applyRootTransform(this._weaponMatrix3, bobX, bobY, pose);
-        Mat4.translate(this._weaponMatrix3, this._weaponMatrix3, nock);
-        Mat4.rotateX(this._weaponMatrix3, this._weaponMatrix3, -Math.PI * 0.5);
-        Mat4.scale(this._weaponMatrix3, this._weaponMatrix3, [0.016, 0.72, 0.016]);
-        shader.setUniformMatrix4fv('uModelMatrix', this._weaponMatrix3);
-        this.arrow.draw(drawMode);
-    }
 
     _createTaperedCylinderData(color, segments, bottomRadius, topRadius) {
         const positions = [];
@@ -446,19 +466,11 @@ export class FirstPersonViewModel {
     }
 
     delete() {
-        if (this.sleeve) this.sleeve.delete();
-        if (this.forearm) this.forearm.delete();
-        if (this.hand) this.hand.delete();
-        if (this.leftHand) this.leftHand.delete();
         if (this.spearShaft) this.spearShaft.delete();
         if (this.spearTip) this.spearTip.delete();
         if (this.bowLimb) this.bowLimb.delete();
         if (this.bowString) this.bowString.delete();
         if (this.arrow) this.arrow.delete();
-        this.sleeve = null;
-        this.forearm = null;
-        this.hand = null;
-        this.leftHand = null;
         this.spearShaft = null;
         this.spearTip = null;
         this.bowLimb = null;
@@ -466,5 +478,9 @@ export class FirstPersonViewModel {
         this.arrow = null;
         this.axe = null;
         this.tools = null;
+        this.props = null;
+        this.fishingRod = null;
+        // Weighted FBX arms are shared assets owned by AssetManager.
+        this.survivorArms = null;
     }
 }

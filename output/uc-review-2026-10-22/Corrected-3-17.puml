@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 1
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+skinparam maxMessageSize 225
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Người chơi" as P
+participant "ui :\nCampaignUI" as UI
+participant "ending :\nCampaignEndings" as E
+participant "inventory :\nInventory" as I
+participant "controller :\nCampaignController" as C
+note over P,C : Kịch bản lắp bộ phận bè trong Campaign.\nClassic do InteractionController._updateRaft() xử lý.
+P -> UI : Chọn lắp bộ phận
+UI -> E : install(id)
+activate E
+E -> E : Kiểm tra PARTS[id], cờ đã lắp,\nyêu cầu khung trước bộ phận khác
+alt Không hợp lệ / đã lắp / chưa có khung
+ E --> UI : {ok:false, error}
+else Bộ phận có thể lắp
+ E -> I : removeItem(id, 1)
+ I --> E : true / false
+ alt Không có vật phẩm
+  E --> UI : {ok:false, error}
+ else Đã trừ một vật phẩm
+  E -> E : Gán raft[property] = true,\ncập nhật thống kê hoàn tất / động cơ
+  E -> C : saveMilestone()
+  C -> C : saveTimer = 0.3; refreshHUD()
+  E --> UI : {ok:true}
+ end
+end
+deactivate E
+UI -> UI : render(); report(result)
+note over E,C : saveMilestone() lên lịch lưu,\nkhông đồng nghĩa dữ liệu đã ghi xong.
+@enduml

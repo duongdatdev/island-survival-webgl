@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam maxMessageSize 180
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+actor "Người chơi" as P
+participant "GameScene" as G
+participant "Nguồn vật phẩm" as R
+participant "InventoryV2" as I
+P -> G : Tương tác với mục tiêu
+G -> R : Kiểm tra phạm vi và phần thưởng
+R --> G : Loại và số lượng vật phẩm
+G -> I : Kiểm tra / giao toàn bộ phần thưởng
+alt Nhận thành công
+I --> G : Thành công
+G -> R : Cập nhật hoặc thu đối tượng
+G -> G : Mở blueprint / cập nhật thống kê
+G --> P : Cập nhật HUD và thông báo
+else Không đủ sức chứa
+I --> G : Từ chối; giữ nguyên dữ liệu
+G --> P : Báo túi đầy; nguồn vẫn còn
+end
+note over G,I : Rương chỉ được thu sau khi giao vật tư thành công.
+@enduml

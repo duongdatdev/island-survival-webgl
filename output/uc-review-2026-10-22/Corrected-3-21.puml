@@ -1,0 +1,57 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 1
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+skinparam maxMessageSize 225
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Người chơi" as P
+participant "ui :\nCampaignUI" as UI
+participant "controller :\nCampaignController" as C
+participant "ending :\nCampaignEndings" as E
+participant "circuit :\nRepairCircuit" as R
+alt Sửa tháp tín hiệu
+ P -> UI : Chọn sửa tháp
+ UI -> E : repairTower()
+ E -> E : Kiểm tra chưa sửa, tier >= 3,\nisland_coordinates
+ alt Đủ điều kiện
+  E -> E : transactCraft([inventory], {...}, [])
+  opt Giao dịch thành công
+   E -> E : towerRepaired = true,\nphát deviceRepaired
+   E -> C : saveMilestone()
+  end
+ end
+ E --> UI : {ok:true} / {ok:false, error}
+else Bảng điều khiển khí tượng
+ P -> UI : Chọn lắp vật tư
+ UI -> C : installStationCircuit()
+ C -> C : Nếu chưa lắp: kiểm tra gần bảng,\nstation_gate và transactCraft(4 sắt, 2 đồng)
+ C -> C : Thành công: circuit.installed = true,\nsaveMilestone(); đã lắp: không trừ lại
+ C --> UI : result
+ opt Vật tư đã lắp
+  P -> UI : Xoay đầu nối
+  UI -> R : rotate(index)
+  P -> UI : Thử mạch
+  UI -> C : testStationCircuit()
+  C -> R : test()
+  R --> C : result
+  opt result.ok
+   C -> C : Phát deviceRepaired:station_console
+  end
+  C -> C : saveMilestone()
+  C --> UI : result
+ end
+end
+UI -> UI : render(); report(result)
+note over C,R : Giao dịch kho được tóm lược trong xử lý nội bộ.\nSai mạch không trả lại vật tư đã lắp; được chỉnh tiếp.
+@enduml

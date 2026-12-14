@@ -15,6 +15,8 @@ export class VitalsSystem {
         this.staminaDrainRate = PLAYER_BALANCE.staminaDrainPerSecond;
         this.staminaRegenRate = PLAYER_BALANCE.staminaRegenPerSecond;
         this.sprintRecoveryThreshold = PLAYER_BALANCE.sprintRecoveryThreshold;
+        this.sprintHungerMultiplier = 1;
+        this.sprintThirstMultiplier = 1;
         this._sprintLocked = false;
 
         this.onChange = null;
@@ -27,19 +29,23 @@ export class VitalsSystem {
     update(deltaTime, isSprinting, staminaRegenMultiplier = 1) {
         if (this._isGameOver || deltaTime <= 0) return;
 
-        const hungerTimeToZero = this.hungerDrainRate > 0
-            ? this.hunger / this.hungerDrainRate
-            : Infinity;
-        const thirstTimeToZero = this.thirstDrainRate > 0
-            ? this.thirst / this.thirstDrainRate
-            : Infinity;
+        const sprintSeconds = isSprinting && !this._sprintLocked && this.stamina > 0
+            ? Math.min(deltaTime, this.staminaDrainRate > 0 ? this.stamina / this.staminaDrainRate : deltaTime) : 0;
+        const timeToZero = (value, rate, multiplier) => {
+            if (rate <= 0) return Infinity;
+            const sprintLoss = rate * multiplier * sprintSeconds;
+            return value <= sprintLoss ? value / (rate * multiplier)
+                : sprintSeconds + (value - sprintLoss) / rate;
+        };
+        const hungerTimeToZero = timeToZero(this.hunger, this.hungerDrainRate, this.sprintHungerMultiplier);
+        const thirstTimeToZero = timeToZero(this.thirst, this.thirstDrainRate, this.sprintThirstMultiplier);
         const depletedDuration = Math.max(
             0,
             deltaTime - Math.min(hungerTimeToZero, thirstTimeToZero)
         );
 
-        this._setVital('hunger', this.hunger - this.hungerDrainRate * deltaTime);
-        this._setVital('thirst', this.thirst - this.thirstDrainRate * deltaTime);
+        this._setVital('hunger', this.hunger - this.hungerDrainRate * (deltaTime + sprintSeconds * (this.sprintHungerMultiplier - 1)));
+        this._setVital('thirst', this.thirst - this.thirstDrainRate * (deltaTime + sprintSeconds * (this.sprintThirstMultiplier - 1)));
 
         if (this.stamina <= 0) this._sprintLocked = true;
 

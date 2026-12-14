@@ -125,6 +125,16 @@ export const EXPOSURE_BALANCE = Object.freeze({
     maximumHealthLossPerSecond: 0.35,
 });
 
+// Campaign trips cross a much larger island; allow a return to shelter before freezing.
+export const CAMPAIGN_EXPOSURE_BALANCE = Object.freeze({
+    ...EXPOSURE_BALANCE,
+    warmth: Object.freeze({ ...EXPOSURE_BALANCE.warmth,
+        nightLossPerSecond: 0.06, rainLossPerSecond: 0.08,
+        wetnessLossPerSecond: 0.18, waterLossPerSecond: 0.14,
+    }),
+    maximumHealthLossPerSecond: 0.25,
+});
+
 export const CREATURE_BALANCE = Object.freeze({
     deer: Object.freeze({ maxHealth: 35, baseSpeed: 3.4, detectionRadius: 12, attackDamage: 0, fleeSpeedMultiplier: 1.6 }),
     goat: Object.freeze({ maxHealth: 30, baseSpeed: 2.4, detectionRadius: 8, attackDamage: 0, fleeSpeedMultiplier: 1.5 }),

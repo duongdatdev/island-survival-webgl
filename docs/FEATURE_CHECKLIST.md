@@ -1,5 +1,10 @@
 # Feature Checklist
 
+> Historical v1.0 checklist. Several implementation details below have changed.
+> Use [README](../README.md), [Campaign progress](../tasks/implementation-progress.md)
+> and the [18 October 2026 project audit](../tasks/project-audit-2026-10-18.vi.md)
+> for the current controls, systems, verification and remaining work.
+
 Checklist of implemented features, current as of **v1.0**. Sections are grouped
 by the milestone that introduced them — see [ROADMAP.md](ROADMAP.md) for the
 release narrative and balance tables.

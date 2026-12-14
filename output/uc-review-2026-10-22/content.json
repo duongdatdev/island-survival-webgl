@@ -1,0 +1,499 @@
+{
+  "ucRows": [
+    [
+      "17",
+      "UC17",
+      "Vận hành trạm sản xuất",
+      "Người chơi",
+      "Tạo lượt sản xuất, bổ sung nhiên liệu, theo dõi hàng đợi, nhận thành phẩm hoặc hủy lượt chưa hoàn thành."
+    ],
+    [
+      "18",
+      "UC18",
+      "Quản lý rương lưu trữ",
+      "Người chơi",
+      "Cất, lấy vật phẩm và cho phép hoặc tắt chia sẻ nguyên liệu với hệ thống chế tạo."
+    ],
+    [
+      "19",
+      "UC19",
+      "Theo dõi tiến trình Campaign",
+      "Người chơi",
+      "Xem nhật ký, mục tiêu theo chương, bản đồ khám phá và ghim mục tiêu được hỗ trợ."
+    ],
+    [
+      "20",
+      "UC20",
+      "Trồng và thu hoạch cây",
+      "Người chơi",
+      "Gieo hạt, bổ sung nước và thu hoạch khi cây trưởng thành."
+    ],
+    [
+      "21",
+      "UC21",
+      "Ngủ qua đêm",
+      "Người chơi",
+      "Ngủ đến sáng khi đáp ứng điều kiện an toàn, trú ẩn và trạng thái sinh tồn."
+    ],
+    [
+      "22",
+      "UC22",
+      "Hồi sinh và thu hồi túi đồ",
+      "Người chơi",
+      "Hồi sinh trong Campaign; tìm và lấy lại vật phẩm bị rơi tùy thiết lập độ khó."
+    ],
+    [
+      "23",
+      "UC23",
+      "Sửa thiết bị Campaign",
+      "Người chơi",
+      "Khôi phục bảng điều khiển trạm khí tượng và sửa radio, máy phát phục vụ tuyến cứu hộ."
+    ],
+    [
+      "24",
+      "UC24",
+      "Nhập và xuất bản lưu",
+      "Người chơi",
+      "Xuất bản sao thế giới hoặc nhập tệp hợp lệ để phục hồi thành một thế giới riêng."
+    ]
+  ],
+  "specs": [
+    {
+      "id": "UC02",
+      "title": "Tiếp tục trò chơi đã lưu",
+      "description": "Người chơi mở lại một thế giới đã có tiến trình. Hệ thống kiểm tra snapshot, chế độ và phiên bản bộ sinh trước khi khôi phục; đây là luồng tiếp tục của UC02, tách khỏi thao tác tạo, đổi tên và xóa của UC01.",
+      "pre": [
+        "Người chơi đang ở màn hình quản lý thế giới.",
+        "Thế giới chưa bị xóa và có dữ liệu tiến trình hoặc bản phục hồi có thể kiểm tra."
+      ],
+      "flow": [
+        "Người chơi chọn thế giới và yêu cầu tiếp tục.",
+        "Hệ thống đọc metadata, kiểm tra snapshot và xác định chế độ cùng generatorVersion.",
+        "Hệ thống tái tạo đảo theo seed, khôi phục nhân vật, vật phẩm và trạng thái thế giới.",
+        "Với Campaign, hệ thống khôi phục thêm căn cứ, sản xuất, tiến trình chương và tuyến kết thúc.",
+        "Hệ thống mở màn chơi và thông báo nếu đã dùng bản phục hồi."
+      ],
+      "alternatives": [
+        "Snapshot gần nhất lỗi: thử previous hoặc checkpoint hợp lệ và cảnh báo có thể mất phần tiến trình mới.",
+        "Không có bản hợp lệ: dừng tải, giữ dữ liệu gốc; cho phép xuất dữ liệu để phục hồi qua UC24.",
+        "Thử lại sau thất bại của thử thách Campaign: sử dụng checkpoint theo UC13, không tạo thế giới mới."
+      ],
+      "post": "Thành công: phiên chơi khôi phục từ dữ liệu hợp lệ. Thất bại: không vào phiên có dữ liệu hỏng, không ghi đè dữ liệu chưa xác minh.",
+      "interaction": [
+        [
+          "Chọn tiếp tục thế giới.",
+          "Đọc và kiểm tra metadata, snapshot."
+        ],
+        [
+          "Tiếp tục khi có cảnh báo phục hồi.",
+          "Khôi phục bản hợp lệ và nêu giới hạn tiến trình."
+        ],
+        [
+          "Bắt đầu chơi hoặc xử lý lỗi.",
+          "Mở phiên hợp lệ hoặc giữ dữ liệu để sao lưu."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC02: Tiếp tục trò chơi đã lưu</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Người chơi mở lại một thế giới đã có tiến trình. Hệ thống kiểm tra snapshot, chế độ và phiên bản bộ sinh trước khi khôi phục; đây là luồng tiếp tục của UC02, tách khỏi thao tác tạo, đổi tên và xóa của UC01.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Người chơi đang ở màn hình quản lý thế giới.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Thế giới chưa bị xóa và có dữ liệu tiến trình hoặc bản phục hồi có thể kiểm tra.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Người chơi chọn thế giới và yêu cầu tiếp tục.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Hệ thống đọc metadata, kiểm tra snapshot và xác định chế độ cùng generatorVersion.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Hệ thống tái tạo đảo theo seed, khôi phục nhân vật, vật phẩm và trạng thái thế giới.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Với Campaign, hệ thống khôi phục thêm căn cứ, sản xuất, tiến trình chương và tuyến kết thúc.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">5. Hệ thống mở màn chơi và thông báo nếu đã dùng bản phục hồi.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Snapshot gần nhất lỗi: thử previous hoặc checkpoint hợp lệ và cảnh báo có thể mất phần tiến trình mới.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Không có bản hợp lệ: dừng tải, giữ dữ liệu gốc; cho phép xuất dữ liệu để phục hồi qua UC24.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Thử lại sau thất bại của thử thách Campaign: sử dụng checkpoint theo UC13, không tạo thế giới mới.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Thành công: phiên chơi khôi phục từ dữ liệu hợp lệ. Thất bại: không vào phiên có dữ liệu hỏng, không ghi đè dữ liệu chưa xác minh.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC02: Bảng tương tác chính của UC02: Tiếp tục trò chơi đã lưu</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Chọn tiếp tục thế giới.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Đọc và kiểm tra metadata, snapshot.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Tiếp tục khi có cảnh báo phục hồi.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Khôi phục bản hợp lệ và nêu giới hạn tiến trình.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Bắt đầu chơi hoặc xử lý lỗi.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Mở phiên hợp lệ hoặc giữ dữ liệu để sao lưu.</td></tr></table><p></p></div>"
+    },
+    {
+      "id": "UC03",
+      "title": "Lưu tiến trình trò chơi",
+      "description": "Use Case ghi nhận trạng thái thế giới để phục vụ UC02. Việc ghi được kích hoạt qua luồng lưu của trò chơi, chu kỳ tự lưu hoặc mốc tiến trình; tự lưu là hành vi nội bộ, không tạo thêm tác nhân ngoài.",
+      "pre": [
+        "Có thế giới đang hoạt động và trạng thái có thể chụp snapshot.",
+        "Kho lưu trữ cục bộ đã được khởi tạo."
+      ],
+      "flow": [
+        "Người chơi thực hiện thao tác dẫn tới yêu cầu lưu hoặc tiếp tục chơi đến thời điểm tự lưu.",
+        "Hệ thống chụp snapshot của nhân vật, Inventory, môi trường và dữ liệu theo chế độ.",
+        "Hệ thống mã hóa, kiểm tra dữ liệu và gửi yêu cầu ghi vào WorldRepository.",
+        "Hệ thống duy trì latest, previous; ghi checkpoint khi luồng nghiệp vụ yêu cầu.",
+        "Chỉ sau khi ghi hoàn tất, hệ thống báo lưu thành công."
+      ],
+      "alternatives": [
+        "Không ghi được IndexedDB: báo chưa lưu, giữ phiên hiện tại và cho phép thử lại.",
+        "Khởi hành Campaign: checkpoint và chuyến đi phải được lưu theo UC13; lỗi ghi chặn khởi hành hoặc hoàn vật tư theo thời điểm lỗi.",
+        "Trang bị ẩn hoặc rời trang: hệ thống yêu cầu lưu; không coi việc phát yêu cầu là bằng chứng đã ghi thành công."
+      ],
+      "post": "Thành công: có snapshot đã ghi để tiếp tục. Thất bại: không thông báo lưu thành công; người chơi có thể thử lại hoặc dùng UC24 để giữ bản sao khi phù hợp.",
+      "interaction": [
+        [
+          "Thực hiện thao tác cần lưu.",
+          "Chụp, kiểm tra và chuẩn bị snapshot."
+        ],
+        [
+          "Chờ phản hồi lưu.",
+          "Ghi dữ liệu và trả kết quả thực tế."
+        ],
+        [
+          "Thử lưu lại khi có lỗi.",
+          "Giữ phiên hiện tại; cập nhật trạng thái khi ghi thành công."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC03: Lưu tiến trình trò chơi</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Use Case ghi nhận trạng thái thế giới để phục vụ UC02. Việc ghi được kích hoạt qua luồng lưu của trò chơi, chu kỳ tự lưu hoặc mốc tiến trình; tự lưu là hành vi nội bộ, không tạo thêm tác nhân ngoài.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Có thế giới đang hoạt động và trạng thái có thể chụp snapshot.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Kho lưu trữ cục bộ đã được khởi tạo.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Người chơi thực hiện thao tác dẫn tới yêu cầu lưu hoặc tiếp tục chơi đến thời điểm tự lưu.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Hệ thống chụp snapshot của nhân vật, Inventory, môi trường và dữ liệu theo chế độ.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Hệ thống mã hóa, kiểm tra dữ liệu và gửi yêu cầu ghi vào WorldRepository.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Hệ thống duy trì latest, previous; ghi checkpoint khi luồng nghiệp vụ yêu cầu.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">5. Chỉ sau khi ghi hoàn tất, hệ thống báo lưu thành công.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Không ghi được IndexedDB: báo chưa lưu, giữ phiên hiện tại và cho phép thử lại.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Khởi hành Campaign: checkpoint và chuyến đi phải được lưu theo UC13; lỗi ghi chặn khởi hành hoặc hoàn vật tư theo thời điểm lỗi.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Trang bị ẩn hoặc rời trang: hệ thống yêu cầu lưu; không coi việc phát yêu cầu là bằng chứng đã ghi thành công.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Thành công: có snapshot đã ghi để tiếp tục. Thất bại: không thông báo lưu thành công; người chơi có thể thử lại hoặc dùng UC24 để giữ bản sao khi phù hợp.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC03: Bảng tương tác chính của UC03: Lưu tiến trình trò chơi</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Thực hiện thao tác cần lưu.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Chụp, kiểm tra và chuẩn bị snapshot.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Chờ phản hồi lưu.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Ghi dữ liệu và trả kết quả thực tế.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Thử lưu lại khi có lỗi.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Giữ phiên hiện tại; cập nhật trạng thái khi ghi thành công.</td></tr></table><p></p></div>"
+    },
+    {
+      "id": "UC08",
+      "title": "Xây dựng công trình và căn cứ",
+      "description": "Người chơi đặt công trình hỗ trợ trong Classic và các cấu kiện căn cứ, rương, luống trồng, giường hoặc trạm trong Campaign. Việc vận hành từng công trình sau khi đặt thuộc UC17, UC18, UC20 hoặc UC21.",
+      "pre": [
+        "Người chơi đang trong phiên cho phép xây dựng.",
+        "Có vật phẩm công trình và đáp ứng công nghệ, giới hạn của loại công trình tương ứng."
+      ],
+      "flow": [
+        "Người chơi chọn công trình từ Hotbar hoặc bảng xây dựng.",
+        "Hệ thống hiển thị bản xem trước và kiểm tra vị trí, va chạm, nền hoặc liên kết cấu kiện.",
+        "Người chơi điều chỉnh vị trí, hướng và xác nhận đặt.",
+        "Hệ thống kiểm tra lại điều kiện và chỉ tạo công trình sau khi trừ vật phẩm thành công.",
+        "Hệ thống cập nhật mô hình, va chạm và trạng thái công trình; Campaign yêu cầu lưu mốc."
+      ],
+      "alternatives": [
+        "Vị trí không hợp lệ hoặc thiếu vật phẩm: từ chối; không tạo công trình và không làm mất vật tư.",
+        "Hủy xem trước: kết thúc thao tác mà không trừ vật phẩm.",
+        "Tháo dỡ trong Campaign: kiểm tra điều kiện và chỗ nhận vật tư hoàn trả trước khi xóa công trình."
+      ],
+      "post": "Thành công: công trình và Inventory được cập nhật nhất quán. Thất bại: giữ nguyên vật phẩm và cấu trúc đang tồn tại.",
+      "interaction": [
+        [
+          "Chọn và điều chỉnh công trình.",
+          "Hiển thị bản xem trước, báo vị trí hợp lệ."
+        ],
+        [
+          "Xác nhận đặt.",
+          "Kiểm tra lại, trừ vật phẩm rồi tạo công trình."
+        ],
+        [
+          "Sử dụng hoặc yêu cầu tháo dỡ.",
+          "Mở chức năng tương ứng hoặc kiểm tra điều kiện tháo dỡ."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC08: Xây dựng công trình và căn cứ</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Người chơi đặt công trình hỗ trợ trong Classic và các cấu kiện căn cứ, rương, luống trồng, giường hoặc trạm trong Campaign. Việc vận hành từng công trình sau khi đặt thuộc UC17, UC18, UC20 hoặc UC21.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Người chơi đang trong phiên cho phép xây dựng.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Có vật phẩm công trình và đáp ứng công nghệ, giới hạn của loại công trình tương ứng.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Người chơi chọn công trình từ Hotbar hoặc bảng xây dựng.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Hệ thống hiển thị bản xem trước và kiểm tra vị trí, va chạm, nền hoặc liên kết cấu kiện.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Người chơi điều chỉnh vị trí, hướng và xác nhận đặt.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Hệ thống kiểm tra lại điều kiện và chỉ tạo công trình sau khi trừ vật phẩm thành công.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">5. Hệ thống cập nhật mô hình, va chạm và trạng thái công trình; Campaign yêu cầu lưu mốc.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Vị trí không hợp lệ hoặc thiếu vật phẩm: từ chối; không tạo công trình và không làm mất vật tư.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Hủy xem trước: kết thúc thao tác mà không trừ vật phẩm.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Tháo dỡ trong Campaign: kiểm tra điều kiện và chỗ nhận vật tư hoàn trả trước khi xóa công trình.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Thành công: công trình và Inventory được cập nhật nhất quán. Thất bại: giữ nguyên vật phẩm và cấu trúc đang tồn tại.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC08: Bảng tương tác chính của UC08: Xây dựng công trình và căn cứ</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Chọn và điều chỉnh công trình.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Hiển thị bản xem trước, báo vị trí hợp lệ.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Xác nhận đặt.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Kiểm tra lại, trừ vật phẩm rồi tạo công trình.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Sử dụng hoặc yêu cầu tháo dỡ.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Mở chức năng tương ứng hoặc kiểm tra điều kiện tháo dỡ.</td></tr></table><p></p></div>"
+    },
+    {
+      "id": "UC17",
+      "title": "Vận hành trạm sản xuất",
+      "description": "Người chơi tạo và quản lý lượt sản xuất tại trạm Campaign. Khác với chế tạo tức thời của UC07, nguyên liệu được chuyển thành job, sau đó thành phẩm được đưa vào kho đầu ra của trạm.",
+      "pre": [
+        "Đang chơi Campaign và đứng gần trạm phù hợp.",
+        "Công thức đã mở khóa và trạm còn chỗ trong hàng đợi."
+      ],
+      "flow": [
+        "Người chơi chọn công thức tại trạm; hệ thống hiển thị nguyên liệu và yêu cầu.",
+        "Hệ thống kiểm tra công nghệ, bản thiết kế, trạm, nguồn nguyên liệu và hàng đợi.",
+        "Nếu hợp lệ, hệ thống trừ nguyên liệu bằng giao dịch và tạo job trong hàng đợi.",
+        "Hệ thống xử lý theo thời gian mô phỏng khi có nhiên liệu và kho đầu ra còn chỗ.",
+        "Khi hoàn thành, hệ thống chuyển thành phẩm vào kho trạm và cập nhật tiến trình.",
+        "Người chơi lấy thành phẩm; hệ thống chuyển theo sức chứa túi và giữ phần dư tại trạm."
+      ],
+      "alternatives": [
+        "Thiếu nguyên liệu, sai trạm hoặc hàng đợi đầy: không tạo job và không trừ vật tư.",
+        "Chưa có nhiên liệu hoặc đầu ra đầy: job giữ trạng thái chờ; bổ sung nhiên liệu hoặc lấy bớt đầu ra để tiếp tục. Đây không phải điều kiện bắt buộc để tạo job ban đầu.",
+        "Hủy job chưa hoàn thành: chỉ xóa job khi hoàn nguyên liệu vào túi được; túi đầy thì giữ job.",
+        "Thiếu nhiên liệu khi đang xử lý: giữ tiến độ; không sinh thêm sản phẩm cho tới khi đủ điều kiện."
+      ],
+      "post": "Thành công: job, nhiên liệu, nguyên liệu và đầu ra phản ánh đúng giai đoạn sản xuất. Từ chối giao dịch: giữ dữ liệu liên quan; không làm mất nguyên liệu hoặc thành phẩm.",
+      "interaction": [
+        [
+          "Chọn công thức và tạo lượt.",
+          "Kiểm tra điều kiện, trừ nguyên liệu và thêm job."
+        ],
+        [
+          "Bổ sung nhiên liệu hoặc hủy lượt.",
+          "Tiếp tục xử lý hoặc hoàn nguyên liệu khi đủ chỗ."
+        ],
+        [
+          "Lấy thành phẩm.",
+          "Chuyển theo sức chứa, giữ phần dư trong kho trạm."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC17: Vận hành trạm sản xuất</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Người chơi tạo và quản lý lượt sản xuất tại trạm Campaign. Khác với chế tạo tức thời của UC07, nguyên liệu được chuyển thành job, sau đó thành phẩm được đưa vào kho đầu ra của trạm.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Đang chơi Campaign và đứng gần trạm phù hợp.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Công thức đã mở khóa và trạm còn chỗ trong hàng đợi.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Người chơi chọn công thức tại trạm; hệ thống hiển thị nguyên liệu và yêu cầu.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Hệ thống kiểm tra công nghệ, bản thiết kế, trạm, nguồn nguyên liệu và hàng đợi.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Nếu hợp lệ, hệ thống trừ nguyên liệu bằng giao dịch và tạo job trong hàng đợi.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Hệ thống xử lý theo thời gian mô phỏng khi có nhiên liệu và kho đầu ra còn chỗ.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">5. Khi hoàn thành, hệ thống chuyển thành phẩm vào kho trạm và cập nhật tiến trình.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">6. Người chơi lấy thành phẩm; hệ thống chuyển theo sức chứa túi và giữ phần dư tại trạm.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Thiếu nguyên liệu, sai trạm hoặc hàng đợi đầy: không tạo job và không trừ vật tư.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Chưa có nhiên liệu hoặc đầu ra đầy: job giữ trạng thái chờ; bổ sung nhiên liệu hoặc lấy bớt đầu ra để tiếp tục. Đây không phải điều kiện bắt buộc để tạo job ban đầu.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Hủy job chưa hoàn thành: chỉ xóa job khi hoàn nguyên liệu vào túi được; túi đầy thì giữ job.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Thiếu nhiên liệu khi đang xử lý: giữ tiến độ; không sinh thêm sản phẩm cho tới khi đủ điều kiện.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Thành công: job, nhiên liệu, nguyên liệu và đầu ra phản ánh đúng giai đoạn sản xuất. Từ chối giao dịch: giữ dữ liệu liên quan; không làm mất nguyên liệu hoặc thành phẩm.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC17: Bảng tương tác chính của UC17: Vận hành trạm sản xuất</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Chọn công thức và tạo lượt.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Kiểm tra điều kiện, trừ nguyên liệu và thêm job.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Bổ sung nhiên liệu hoặc hủy lượt.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Tiếp tục xử lý hoặc hoàn nguyên liệu khi đủ chỗ.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Lấy thành phẩm.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Chuyển theo sức chứa, giữ phần dư trong kho trạm.</td></tr></table><p></p></div>"
+    },
+    {
+      "id": "UC18",
+      "title": "Quản lý rương lưu trữ",
+      "description": "Người chơi cất và lấy vật phẩm trong rương Campaign, đồng thời quyết định rương có được dùng làm nguồn nguyên liệu chế tạo hay không. Rương lưu trữ khác với rương kho báu của UC05.",
+      "pre": [
+        "Đang chơi Campaign và có thể tương tác với rương lưu trữ.",
+        "Rương và Inventory đã được khởi tạo."
+      ],
+      "flow": [
+        "Người chơi mở giao diện rương.",
+        "Hệ thống hiển thị vật phẩm ở rương, túi và trạng thái chia sẻ nguyên liệu.",
+        "Người chơi chọn cất hoặc lấy một loại vật phẩm.",
+        "Hệ thống chuyển lượng vật phẩm mà nơi nhận có thể chứa; phần chưa chuyển giữ ở nguồn.",
+        "Người chơi bật hoặc tắt chia sẻ nguyên liệu; hệ thống cập nhật quyền dùng rương cho chế tạo trong phạm vi hỗ trợ."
+      ],
+      "alternatives": [
+        "Nơi nhận đầy: không chuyển thêm và thông báo số lượng còn tại nguồn.",
+        "Chỉ chuyển được một phần: cập nhật số thực chuyển, không xóa phần dư.",
+        "Tắt chia sẻ hoặc ngoài phạm vi: hệ thống chế tạo không dùng nguyên liệu từ rương đó."
+      ],
+      "post": "Vật phẩm được bảo toàn giữa túi và rương; quyền chia sẻ phản ánh lựa chọn của người chơi.",
+      "interaction": [
+        [
+          "Mở rương.",
+          "Hiển thị hai kho và quyền chia sẻ."
+        ],
+        [
+          "Cất hoặc lấy vật phẩm.",
+          "Chuyển theo sức chứa và giữ phần dư."
+        ],
+        [
+          "Đổi quyền chia sẻ nguyên liệu.",
+          "Cập nhật nguồn nguyên liệu chế tạo được phép."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC18: Quản lý rương lưu trữ</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Người chơi cất và lấy vật phẩm trong rương Campaign, đồng thời quyết định rương có được dùng làm nguồn nguyên liệu chế tạo hay không. Rương lưu trữ khác với rương kho báu của UC05.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Đang chơi Campaign và có thể tương tác với rương lưu trữ.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Rương và Inventory đã được khởi tạo.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Người chơi mở giao diện rương.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Hệ thống hiển thị vật phẩm ở rương, túi và trạng thái chia sẻ nguyên liệu.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Người chơi chọn cất hoặc lấy một loại vật phẩm.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Hệ thống chuyển lượng vật phẩm mà nơi nhận có thể chứa; phần chưa chuyển giữ ở nguồn.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">5. Người chơi bật hoặc tắt chia sẻ nguyên liệu; hệ thống cập nhật quyền dùng rương cho chế tạo trong phạm vi hỗ trợ.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Nơi nhận đầy: không chuyển thêm và thông báo số lượng còn tại nguồn.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Chỉ chuyển được một phần: cập nhật số thực chuyển, không xóa phần dư.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Tắt chia sẻ hoặc ngoài phạm vi: hệ thống chế tạo không dùng nguyên liệu từ rương đó.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Vật phẩm được bảo toàn giữa túi và rương; quyền chia sẻ phản ánh lựa chọn của người chơi.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC18: Bảng tương tác chính của UC18: Quản lý rương lưu trữ</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Mở rương.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Hiển thị hai kho và quyền chia sẻ.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Cất hoặc lấy vật phẩm.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Chuyển theo sức chứa và giữ phần dư.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Đổi quyền chia sẻ nguyên liệu.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Cập nhật nguồn nguyên liệu chế tạo được phép.</td></tr></table><p></p></div>"
+    },
+    {
+      "id": "UC19",
+      "title": "Theo dõi tiến trình Campaign",
+      "description": "Người chơi xem nhật ký, mục tiêu theo chương và bản đồ khám phá để định hướng các hoạt động Campaign. Tiến trình được cập nhật từ sự kiện gameplay; việc mở giao diện không tự hoàn thành mục tiêu.",
+      "pre": [
+        "Đang chơi Campaign.",
+        "Dữ liệu chương, nhật ký và khám phá đã được khởi tạo."
+      ],
+      "flow": [
+        "Người chơi mở nhật ký, mục tiêu hoặc bản đồ.",
+        "Hệ thống hiển thị chương hiện tại, mục tiêu đạt và chưa đạt cùng dữ liệu đã khám phá.",
+        "Người chơi chọn mục tiêu hoặc tài liệu để xem chi tiết, ghim mục tiêu khi chức năng cho phép.",
+        "Người chơi quay lại gameplay và thực hiện hoạt động tương ứng.",
+        "Hệ thống cập nhật tiến trình từ sự kiện hợp lệ và mở nội dung tiếp theo khi đủ điều kiện."
+      ],
+      "alternatives": [
+        "Chưa khám phá hoặc chưa tìm được tài liệu: chỉ hiển thị thông tin đã có.",
+        "Mục tiêu chưa đạt: giữ trạng thái đang thực hiện và chỉ ra yêu cầu tương ứng.",
+        "Chọn lại mục tiêu đã hoàn tất: xem kết quả; không cấp lại tiến trình hoặc phần thưởng."
+      ],
+      "post": "Người chơi có thông tin định hướng hiện tại; tiến trình chỉ thay đổi theo điều kiện gameplay được xác nhận.",
+      "interaction": [
+        [
+          "Mở nhật ký hoặc bản đồ.",
+          "Hiển thị dữ liệu đã khám phá và tiến trình chương."
+        ],
+        [
+          "Chọn hoặc ghim mục tiêu.",
+          "Hiển thị hướng dẫn và trạng thái hỗ trợ."
+        ],
+        [
+          "Thực hiện hoạt động trong thế giới.",
+          "Đối chiếu sự kiện; cập nhật mốc khi đủ điều kiện."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC19: Theo dõi tiến trình Campaign</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Người chơi xem nhật ký, mục tiêu theo chương và bản đồ khám phá để định hướng các hoạt động Campaign. Tiến trình được cập nhật từ sự kiện gameplay; việc mở giao diện không tự hoàn thành mục tiêu.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Đang chơi Campaign.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Dữ liệu chương, nhật ký và khám phá đã được khởi tạo.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Người chơi mở nhật ký, mục tiêu hoặc bản đồ.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Hệ thống hiển thị chương hiện tại, mục tiêu đạt và chưa đạt cùng dữ liệu đã khám phá.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Người chơi chọn mục tiêu hoặc tài liệu để xem chi tiết, ghim mục tiêu khi chức năng cho phép.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Người chơi quay lại gameplay và thực hiện hoạt động tương ứng.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">5. Hệ thống cập nhật tiến trình từ sự kiện hợp lệ và mở nội dung tiếp theo khi đủ điều kiện.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Chưa khám phá hoặc chưa tìm được tài liệu: chỉ hiển thị thông tin đã có.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Mục tiêu chưa đạt: giữ trạng thái đang thực hiện và chỉ ra yêu cầu tương ứng.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Chọn lại mục tiêu đã hoàn tất: xem kết quả; không cấp lại tiến trình hoặc phần thưởng.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Người chơi có thông tin định hướng hiện tại; tiến trình chỉ thay đổi theo điều kiện gameplay được xác nhận.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC19: Bảng tương tác chính của UC19: Theo dõi tiến trình Campaign</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Mở nhật ký hoặc bản đồ.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Hiển thị dữ liệu đã khám phá và tiến trình chương.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Chọn hoặc ghim mục tiêu.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Hiển thị hướng dẫn và trạng thái hỗ trợ.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Thực hiện hoạt động trong thế giới.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Đối chiếu sự kiện; cập nhật mốc khi đủ điều kiện.</td></tr></table><p></p></div>"
+    },
+    {
+      "id": "UC20",
+      "title": "Trồng và thu hoạch cây",
+      "description": "Người chơi gieo hạt tại luống Campaign, cung cấp nước và thu hoạch thực phẩm hoặc thảo dược khi cây trưởng thành.",
+      "pre": [
+        "Đang chơi Campaign và tương tác được với luống trồng.",
+        "Có hạt giống phù hợp khi yêu cầu gieo; có nước khi yêu cầu tưới."
+      ],
+      "flow": [
+        "Người chơi chọn gieo hạt vào luống trống.",
+        "Hệ thống kiểm tra và trừ hạt, tạo trạng thái cây.",
+        "Người chơi tưới; hệ thống cập nhật lượng nước. Mưa có thể hỗ trợ cây ngoài mái che.",
+        "Hệ thống tăng trưởng cây theo thời gian mô phỏng khi đủ nước.",
+        "Người chơi yêu cầu thu hoạch cây trưởng thành.",
+        "Hệ thống kiểm tra sức chứa toàn bộ sản phẩm và hạt trả lại, giao vật phẩm rồi làm trống luống."
+      ],
+      "alternatives": [
+        "Luống đã có cây hoặc thiếu hạt: không gieo và không trừ vật tư.",
+        "Cây thiếu nước: giữ cây và chờ điều kiện tăng trưởng.",
+        "Cây chưa chín hoặc túi không đủ chỗ nhận toàn bộ: từ chối thu hoạch, giữ nguyên cây."
+      ],
+      "post": "Thành công: trạng thái cây, hạt, nước và sản phẩm cập nhật nhất quán. Thất bại: không làm mất cây hoặc vật tư của thao tác bị từ chối.",
+      "interaction": [
+        [
+          "Gieo và tưới cây.",
+          "Kiểm tra vật tư, cập nhật cây và nước."
+        ],
+        [
+          "Chờ cây phát triển.",
+          "Mô phỏng tăng trưởng khi đủ nước."
+        ],
+        [
+          "Thu hoạch.",
+          "Giao đủ đầu ra rồi làm trống luống; từ chối khi túi đầy."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC20: Trồng và thu hoạch cây</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Người chơi gieo hạt tại luống Campaign, cung cấp nước và thu hoạch thực phẩm hoặc thảo dược khi cây trưởng thành.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Đang chơi Campaign và tương tác được với luống trồng.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Có hạt giống phù hợp khi yêu cầu gieo; có nước khi yêu cầu tưới.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Người chơi chọn gieo hạt vào luống trống.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Hệ thống kiểm tra và trừ hạt, tạo trạng thái cây.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Người chơi tưới; hệ thống cập nhật lượng nước. Mưa có thể hỗ trợ cây ngoài mái che.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Hệ thống tăng trưởng cây theo thời gian mô phỏng khi đủ nước.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">5. Người chơi yêu cầu thu hoạch cây trưởng thành.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">6. Hệ thống kiểm tra sức chứa toàn bộ sản phẩm và hạt trả lại, giao vật phẩm rồi làm trống luống.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Luống đã có cây hoặc thiếu hạt: không gieo và không trừ vật tư.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Cây thiếu nước: giữ cây và chờ điều kiện tăng trưởng.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Cây chưa chín hoặc túi không đủ chỗ nhận toàn bộ: từ chối thu hoạch, giữ nguyên cây.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Thành công: trạng thái cây, hạt, nước và sản phẩm cập nhật nhất quán. Thất bại: không làm mất cây hoặc vật tư của thao tác bị từ chối.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC20: Bảng tương tác chính của UC20: Trồng và thu hoạch cây</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Gieo và tưới cây.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Kiểm tra vật tư, cập nhật cây và nước.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Chờ cây phát triển.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Mô phỏng tăng trưởng khi đủ nước.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Thu hoạch.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Giao đủ đầu ra rồi làm trống luống; từ chối khi túi đầy.</td></tr></table><p></p></div>"
+    },
+    {
+      "id": "UC21",
+      "title": "Ngủ qua đêm",
+      "description": "Người chơi ngủ đến sáng khi đủ điều kiện trú ẩn và an toàn. Thời tiết, sản xuất và các tác động sinh tồn vẫn tiến triển theo thời gian được mô phỏng.",
+      "pre": [
+        "Đang ở ban đêm, dưới mái trú ẩn và trên nền khô.",
+        "Không trong hoạt động cản trở ngủ; đủ ấm, khô, thức ăn và nước; không có sinh vật nguy hiểm quá gần."
+      ],
+      "flow": [
+        "Người chơi yêu cầu ngủ từ công trình hỗ trợ.",
+        "Hệ thống kiểm tra điều kiện và tính thời gian tới sáng cùng chi phí đói, khát.",
+        "Nếu hợp lệ, hệ thống tiến thời gian theo bước mô phỏng và cập nhật môi trường, sản xuất, chỉ số sinh tồn.",
+        "Khi tới sáng, hệ thống đánh thức, cập nhật số đêm sống sót và yêu cầu lưu mốc."
+      ],
+      "alternatives": [
+        "Điều kiện chưa đạt: từ chối và hiển thị nguyên nhân cụ thể.",
+        "Nhân vật chết trong lúc mô phỏng: ngừng ngủ và xử lý UC22 trong Campaign.",
+        "Lưu mốc lỗi: báo chưa lưu; không mặc định thao tác ghi đã thành công."
+      ],
+      "post": "Ngủ thành công: thời gian tới sáng và các hệ thống đã cập nhật. Bị từ chối: không tiến thời gian ngủ.",
+      "interaction": [
+        [
+          "Yêu cầu ngủ.",
+          "Kiểm tra an toàn, môi trường và chỉ số."
+        ],
+        [
+          "Bắt đầu ngủ khi được phép.",
+          "Mô phỏng thời gian cùng các tác động."
+        ],
+        [
+          "Tiếp tục sau khi thức dậy.",
+          "Cập nhật trạng thái và yêu cầu lưu mốc."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC21: Ngủ qua đêm</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Người chơi ngủ đến sáng khi đủ điều kiện trú ẩn và an toàn. Thời tiết, sản xuất và các tác động sinh tồn vẫn tiến triển theo thời gian được mô phỏng.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Đang ở ban đêm, dưới mái trú ẩn và trên nền khô.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Không trong hoạt động cản trở ngủ; đủ ấm, khô, thức ăn và nước; không có sinh vật nguy hiểm quá gần.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Người chơi yêu cầu ngủ từ công trình hỗ trợ.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Hệ thống kiểm tra điều kiện và tính thời gian tới sáng cùng chi phí đói, khát.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Nếu hợp lệ, hệ thống tiến thời gian theo bước mô phỏng và cập nhật môi trường, sản xuất, chỉ số sinh tồn.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Khi tới sáng, hệ thống đánh thức, cập nhật số đêm sống sót và yêu cầu lưu mốc.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Điều kiện chưa đạt: từ chối và hiển thị nguyên nhân cụ thể.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Nhân vật chết trong lúc mô phỏng: ngừng ngủ và xử lý UC22 trong Campaign.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Lưu mốc lỗi: báo chưa lưu; không mặc định thao tác ghi đã thành công.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Ngủ thành công: thời gian tới sáng và các hệ thống đã cập nhật. Bị từ chối: không tiến thời gian ngủ.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC21: Bảng tương tác chính của UC21: Ngủ qua đêm</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Yêu cầu ngủ.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Kiểm tra an toàn, môi trường và chỉ số.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Bắt đầu ngủ khi được phép.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Mô phỏng thời gian cùng các tác động.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Tiếp tục sau khi thức dậy.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Cập nhật trạng thái và yêu cầu lưu mốc.</td></tr></table><p></p></div>"
+    },
+    {
+      "id": "UC22",
+      "title": "Hồi sinh và thu hồi túi đồ",
+      "description": "Khi nhân vật chết trong Campaign, hệ thống đưa nhân vật về vị trí hồi sinh an toàn. Vật phẩm có thể rơi thành túi tùy độ khó; người chơi có thể tìm và lấy lại.",
+      "pre": [
+        "Đang chơi Campaign và nhân vật hết máu.",
+        "Đã có điểm xuất phát; giường hồi sinh có thể được chọn trước đó."
+      ],
+      "flow": [
+        "Nhân vật hết máu; hệ thống hủy các hoạt động đang thực hiện.",
+        "Theo độ khó, hệ thống chuyển vật phẩm phải rơi sang túi đồ tại vị trí chết.",
+        "Hệ thống tìm vị trí an toàn gần giường đã chọn hoặc điểm xuất phát; khôi phục trạng thái nhân vật theo quy tắc hồi sinh.",
+        "Người chơi xem vị trí túi trên bản đồ và quay lại tương tác.",
+        "Hệ thống chuyển vật phẩm theo sức chứa túi nhân vật và giữ lại phần chưa lấy."
+      ],
+      "alternatives": [
+        "Không có giường hợp lệ hoặc vị trí bị cản: tìm điểm an toàn dự phòng.",
+        "Độ khó không làm rơi đồ hoặc không có vật phẩm phải rơi: hồi sinh mà không tạo túi trống.",
+        "Inventory đầy: phần chưa nhận vẫn ở túi rơi, không bị xóa."
+      ],
+      "post": "Nhân vật tiếp tục ở vị trí an toàn; vật phẩm được giữ theo thiết lập độ khó và khả năng thu hồi thực tế.",
+      "interaction": [
+        [
+          "Nhân vật chết trong Campaign.",
+          "Xử lý vật phẩm rơi và tìm điểm hồi sinh."
+        ],
+        [
+          "Tiếp tục từ điểm nghỉ.",
+          "Khôi phục các chỉ số theo quy tắc."
+        ],
+        [
+          "Quay lại lấy túi đồ.",
+          "Chuyển theo sức chứa; bảo toàn phần dư."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC22: Hồi sinh và thu hồi túi đồ</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Khi nhân vật chết trong Campaign, hệ thống đưa nhân vật về vị trí hồi sinh an toàn. Vật phẩm có thể rơi thành túi tùy độ khó; người chơi có thể tìm và lấy lại.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Đang chơi Campaign và nhân vật hết máu.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Đã có điểm xuất phát; giường hồi sinh có thể được chọn trước đó.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Nhân vật hết máu; hệ thống hủy các hoạt động đang thực hiện.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Theo độ khó, hệ thống chuyển vật phẩm phải rơi sang túi đồ tại vị trí chết.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Hệ thống tìm vị trí an toàn gần giường đã chọn hoặc điểm xuất phát; khôi phục trạng thái nhân vật theo quy tắc hồi sinh.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Người chơi xem vị trí túi trên bản đồ và quay lại tương tác.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">5. Hệ thống chuyển vật phẩm theo sức chứa túi nhân vật và giữ lại phần chưa lấy.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Không có giường hợp lệ hoặc vị trí bị cản: tìm điểm an toàn dự phòng.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Độ khó không làm rơi đồ hoặc không có vật phẩm phải rơi: hồi sinh mà không tạo túi trống.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Inventory đầy: phần chưa nhận vẫn ở túi rơi, không bị xóa.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Nhân vật tiếp tục ở vị trí an toàn; vật phẩm được giữ theo thiết lập độ khó và khả năng thu hồi thực tế.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC22: Bảng tương tác chính của UC22: Hồi sinh và thu hồi túi đồ</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Nhân vật chết trong Campaign.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Xử lý vật phẩm rơi và tìm điểm hồi sinh.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Tiếp tục từ điểm nghỉ.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Khôi phục các chỉ số theo quy tắc.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Quay lại lấy túi đồ.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Chuyển theo sức chứa; bảo toàn phần dư.</td></tr></table><p></p></div>"
+    },
+    {
+      "id": "UC23",
+      "title": "Sửa thiết bị Campaign",
+      "description": "Người chơi khôi phục thiết bị phục vụ tiến trình Campaign. Bảng điều khiển trạm khí tượng yêu cầu lắp vật tư và giải mạch; tháp tín hiệu yêu cầu sửa radio, máy phát để đáp ứng tuyến cứu hộ của UC13.",
+      "pre": [
+        "Đang chơi Campaign, tiếp cận được giao diện hoặc vị trí thiết bị tương ứng.",
+        "Đáp ứng các điều kiện tiến trình của thiết bị; tháp yêu cầu công nghệ cấp 3 và tọa độ đảo."
+      ],
+      "flow": [
+        "Người chơi chọn thiết bị và yêu cầu sửa.",
+        "Hệ thống xác định loại thiết bị, trạng thái đã sửa, điều kiện tiếp cận và vật tư.",
+        "Với trạm khí tượng, hệ thống nhận vật tư lắp mạch một lần; người chơi xoay đầu nối và thử mạch.",
+        "Khi mạch nối đúng nguồn và cảm biến, hệ thống ghi nhận bảng điều khiển hoạt động và cập nhật tiến trình.",
+        "Với tháp tín hiệu, hệ thống giao dịch trừ radio, pin, dây đồng và thỏi sắt; chỉ sau giao dịch thành công mới đánh dấu đã sửa.",
+        "Hệ thống cập nhật điều kiện liên quan và yêu cầu lưu mốc. Sửa tháp chưa đồng nghĩa đủ toàn bộ điều kiện khởi hành."
+      ],
+      "alternatives": [
+        "Thiếu tiến trình hoặc vật tư: từ chối thao tác, không trừ thêm vật tư.",
+        "Vật tư mạch đã lắp: không thu lại chi phí lắp khi người chơi chỉnh hoặc thử mạch tiếp.",
+        "Mạch chưa đạt: thông báo trạng thái để chỉnh tiếp; giữ vật tư đã lắp.",
+        "Tháp đã sửa: không thực hiện lại giao dịch. Lỗi lưu mốc: báo chưa ghi, cho phép xử lý lưu lại."
+      ],
+      "post": "Thành công: đúng thiết bị được khôi phục và tiến trình liên quan cập nhật. Thao tác từ chối không làm mất vật tư; điều kiện tuyến cứu hộ vẫn được UC13 kiểm tra riêng.",
+      "interaction": [
+        [
+          "Chọn sửa thiết bị.",
+          "Kiểm tra điều kiện và chi phí theo loại."
+        ],
+        [
+          "Lắp, chỉnh mạch hoặc sửa tháp.",
+          "Thực hiện giao dịch; kiểm tra kết quả thiết bị."
+        ],
+        [
+          "Theo dõi trạng thái.",
+          "Cập nhật tiến trình và yêu cầu lưu mốc."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC23: Sửa thiết bị Campaign</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Người chơi khôi phục thiết bị phục vụ tiến trình Campaign. Bảng điều khiển trạm khí tượng yêu cầu lắp vật tư và giải mạch; tháp tín hiệu yêu cầu sửa radio, máy phát để đáp ứng tuyến cứu hộ của UC13.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Đang chơi Campaign, tiếp cận được giao diện hoặc vị trí thiết bị tương ứng.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Đáp ứng các điều kiện tiến trình của thiết bị; tháp yêu cầu công nghệ cấp 3 và tọa độ đảo.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Người chơi chọn thiết bị và yêu cầu sửa.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Hệ thống xác định loại thiết bị, trạng thái đã sửa, điều kiện tiếp cận và vật tư.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Với trạm khí tượng, hệ thống nhận vật tư lắp mạch một lần; người chơi xoay đầu nối và thử mạch.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Khi mạch nối đúng nguồn và cảm biến, hệ thống ghi nhận bảng điều khiển hoạt động và cập nhật tiến trình.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">5. Với tháp tín hiệu, hệ thống giao dịch trừ radio, pin, dây đồng và thỏi sắt; chỉ sau giao dịch thành công mới đánh dấu đã sửa.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">6. Hệ thống cập nhật điều kiện liên quan và yêu cầu lưu mốc. Sửa tháp chưa đồng nghĩa đủ toàn bộ điều kiện khởi hành.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Thiếu tiến trình hoặc vật tư: từ chối thao tác, không trừ thêm vật tư.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Vật tư mạch đã lắp: không thu lại chi phí lắp khi người chơi chỉnh hoặc thử mạch tiếp.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Mạch chưa đạt: thông báo trạng thái để chỉnh tiếp; giữ vật tư đã lắp.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Tháp đã sửa: không thực hiện lại giao dịch. Lỗi lưu mốc: báo chưa ghi, cho phép xử lý lưu lại.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Thành công: đúng thiết bị được khôi phục và tiến trình liên quan cập nhật. Thao tác từ chối không làm mất vật tư; điều kiện tuyến cứu hộ vẫn được UC13 kiểm tra riêng.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC23: Bảng tương tác chính của UC23: Sửa thiết bị Campaign</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Chọn sửa thiết bị.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Kiểm tra điều kiện và chi phí theo loại.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Lắp, chỉnh mạch hoặc sửa tháp.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Thực hiện giao dịch; kiểm tra kết quả thiết bị.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Theo dõi trạng thái.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Cập nhật tiến trình và yêu cầu lưu mốc.</td></tr></table><p></p></div>"
+    },
+    {
+      "id": "UC24",
+      "title": "Nhập và xuất bản lưu",
+      "description": "Người chơi giữ bản sao dữ liệu thế giới bằng tệp và nhập bản sao hợp lệ để phục hồi. Tệp xuất dữ liệu hỏng phục vụ phục hồi thủ công không được mặc định coi là bản chơi có thể nhập lại.",
+      "pre": [
+        "Người chơi đang ở màn hình quản lý thế giới.",
+        "Có thế giới cần xuất hoặc tệp bản lưu cần nhập."
+      ],
+      "flow": [
+        "Người chơi chọn xuất bản sao một thế giới.",
+        "Hệ thống đọc dữ liệu và cung cấp tệp sao lưu; nếu dữ liệu lỗi thì xuất dữ liệu gốc phục vụ phục hồi kèm cảnh báo.",
+        "Khi cần khôi phục, người chơi chọn nhập và cung cấp tệp.",
+        "Hệ thống kiểm tra định dạng, phiên bản, metadata và các snapshot có trong tệp.",
+        "Với tệp hợp lệ, hệ thống tạo định danh thế giới mới, ghi dữ liệu và cập nhật danh sách để tiếp tục qua UC02."
+      ],
+      "alternatives": [
+        "Tệp sai định dạng, quá giới hạn hoặc snapshot không hợp lệ: từ chối và nêu lỗi.",
+        "Tệp chỉ chứa dữ liệu phục hồi thô: yêu cầu kiểm tra, sửa dữ liệu trước khi nhập lại.",
+        "Lỗi ghi: không báo nhập thành công; giữ các thế giới hiện có.",
+        "Tên trùng: hệ thống xử lý tên của bản nhập; không ghi đè thế giới cũ."
+      ],
+      "post": "Xuất thành công: người chơi nhận tệp bản sao hoặc dữ liệu phục hồi được phân biệt rõ. Nhập thành công: có thế giới riêng với dữ liệu hợp lệ; bản gốc không bị ghi đè.",
+      "interaction": [
+        [
+          "Chọn xuất thế giới.",
+          "Tạo tệp và phân biệt bản sao với dữ liệu phục hồi."
+        ],
+        [
+          "Chọn tệp để nhập.",
+          "Kiểm tra định dạng, phiên bản và snapshot."
+        ],
+        [
+          "Tiếp tục từ bản nhập.",
+          "Tạo thế giới riêng sau khi ghi thành công."
+        ]
+      ],
+      "html": "<div style=\"font-family:'Times New Roman';font-size:13pt;color:#000\"><h4 style=\"font-family:'Times New Roman';font-size:13pt;color:#000;margin:10pt 0 5pt;page-break-after:avoid\">UC24: Nhập và xuất bản lưu</h4><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">1. Mô tả</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Người chơi giữ bản sao dữ liệu thế giới bằng tệp và nhập bản sao hợp lệ để phục hồi. Tệp xuất dữ liệu hỏng phục vụ phục hồi thủ công không được mặc định coi là bản chơi có thể nhập lại.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">2. Điều kiện kích hoạt (Preconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Người chơi đang ở màn hình quản lý thế giới.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Có thế giới cần xuất hoặc tệp bản lưu cần nhập.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">3. Luồng sự kiện chính (Main Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">1. Người chơi chọn xuất bản sao một thế giới.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">2. Hệ thống đọc dữ liệu và cung cấp tệp sao lưu; nếu dữ liệu lỗi thì xuất dữ liệu gốc phục vụ phục hồi kèm cảnh báo.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">3. Khi cần khôi phục, người chơi chọn nhập và cung cấp tệp.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">4. Hệ thống kiểm tra định dạng, phiên bản, metadata và các snapshot có trong tệp.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">5. Với tệp hợp lệ, hệ thống tạo định danh thế giới mới, ghi dữ liệu và cập nhật danh sách để tiếp tục qua UC02.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">4. Luồng sự kiện thay thế (Alternative Flow)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Tệp sai định dạng, quá giới hạn hoặc snapshot không hợp lệ: từ chối và nêu lỗi.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Tệp chỉ chứa dữ liệu phục hồi thô: yêu cầu kiểm tra, sửa dữ liệu trước khi nhập lại.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Lỗi ghi: không báo nhập thành công; giữ các thế giới hiện có.</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">– Tên trùng: hệ thống xử lý tên của bản nhập; không ghi đè thế giới cũ.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">5. Hậu điều kiện (Postconditions)</p><p style=\"margin:3pt 0;text-align:justify;line-height:115%\">Xuất thành công: người chơi nhận tệp bản sao hoặc dữ liệu phục hồi được phân biệt rõ. Nhập thành công: có thế giới riêng với dữ liệu hợp lệ; bản gốc không bị ghi đè.</p><p style=\"font-weight:bold;margin:8pt 0 3pt;page-break-after:avoid\">6. Bảng tương tác chính</p><p style=\"font-size:12pt;font-weight:bold;font-style:italic;text-align:center;page-break-after:avoid\">Bảng UC24: Bảng tương tác chính của UC24: Nhập và xuất bản lưu</p><table style=\"border-collapse:collapse;width:100%;font-family:'Times New Roman';font-size:12pt\"><tr><th style=\"border:1px solid black;padding:5pt;width:48%\">Hành động của tác nhân</th><th style=\"border:1px solid black;padding:5pt;width:52%\">Phản hồi của hệ thống</th></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Chọn xuất thế giới.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">1. Tạo tệp và phân biệt bản sao với dữ liệu phục hồi.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Chọn tệp để nhập.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">2. Kiểm tra định dạng, phiên bản và snapshot.</td></tr><tr><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Tiếp tục từ bản nhập.</td><td style=\"border:1px solid black;padding:5pt;vertical-align:top\">3. Tạo thế giới riêng sau khi ghi thành công.</td></tr></table><p></p></div>"
+    }
+  ],
+  "captions": {
+    "3": "Sơ đồ Use Case tổng quát của Island Survival: Escape",
+    "4": "Sơ đồ Use Case sinh tồn và căn cứ Campaign",
+    "5": "Sơ đồ Use Case tiến trình và kết thúc Campaign",
+    "6": "Sơ đồ Use Case quản lý thế giới và bản lưu",
+    "7": "Biểu đồ hoạt động quản lý thế giới",
+    "8": "Biểu đồ hoạt động thu thập tài nguyên và phần thưởng",
+    "9": "Biểu đồ hoạt động chế tạo vật phẩm",
+    "10": "Biểu đồ hoạt động lắp ráp bè",
+    "11": "Biểu đồ hoạt động thoát khỏi đảo",
+    "12": "Biểu đồ hoạt động vận hành trạm sản xuất (UC17)",
+    "13": "Biểu đồ hoạt động sửa thiết bị Campaign (UC23)",
+    "14": "Biểu đồ tuần tự Quản lý thế giới",
+    "15": "Biểu đồ tuần tự Thu thập tài nguyên và phần thưởng",
+    "16": "Biểu đồ tuần tự Chế tạo vật phẩm",
+    "17": "Biểu đồ tuần tự Lắp ráp bè",
+    "18": "Biểu đồ tuần tự chuẩn bị khởi hành (UC13)",
+    "19": "Biểu đồ tuần tự kết quả và phục hồi Campaign (UC13)",
+    "20": "Biểu đồ tuần tự vận hành trạm sản xuất (UC17)",
+    "21": "Biểu đồ tuần tự sửa thiết bị Campaign (UC23)",
+    "22": "Giao diện main menu",
+    "23": "Giao diện settings",
+    "24": "Giao diện HUD",
+    "25": "Giao diện Inventory và Crafting"
+  }
+}

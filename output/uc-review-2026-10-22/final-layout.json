@@ -1,0 +1,5 @@
+{
+ "figurePrefix":"Hình 3.",
+ "activityAnchor":"Các Hình 3.7–3.13",
+ "activityText":"Các Hình 3.7–3.13 sử dụng hai swimlane Người chơi và Hệ thống Game để phân chia trách nhiệm [13]. Các nhánh kết thúc được gom qua nút merge về một ActivityFinalNode theo quy ước trình bày của báo cáo [14]. Hình 3.7 chọn kịch bản tạo mới của UC01. Hình 3.12 mô tả xếp lượt, chờ điều kiện, sản xuất và lấy đầu ra; hủy lượt được trình bày trong đặc tả UC17. Nút kết thúc biểu thị kết thúc lần xử lý trong hình, không đồng nghĩa kết thúc trò chơi."
+}

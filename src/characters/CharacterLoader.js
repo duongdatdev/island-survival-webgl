@@ -85,6 +85,10 @@ export class CharacterLoader {
     }
 
     async load(gl, assetManager, characterDef) {
+        if (characterDef.model) {
+            return assetManager.loadGLTFModel(characterDef.model, characterDef.model,
+                { nativeScale: true, targetSize: [1, 1, 1] });
+        }
         const objPath = CharacterRegistry.getObjPath(characterDef);
 
         if (this._cache.has(objPath)) {
@@ -132,7 +136,7 @@ export class CharacterLoader {
     }
 
     getCached(characterDef) {
-        const objPath = CharacterRegistry.getObjPath(characterDef);
+        const objPath = characterDef.model || CharacterRegistry.getObjPath(characterDef);
         return this._cache.get(objPath) || null;
     }
 

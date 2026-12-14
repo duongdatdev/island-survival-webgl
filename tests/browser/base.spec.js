@@ -232,7 +232,7 @@ test('crop watering/rain, herb harvest, upgraded water storage, smoker fuel and 
         const c = window.__GAME_ENGINE__.scenes.activeScene.campaign; c.production.update(600); c.production.update(600); c.ui.render();
         return c.registry.structures.get(ids.planter).crop;
     }, ids);
-    expect(dry.progress).toBe(600); expect(dry.waterSeconds).toBe(0); await expect(page.locator('[data-action="harvest"]')).toBeDisabled();
+    expect(dry.progress).toBe(900); expect(dry.waterSeconds).toBe(0); await expect(page.locator('[data-action="harvest"]')).toBeEnabled();
     await page.evaluate(() => { const c = window.__GAME_ENGINE__.scenes.activeScene.campaign; c.production.update(1200, { rainFactor: 1 }); c.ui.render(); });
     await page.locator('[data-action="harvest"]').click();
     expect(await page.evaluate(() => window.__GAME_ENGINE__.scenes.activeScene.inventory.getCount('carrot'))).toBe(3);
@@ -255,7 +255,7 @@ test('crop watering/rain, herb harvest, upgraded water storage, smoker fuel and 
             const p = [Math.cos(angle + delta) * (island.radius + extent), 0, Math.sin(angle + delta) * (island.radius + extent)];
             const result = c.registry.place('fish_trap', p, 0, s.inventory); if (result.ok) { trap = result.structure; break coastSearch; }
         }
-        if (!trap) throw new Error('no shallow trap position'); c.production.update(300); c.ui.open('structure', trap.id); return trap.id;
+        if (!trap) throw new Error('no shallow trap position'); c.production.update(600); c.ui.open('structure', trap.id); return trap.id;
     });
     await page.locator('[data-action="collect"][data-arg="raw_fish"]').click();
     expect(await page.evaluate(async () => window.__GAME_ENGINE__.scenes.activeScene.saveController.save(false))).toBe(true);

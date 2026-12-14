@@ -25,6 +25,7 @@ import { RepairCircuit } from './RepairCircuit.js';
 import { FieldSurvey } from './FieldSurvey.js';
 import { WreckSalvage } from './WreckSalvage.js';
 import { MineExtraction, MINE_WORK_SECONDS, MINE_BATCH_SIZE } from './MineExtraction.js';
+import { configureCampaignSurvival } from './CampaignSurvival.js';
 
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
@@ -80,9 +81,7 @@ export class CampaignController {
         scene.player.position.set([spawn[0], spawn[1] + 0.9, spawn[2]]);
         scene.camera._firstUpdate = true;
         scene.characterRenderer.draw = () => {};
-        scene.vitals.hungerDrainRate = CAMPAIGN_BALANCE.hungerDrainPerSecond * this.difficulty.metabolism;
-        scene.vitals.thirstDrainRate = CAMPAIGN_BALANCE.thirstDrainPerSecond * this.difficulty.metabolism;
-        scene.vitals.healthDrainRate *= this.difficulty.damage;
+        configureCampaignSurvival(scene.vitals, scene.exposure, this.difficulty);
         const applyDamage = scene.vitals.applyDamage.bind(scene.vitals);
         scene.vitals.applyDamage = (amount, source) => {
             if (this.respawnProtection <= 0) applyDamage(amount * this.difficulty.damage, source);
@@ -266,20 +265,20 @@ export class CampaignController {
         const player = this.scene.player;
         const position = player.position;
         const ground = this.scene.terrain.getHeight(position[0], position[2]);
-        const maximum = this.scene.inventory.hasItem('dive_kit') ? 120 : 45;
+        const maximum = this.scene.inventory.hasItem('dive_kit') ? CAMPAIGN_BALANCE.equippedOxygenSeconds : CAMPAIGN_BALANCE.basicOxygenSeconds;
         this.refreshCollision();
         if (ground < -0.4) {
             player.velocity[1] = 0;
             player.grounded = false;
             if (this.swimY === undefined) this.swimY = -0.25;
             const input = this.scene.engine.input;
-            if (input.isKeyDown('Space')) this.swimY += seconds * 1.7;
-            if (input.isKeyDown('ControlLeft') || input.isKeyDown('ControlRight')) this.swimY -= seconds * 1.7;
+            if (input.isKeyDown('Space')) this.swimY += seconds * CAMPAIGN_BALANCE.verticalSwimSpeed;
+            if (input.isKeyDown('ControlLeft') || input.isKeyDown('ControlRight')) this.swimY -= seconds * CAMPAIGN_BALANCE.verticalSwimSpeed;
             this.swimY = Math.max(ground + 0.9, Math.min(-0.2, this.swimY));
             position[1] = this.swimY;
         } else {
             this.swimY = undefined;
-            this.oxygen = Math.min(maximum, (this.oxygen ?? maximum) + seconds * 15);
+            this.oxygen = Math.min(maximum, (this.oxygen ?? maximum) + seconds * CAMPAIGN_BALANCE.oxygenRegenPerSecond);
         }
         const collisionStart = ground >= -0.4 && player.grounded !== false ? this.collision.stepUp(position, previous, this.scene.terrain, player.collider.radius, player.collider.height) : previous;
         const requestedY = position[1];
@@ -305,12 +304,13 @@ export class CampaignController {
             this.swimY = position[1];
             this.oxygen = Math.min(maximum, this.oxygen ?? maximum);
             if (position[1] < -0.8) {
+                const depletedSeconds = Math.max(0, seconds - this.oxygen);
                 this.oxygen = Math.max(0, this.oxygen - seconds);
                 const deaths = this.deaths;
-                if (!this.oxygen) this.scene.vitals.applyDamage(seconds * 8, 'drowning');
+                if (depletedSeconds > 0) this.scene.vitals.applyDamage(depletedSeconds * CAMPAIGN_BALANCE.drowningDamagePerSecond, 'drowning');
                 if (this.deaths !== deaths) { player.updateModelMatrix(); return true; }
                 this.ui.hint(`Lặn · Oxy ${Math.ceil(this.oxygen)}/${maximum}s · Space nổi lên · Ctrl lặn xuống`);
-            } else this.oxygen = Math.min(maximum, this.oxygen + seconds * 15);
+            } else this.oxygen = Math.min(maximum, this.oxygen + seconds * CAMPAIGN_BALANCE.oxygenRegenPerSecond);
         }
         if (this.wreckSalvage?.active) this.updateSalvage(seconds);
         if (this.mineExtraction?.active) this.updateMining(seconds);
@@ -478,7 +478,7 @@ export class CampaignController {
                 action: () => this.startMining(face) });
         }
         for (const debris of this.scene.debrisManager.debris) {
-            if (!debris.isCollected && !debris.isExpired && debris.canPickup(player)) candidates.push({ position: debris.position,
+            if (!debris.isCollected && !debris.isExpired && debris.canPickup(player)) candidates.push({ position: debris.position, hintHeight: this.pickupHintHeight(debris),
                 label: `Nhặt ${debris.debrisDef.name}`, action: () => {
                     const reward = debris.debrisDef.gives;
                     if (this.scene.inventory.addItem(reward.resourceId, reward.amount)) {
@@ -489,7 +489,7 @@ export class CampaignController {
         }
         this.refreshResourceIndex();
         for (const resource of this.resourceIndex.queryRadius(Array.from(player), 3)) {
-            if (!resource.isCollected && distance(player, resource.position) < 3) candidates.push({ position: resource.position,
+            if (!resource.isCollected && distance(player, resource.position) < 3) candidates.push({ position: resource.position, hintHeight: this.pickupHintHeight(resource),
                 label: `Nhặt ${resource.resourceDef.name}`, action: () => {
                     const ore = ['iron_ore', 'copper_ore'].includes(resource.resourceId);
                     if (ore && !this.scene.inventory.hasItem('stone_pickaxe') && !this.scene.inventory.hasItem('iron_pickaxe')) { this.scene._showNotification('Cần cuốc để khai thác quặng.'); return; }
@@ -521,7 +521,7 @@ export class CampaignController {
         }
         for (const record of this.registry.nearby(player, 3)) {
             if (record.type === 'doorway' && [...this.registry.structures.values()].some(child => child.type === 'door' && child.parentId === record.id)) continue;
-            candidates.push({ position: record.position, preference: record.type === 'door' ? 1 : 0,
+            candidates.push({ position: record.position, hintHeight: STRUCTURE_DEFINITIONS[record.type].size[1] + 0.15, preference: record.type === 'door' ? 1 : 0,
             label: record.type === 'door' ? 'Mở / đóng cửa' : `Dùng ${STRUCTURE_DEFINITIONS[record.type].name}`, action: () => {
                 if (record.type === 'door') { record.open = !record.open; this.saveMilestone(); }
                 else this.ui.open('structure', record.id);
@@ -560,9 +560,14 @@ export class CampaignController {
             } });
         }
         const nearest = candidates.sort((a, b) => distance(player, a.position) - (a.preference || 0) - distance(player, b.position) + (b.preference || 0))[0];
-        if (this.swimY === undefined || this.swimY > -0.8) this.ui.hint(nearest ? `${input.getBindingDisplayName('interact')} · ${nearest.label}` : '');
-        else if (nearest) this.ui.hint(`${input.getBindingDisplayName('interact')} · ${nearest.label} · Space nổi lên · Ctrl lặn xuống`);
+        if (this.swimY === undefined || this.swimY > -0.8) this.ui.hint(nearest ? `${input.getBindingDisplayName('interact')} · ${nearest.label}` : '', nearest?.position, nearest?.hintHeight);
+        else if (nearest) this.ui.hint(`${input.getBindingDisplayName('interact')} · ${nearest.label} · Space nổi lên · Ctrl lặn xuống`, nearest.position, nearest.hintHeight);
         if (nearest && input.isActionPressed('interact')) { input.consumeAction('interact', { keepHeld: !!nearest.keepHeld }); nearest.action(); }
+    }
+
+    pickupHintHeight(entity) {
+        const top = entity.mesh?.targetSize ? entity.mesh.targetSize[1] / 2 : entity.mesh?.bounds?.max[1] ?? 0.3;
+        return Math.max(0.15, top * (entity.scale?.[1] ?? 1)) + 0.2;
     }
 
     refreshResourceIndex() {
@@ -688,7 +693,7 @@ export class CampaignController {
         this.scene.vitals._setVital('thirst', 65);
         this.scene.exposure.setState({ warmth: 75, wetness: 0 });
         this.swimY = undefined;
-        this.oxygen = inventory.hasItem('dive_kit') ? 120 : 45;
+        this.oxygen = inventory.hasItem('dive_kit') ? CAMPAIGN_BALANCE.equippedOxygenSeconds : CAMPAIGN_BALANCE.basicOxygenSeconds;
         this.respawnProtection = 4;
         this.scene.inventoryController.renderInventory();
         this.scene._showNotification(dropped ? 'Đã tỉnh lại tại điểm nghỉ. Túi đồ được đánh dấu trên bản đồ.' : 'Đã tỉnh lại tại điểm nghỉ. Không có đồ bị rơi.');
@@ -834,7 +839,7 @@ export class CampaignController {
         return { ...this.progress.snapshot(), registry: this.registry.snapshot(), production: this.production.snapshot(),
             playSeconds: this.playSeconds, markers: this.markers, discovered: [...this.discovered], pinnedRecipe: this.pinnedRecipe, pinnedObjective: this.pinnedObjective,
             deathBags: this.deathBags.map(bag => ({ id: bag.id, position: bag.position, slots: bag.container.snapshot() })), nextBag: this.nextBag,
-            fishing: this.fishing.snapshot(), hookReward: this.hook.snapshot(), oxygen: this.oxygen ?? 45, swimY: this.swimY ?? null, deaths: this.deaths,
+            fishing: this.fishing.snapshot(), hookReward: this.hook.snapshot(), oxygen: this.oxygen ?? CAMPAIGN_BALANCE.basicOxygenSeconds, swimY: this.swimY ?? null, deaths: this.deaths,
             ending: this.ending.snapshot(), claimedCaches: [...this.claimedCaches], torchLit: this.torchLit,
             islandEvents: this.islandEvents.snapshot(), wildlife: this.scene.wildlife.snapshot(), stationCircuit: this.stationCircuit.snapshot(), fieldSurvey: this.fieldSurvey.snapshot(), wreckSalvage: this.wreckSalvage.snapshot(), mineExtraction: this.mineExtraction?.snapshot() };
     }
@@ -863,7 +868,7 @@ export class CampaignController {
         this.deaths = saved.deaths || 0;
         this.fishing.restore(saved.fishing);
         this.hook.restore(saved.hookReward);
-        this.oxygen = saved.oxygen ?? 45;
+        this.oxygen = saved.oxygen ?? CAMPAIGN_BALANCE.basicOxygenSeconds;
         this.swimY = saved.swimY ?? undefined;
         this.scene.isFishing = !!this.fishing.state && this.fishing.state.phase !== 'landed';
         this.scene.camera._firstUpdate = true;

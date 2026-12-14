@@ -327,7 +327,7 @@ export class InventoryController {
 
         scene.inventory.removeItemAt(index, 1);
         scene.vitals[action.method](effect.amount);
-        scene.firstPersonViewModel?.playAction(effect.type === 'thirst' ? 'drink' : effect.type === 'hunger' ? 'eat' : 'repair');
+        scene.firstPersonViewModel?.playAction(effect.type === 'thirst' ? 'drink' : effect.type === 'hunger' ? 'eat' : 'repair', item.id);
         if (effect.type === 'thirst') scene.campaign?.events.emit('drank', { id: 'fresh_water' });
         scene.campaign?.saveMilestone();
         scene._showNotification(`${definition.icon} ${action.verb} ${definition.name}! ${action.label} +${effect.amount}`);

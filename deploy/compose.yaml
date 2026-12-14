@@ -1,0 +1,47 @@
+name: island-survival
+services:
+  multiplayer:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: '3000'
+      DATA_DIR: /app/server-data
+      MAX_PLAYERS: '8'
+      MAX_ROOMS: '16'
+    volumes:
+      - worlds:/app/server-data
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  gateway:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    environment:
+      ISLAND_ORIGIN_SECRET: ${ISLAND_ORIGIN_SECRET:?required}
+      NGINX_ENVSUBST_FILTER: ISLAND_ORIGIN_SECRET
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on:
+      multiplayer:
+        condition: service_healthy
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./tunnel.yml:/etc/cloudflared/config.yml:ro
+      - ./credentials.json:/etc/cloudflared/credentials.json:ro
+    depends_on:
+      - gateway
+    read_only: true
+    cap_drop: [ALL]
+volumes:
+  worlds:

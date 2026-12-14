@@ -32,7 +32,8 @@ export class CharacterRenderer {
         }
 
         shader.setUniformMatrix4fv('uModelMatrix', m);
-        this.mesh.draw(drawMode);
+        if (def.model) this.mesh.draw(shader, m, drawMode);
+        else this.mesh.draw(drawMode);
     }
 
     delete() {

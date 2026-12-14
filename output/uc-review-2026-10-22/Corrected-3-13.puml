@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 5
+|Người chơi|
+start
+:Chọn thiết bị Campaign cần sửa;
+|Hệ thống Game|
+if (Sửa tháp tín hiệu?) then ([Có])
+ :Kiểm tra chưa sửa, công nghệ cấp 3\nvà tọa độ đảo;
+ if (Đủ điều kiện và trừ vật tư thành công?) then ([Có])
+  :Đánh dấu tháp đã sửa; phát sự kiện,\nlên lịch lưu mốc;
+ else ([Không])
+  :Báo điều kiện thiếu hoặc đã sửa,\nkhông tiêu hao thêm;
+ endif
+else ([Bảng điều khiển khí tượng])
+ :Kiểm tra vật tư đã lắp; nếu chưa,\nkiểm tra vị trí, cổng trạm và vật tư;
+ if (Đã lắp hoặc lắp thành công?) then ([Có])
+  |Người chơi|
+  :Xoay đầu nối và chọn thử mạch;
+  |Hệ thống Game|
+  :Kiểm tra mạch nguồn qua ba cảm biến;
+  if (Mạch đạt yêu cầu?) then ([Có])
+   :Phát sự kiện thiết bị đã sửa,\nlên lịch lưu mốc;
+  else ([Không])
+   :Hiện lỗi mạch; giữ vật tư đã lắp,\ncho phép chỉnh lại ở lần tiếp theo;
+  endif
+ else ([Không])
+  :Báo không thể lắp; không trừ vật tư;
+ endif
+endif
+stop
+@enduml

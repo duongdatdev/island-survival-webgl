@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+left to right direction
+actor "Người chơi" as P
+rectangle "Island Survival: Escape · Các nhóm chức năng" {
+usecase "Quản lý thế giới và bản lưu\nUC01–03, UC24" as U0
+usecase "Điều khiển và sử dụng vật phẩm\nUC04, UC06" as U1
+usecase "Thu thập và chế tạo\nUC05, UC07" as U2
+usecase "Căn cứ và sản xuất\nUC08, UC17–18, UC20" as U3
+usecase "Nấu ăn và câu cá\nUC09–10" as U4
+usecase "Chiến đấu, nghỉ và hồi sinh\nUC11, UC21–22" as U5
+usecase "Tiến trình và thiết bị Campaign\nUC19, UC23" as U6
+usecase "Lắp bè và thoát khỏi đảo\nUC12–13" as U7
+usecase "Cài đặt, hướng dẫn, thành tựu\nUC14–16" as U8
+}
+P -- U0
+P -- U1
+P -- U2
+P -- U3
+P -- U4
+P -- U5
+P -- U6
+P -- U7
+P -- U8
+@enduml

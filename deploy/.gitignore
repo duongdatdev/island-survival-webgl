@@ -1,0 +1,6 @@
+.env
+.dev.vars
+credentials.json
+server.tgz
+dist/
+.wrangler/

@@ -23,8 +23,24 @@ export class ObjParser {
         const indices = [];
         
         const vertexCache = {};
+        const backVertexCache = new Map();
         let vertexIndexCounter = 0;
         let currentColor = [0.6, 0.6, 0.6];
+        let currentMaterial = '';
+        let doubleSided = false;
+
+        // Leaf cards need a back surface in every render path, including
+        // instancing and shadows. Separate vertices keep back normals correct.
+        const backVertex = (front) => {
+            if (backVertexCache.has(front)) return backVertexCache.get(front);
+            const back = vertexIndexCounter++;
+            positions.push(...positions.slice(front * 3, front * 3 + 3));
+            normals.push(...normals.slice(front * 3, front * 3 + 3).map(value => -value));
+            texCoords.push(...texCoords.slice(front * 2, front * 2 + 2));
+            colors.push(...colors.slice(front * 4, front * 4 + 4));
+            backVertexCache.set(front, back);
+            return back;
+        };
 
         for (let i = 0; i < lines.length; i++) {
             const line = lines[i].trim();
@@ -41,6 +57,8 @@ export class ObjParser {
                 rawTexCoords.push(parseFloat(parts[1]), parseFloat(parts[2]));
             } else if (type === 'usemtl') {
                 const matName = parts[1] || '';
+                currentMaterial = matName;
+                doubleSided = /leaves|leaf|foliage|needle/i.test(matName);
                 currentColor = this.getColorForMaterial(matName);
             } else if (type === 'f') {
                 const faceIndices = [];
@@ -48,7 +66,8 @@ export class ObjParser {
                     const vertexStr = parts[j];
                     if (!vertexStr) continue;
 
-                    let idx = vertexCache[vertexStr];
+                    const vertexKey = `${currentMaterial}:${vertexStr}`;
+                    let idx = vertexCache[vertexKey];
                     if (idx === undefined) {
                         const indicesParts = vertexStr.split('/');
                         const posIdx = parseInt(indicesParts[0]);
@@ -75,20 +94,15 @@ export class ObjParser {
                         colors.push(currentColor[0], currentColor[1], currentColor[2], 1.0);
 
                         idx = vertexIndexCounter++;
-                        vertexCache[vertexStr] = idx;
+                        vertexCache[vertexKey] = idx;
                     }
                     faceIndices.push(idx);
                 }
 
-                if (faceIndices.length === 3) {
-                    indices.push(faceIndices[0], faceIndices[1], faceIndices[2]);
-                } else if (faceIndices.length === 4) {
-                    indices.push(faceIndices[0], faceIndices[1], faceIndices[2]);
-                    indices.push(faceIndices[0], faceIndices[2], faceIndices[3]);
-                } else {
-                    for (let j = 1; j < faceIndices.length - 1; j++) {
-                        indices.push(faceIndices[0], faceIndices[j], faceIndices[j + 1]);
-                    }
+                for (let j = 1; j < faceIndices.length - 1; j++) {
+                    const a = faceIndices[0], b = faceIndices[j], c = faceIndices[j + 1];
+                    indices.push(a, b, c);
+                    if (doubleSided) indices.push(backVertex(a), backVertex(c), backVertex(b));
                 }
             }
         }

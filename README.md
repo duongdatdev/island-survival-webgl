@@ -132,6 +132,7 @@ index.css     Game interface styles
 
 ## Documentation
 
+- [Project audit and feature recommendations, 18 October 2026 (Vietnamese)](tasks/project-audit-2026-10-18.vi.md) records the latest fixes, checks and proposed priorities.
 - `docs/GDD.md` describes the game vision and core loop.
 - `docs/GAME_RULES.md` covers gameplay rules and controls in detail.
 - `docs/SYSTEMS.md` documents the main technical systems.

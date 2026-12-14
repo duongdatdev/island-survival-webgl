@@ -23,15 +23,15 @@ export class NetworkMenu {
                     <button id="network-refresh" type="button">Làm mới</button>
                     <button id="network-host" type="button">Tạo phòng</button>
                 </div>
-                <p class="network-help">Server cùng mạng: nhập IP của máy chủ và cổng, ví dụ <code>192.168.1.10:3000</code>. Thế giới chơi đơn vẫn nằm riêng trên máy này.</p>
+                <p class="network-help">Người host chạy server riêng. Kết nối bằng IP và cổng, ví dụ <code>192.168.1.10:3000</code>.</p>
             </div>
             <form id="network-form" hidden>
                 <button id="network-back" type="button" class="network-back">← Danh sách server</button>
                 <div id="network-bookmark-fields" hidden><label for="network-bookmark-name">Tên server</label><input id="network-bookmark-name" maxlength="48" placeholder="Server của bạn bè"></div>
-                <label for="network-name">Tên người chơi</label><input id="network-name" name="name" maxlength="24" required autocomplete="nickname" value="Người sống sót">
+                <div id="network-player-fields"><label for="network-name">Tên người chơi</label><input id="network-name" name="name" maxlength="24" required autocomplete="nickname" value="Người sống sót"></div>
                 <label for="network-server">Địa chỉ server (IP hoặc tên miền)</label><input id="network-server" name="url" type="text" required spellcheck="false" placeholder="192.168.1.10:3000 hoặc localhost:3000">
-                <details><summary>Server có mật khẩu truy cập</summary><label for="network-server-password">Mật khẩu server</label><input id="network-server-password" name="serverPassword" type="password" maxlength="128" autocomplete="off"></details>
-                <div class="network-tabs" role="group" aria-label="Chế độ kết nối">
+                <details id="network-server-auth"><summary>Server có mật khẩu truy cập</summary><label for="network-server-password">Mật khẩu server</label><input id="network-server-password" name="serverPassword" type="password" maxlength="128" autocomplete="off"></details>
+                <div id="network-actions" class="network-tabs" role="group" aria-label="Chế độ kết nối">
                     <button id="network-create-tab" type="button" aria-pressed="true">Tạo phòng</button>
                     <button id="network-join-tab" type="button" aria-pressed="false">Vào phòng</button>
                 </div>
@@ -41,13 +41,12 @@ export class NetworkMenu {
                     <div><label for="network-seed">Seed (tùy chọn)</label><input id="network-seed" maxlength="64" placeholder="Ngẫu nhiên"></div></div>
                 </div>
                 <div id="network-join-fields" hidden><label for="network-room-choice">Đảo trên server</label><select id="network-room-choice"><option value="">Tự chọn đảo mặc định</option></select>
-                <button id="network-find-worlds" class="network-back" type="button">Tải danh sách đảo</button>
-                <label for="network-room">Mã phòng (tùy chọn)</label><input id="network-room" maxlength="6" minlength="6" spellcheck="false" autocomplete="off" placeholder="Để trống để vào đảo mặc định"></div>
-                <label for="network-password">Mật khẩu phòng (nếu có)</label><input id="network-password" name="password" type="password" maxlength="128" autocomplete="off">
+                <button id="network-find-worlds" class="network-back" type="button">Tải danh sách đảo</button></div>
+                <div id="network-room-field"><label for="network-room">Mã phòng (tùy chọn)</label><input id="network-room" maxlength="6" minlength="6" spellcheck="false" autocomplete="off" placeholder="Để trống để vào đảo mặc định"></div>
+                <div id="network-room-auth"><label for="network-password">Mật khẩu phòng (nếu có)</label><input id="network-password" name="password" type="password" maxlength="128" autocomplete="off"></div>
                 <p id="network-error" role="alert"></p><p id="network-status" role="status" aria-live="polite"></p>
-                <button id="network-save-server" type="button" hidden>Lưu server</button>
+                <button id="network-save-server" type="submit" hidden>Lưu server</button>
                 <button id="network-submit" type="submit" class="menu-btn primary">Tạo phòng & lên đảo</button>
-                <p class="network-help">Người host chạy gói Dedicated Server riêng. Người chơi mở bản game này và nhập địa chỉ máy host.</p>
             </form>
         </section>`;
         document.body.append(this.element);
@@ -58,7 +57,7 @@ export class NetworkMenu {
         this.element.querySelector('#network-close').onclick = () => this.close();
         this.element.querySelector('#network-create-tab').onclick = () => this.select('create');
         this.element.querySelector('#network-join-tab').onclick = () => this.select('join');
-        this.form.onsubmit = event => { event.preventDefault(); this.connect(); };
+        this.form.onsubmit = event => { event.preventDefault(); this.bookmarkMode ? this.saveBookmark() : this.connect(); };
         this.get('back').onclick = () => this.showServers();
         this.get('direct-connect').onclick = () => this.showConnection('join');
         this.get('add-server').onclick = () => {
@@ -75,7 +74,6 @@ export class NetworkMenu {
             try { this.bookmarks.remove(this.selectedId); this.selectedId = null; this.showServers(); }
             catch { this.get('list-status').textContent = 'Không lưu được thay đổi trong trình duyệt.'; }
         };
-        this.get('save-server').onclick = () => this.saveBookmark();
         this.get('refresh').onclick = () => this.refreshServers();
         this.get('host').onclick = () => this.showConnection('create');
         this.get('join-selected').onclick = () => {
@@ -116,11 +114,12 @@ export class NetworkMenu {
         if (this.busy) return;
         this.action = action;
         for (const kind of ['create', 'join']) {
-            this.get(kind + '-fields').hidden = kind !== action;
+            this.get(kind + '-fields').hidden = this.bookmarkMode || kind !== action;
             this.get(kind + '-tab').setAttribute('aria-pressed', String(kind === action));
         }
         this.get('room').required = false;
-        this.get('room').disabled = action !== 'join';
+        this.get('room-field').hidden = !this.bookmarkMode && action !== 'join';
+        this.get('room').disabled = !this.bookmarkMode && action !== 'join';
         this.get('submit').textContent = action === 'create' ? 'Tạo phòng & lên đảo' : 'Kết nối & lên đảo';
         this.get('error').textContent = '';
     }
@@ -138,7 +137,7 @@ export class NetworkMenu {
         const list = this.get('server-list'); list.replaceChildren();
         if (!this.servers.length) {
             const empty = document.createElement('p'); empty.className = 'network-help network-server-empty';
-            empty.textContent = 'Chưa có server đã lưu. Thêm địa chỉ của bạn bè hoặc chọn Kết nối trực tiếp. Người host chạy server riêng trên máy tính hoặc VPS.';
+            empty.textContent = 'Chưa có server đã lưu.';
             list.append(empty);
         }
         for (const server of this.servers) {
@@ -178,8 +177,12 @@ export class NetworkMenu {
     }
     showConnection(action, bookmark = false) {
         if (this.busy) return;
+        this.bookmarkMode = bookmark;
         this.get('servers-view').hidden = true; this.form.hidden = false;
         this.get('bookmark-fields').hidden = !bookmark; this.get('save-server').hidden = !bookmark;
+        for (const name of ['player-fields', 'server-auth', 'actions', 'room-auth', 'submit']) this.get(name).hidden = bookmark;
+        this.get('name').disabled = bookmark;
+        this.get('status').textContent = '';
         this.select(action);
         this.get(bookmark ? 'bookmark-name' : 'name').focus();
     }

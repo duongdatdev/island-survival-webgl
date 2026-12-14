@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+skinparam maxMessageSize 155
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+actor "Người chơi" as P
+participant "Giao diện" as UI
+participant "Thiết bị" as D
+participant "Túi / tiến trình" as I
+P -> UI : Chọn sửa thiết bị (UC23)
+UI -> D : Yêu cầu sửa
+alt Tháp tín hiệu
+D -> D : Kiểm tra công nghệ, tọa độ, trạng thái
+D -> I : Giao dịch trừ vật tư sửa tháp
+alt Đủ điều kiện
+I --> D : Đã trừ vật tư
+D -> I : Ghi tháp đã sửa; yêu cầu lưu mốc
+else Không đủ / đã sửa
+D --> UI : Từ chối; không trừ thêm
+end
+else Bảng điều khiển khí tượng
+D -> D : Kiểm tra vị trí và điều kiện tiếp cận
+D -> I : Lắp vật tư nếu chưa lắp
+I --> D : Đã lắp / báo thiếu vật tư
+P -> UI : Xoay đầu nối; thử mạch
+UI -> D : Kiểm tra nguồn và cảm biến
+alt Mạch đạt yêu cầu
+D -> I : Ghi thiết bị hoạt động; yêu cầu lưu mốc
+else Mạch chưa đạt
+D --> UI : Hiện lỗi mạch; giữ vật tư đã lắp
+end
+end
+UI --> P : Cập nhật trạng thái / điều kiện còn thiếu
+@enduml

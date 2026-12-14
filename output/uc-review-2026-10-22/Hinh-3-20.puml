@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+skinparam maxMessageSize 155
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+actor "Người chơi" as P
+participant "Giao diện trạm" as UI
+participant "Sản xuất" as S
+participant "Túi / rương" as I
+P -> UI : Chọn công thức tại trạm (UC17)
+UI -> S : Yêu cầu thêm lượt sản xuất
+S -> S : Kiểm tra mở khóa, trạm, hàng đợi
+S -> I : Giao dịch trừ nguyên liệu
+alt Không hợp lệ / thiếu nguyên liệu
+I --> S : Từ chối; không thay đổi vật tư
+S --> UI : Hiện nguyên nhân
+else Tạo lượt thành công
+I --> S : Đã trừ nguyên liệu
+S -> S : Thêm job vào hàng đợi
+loop Cập nhật theo thời gian mô phỏng
+alt Thiếu nhiên liệu / kho đầu ra đầy
+S -> S : Giữ tiến độ; chuyển trạng thái chờ
+else Đủ điều kiện
+S -> S : Tiêu hao nhiên liệu; tăng tiến độ
+end
+end
+S -> S : Hoàn thành; đưa sản phẩm vào kho trạm
+P -> UI : Lấy thành phẩm
+UI -> I : Chuyển theo sức chứa túi
+I --> UI : Số nhận; phần dư vẫn ở trạm
+end
+UI --> P : Cập nhật hàng đợi và vật phẩm
+@enduml

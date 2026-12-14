@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+!pragma useVerticalIf on
+start
+:Chọn thoát đảo / tuyến kết thúc;
+if (Chế độ Classic?) then (Có)
+ :Kiểm tra phạm vi và\nkhung, phao, mái chèo;
+ if (Đủ điều kiện?) then (Có)
+  :Chạy cảnh rời đảo;\nghi nhận kết quả Classic;
+ else (Không)
+  :Hiện điều kiện còn thiếu;
+ endif
+else (Campaign)
+ :Kiểm tra chương, tọa độ,\nthiết bị và vật tư của tuyến;
+ if (Đủ điều kiện?) then (Có)
+  :Lưu checkpoint trước khởi hành;
+  if (Ghi checkpoint thành công?) then (Có)
+   :Giao dịch trừ vật tư;\nchuẩn bị trạng thái chuyến đi;
+   if (Trừ vật tư và lưu chuyến đi thành công?) then (Có)
+    :Bắt đầu thử thách bè buồm / cứu hộ;
+    :Xử lý kết quả, lưu và thử lại\ntheo Hình 3.19;
+   else (Không)
+    :Hoàn vật tư nếu đã trừ;\nhủy chuyến đi, báo lỗi;
+   endif
+  else (Không)
+   :Dừng khởi hành; giữ vật tư, báo lỗi;
+  endif
+ else (Không)
+  :Hiện điều kiện còn thiếu;
+ endif
+endif
+stop
+@enduml

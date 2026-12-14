@@ -1,0 +1,61 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 1
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+skinparam maxMessageSize 225
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Người chơi" as P
+participant "ui :\nCampaignUI" as UI
+participant "controller :\nCampaignController" as C
+participant "production :\nProductionSystem" as S
+participant "output :\nItemContainer" as O
+P -> UI : Chọn công thức có thời gian
+UI -> C : craft(id)
+C -> S : craft(id, ...)
+activate S
+S -> S : checkCraft(...)
+alt Không hợp lệ
+ S --> C : {ok:false, error}
+else Hợp lệ
+ S -> S : transactCraft(sources, ...)
+ alt Giao dịch thất bại
+  S --> C : {ok:false, error}
+ else Đã trừ nguyên liệu
+  S -> S : station.jobs.push(job),\nphát productionQueued
+  S --> C : {ok:true, job}
+  C -> C : saveMilestone()
+ end
+end
+deactivate S
+C --> UI : result
+UI -> UI : render(); report(result)
+loop Mỗi bước mô phỏng; có job đầu hàng đợi
+ C -> S : update(dt, env)
+ S -> O : canAdd(id, count)
+ O --> S : true / false
+ alt Đầu ra đầy / thiếu nhiên liệu cần thiết
+  S -> S : Giữ job; output_full / no_fuel
+ else Có thể sản xuất
+  S -> S : Tăng progress; trừ fuelSeconds
+  opt Job hoàn thành
+   S -> O : addItem(output.id, count)
+   S -> S : jobs.shift(); phát crafted
+  end
+ end
+end
+P -> UI : Lấy thành phẩm
+UI -> O : transferTo(inventory, id, n, true)
+O --> UI : moved; phần dư ở kho trạm
+note over S,O : output là record.container của trạm.\nTúi người chơi và rương nguyên liệu được lược bỏ khỏi lifeline.
+@enduml

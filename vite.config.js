@@ -90,10 +90,10 @@ async function collectRuntimeAssets() {
   addRuntimeAsset(files, 'assets/fonts/OFL-Cinzel.txt');
   addRuntimeAsset(files, 'assets/fonts/OFL-BarlowCondensed.txt');
 
-  // The current player renderer uses one fixed character. Keep this explicit so
-  // adding character selection also requires updating the production payload.
-  addRuntimeAsset(files, 'assets/Ultimate Animated Character Pack - Nov 2019/OBJ/Casual_Male.obj');
-  addRuntimeAsset(files, 'assets/Ultimate Animated Character Pack - Nov 2019/OBJ/Casual_Male.mtl');
+  const characterRoot = 'assets/characters/kenney-survivors/';
+  addRuntimeAsset(files, characterRoot + 'manifest.json');
+  const characterManifest = await readJson(characterRoot + 'manifest.json');
+  for (const file of characterManifest.runtime) addRuntimeAsset(files, characterRoot + file);
 
   return files;
 }

@@ -5,9 +5,10 @@ function clamp(value, min, max) {
 }
 
 export class ExposureSystem {
-    constructor(initialState = {}) {
-        this.wetness = clamp(initialState.wetness ?? 0, 0, EXPOSURE_BALANCE.maximum);
-        this.warmth = clamp(initialState.warmth ?? 100, 0, EXPOSURE_BALANCE.maximum);
+    constructor(initialState = {}, balance = EXPOSURE_BALANCE) {
+        this.balance = balance;
+        this.wetness = clamp(initialState.wetness ?? 0, 0, this.balance.maximum);
+        this.warmth = clamp(initialState.warmth ?? 100, 0, this.balance.maximum);
     }
 
     update(deltaTime, context = {}) {
@@ -22,7 +23,7 @@ export class ExposureSystem {
         let damage = 0;
 
         while (remaining > 0.000001) {
-            const step = Math.min(EXPOSURE_BALANCE.maximumSubstep, remaining);
+            const step = Math.min(this.balance.maximumSubstep, remaining);
             const previousWetness = this.wetness;
             const wetnessRate = this._getWetnessRate({
                 rainFactor,
@@ -34,7 +35,7 @@ export class ExposureSystem {
             this.wetness = clamp(
                 previousWetness + wetnessRate * step,
                 0,
-                EXPOSURE_BALANCE.maximum
+                this.balance.maximum
             );
             const averageWetness = (previousWetness + this.wetness) * 0.5;
             const previousWarmth = this.warmth;
@@ -50,7 +51,7 @@ export class ExposureSystem {
             this.warmth = clamp(
                 previousWarmth + warmthRate * step,
                 0,
-                EXPOSURE_BALANCE.maximum
+                this.balance.maximum
             );
             damage += (this._getDamageRate(previousWarmth) + this._getDamageRate(this.warmth))
                 * 0.5 * step;
@@ -61,7 +62,7 @@ export class ExposureSystem {
     }
 
     _getWetnessRate({ rainFactor, fireIntensityMultiplier, inWater, isNight, nearCampfire }) {
-        const rates = EXPOSURE_BALANCE.wetness;
+        const rates = this.balance.wetness;
         let rate = 0;
         if (inWater) rate += rates.waterGainPerSecond;
         rate += rates.rainGainPerSecond * rainFactor;
@@ -81,11 +82,11 @@ export class ExposureSystem {
         wetness,
         sheltered,
     }) {
-        const rates = EXPOSURE_BALANCE.warmth;
+        const rates = this.balance.warmth;
         let rate = 0;
         if (isNight) rate -= rates.nightLossPerSecond * (sheltered ? 0.25 : 1);
         rate -= rates.rainLossPerSecond * rainFactor;
-        rate -= rates.wetnessLossPerSecond * (wetness / EXPOSURE_BALANCE.maximum);
+        rate -= rates.wetnessLossPerSecond * (wetness / this.balance.maximum);
         if (inWater) rate -= rates.waterLossPerSecond;
         if (!isNight && !inWater && rainFactor <= 0.0001 && wetness < 10) {
             rate += rates.dayRecoveryPerSecond;
@@ -97,9 +98,9 @@ export class ExposureSystem {
     }
 
     _getDamageRate(warmth) {
-        if (warmth >= EXPOSURE_BALANCE.freezingThreshold) return 0;
-        const severity = 1 - warmth / EXPOSURE_BALANCE.freezingThreshold;
-        return EXPOSURE_BALANCE.maximumHealthLossPerSecond * clamp(severity, 0, 1);
+        if (warmth >= this.balance.freezingThreshold) return 0;
+        const severity = 1 - warmth / this.balance.freezingThreshold;
+        return this.balance.maximumHealthLossPerSecond * clamp(severity, 0, 1);
     }
 
     getModifiers() {
@@ -107,16 +108,16 @@ export class ExposureSystem {
         let staminaRegenMultiplier = 1;
         let speedMultiplier = 1;
 
-        if (this.warmth < EXPOSURE_BALANCE.freezingThreshold) {
+        if (this.warmth < this.balance.freezingThreshold) {
             state = 'freezing';
-            staminaRegenMultiplier = EXPOSURE_BALANCE.minimumStaminaRegenMultiplier;
-            speedMultiplier = EXPOSURE_BALANCE.freezingSpeedMultiplier;
-        } else if (this.warmth < EXPOSURE_BALANCE.coldThreshold) {
+            staminaRegenMultiplier = this.balance.minimumStaminaRegenMultiplier;
+            speedMultiplier = this.balance.freezingSpeedMultiplier;
+        } else if (this.warmth < this.balance.coldThreshold) {
             state = 'cold';
-            const range = EXPOSURE_BALANCE.coldThreshold - EXPOSURE_BALANCE.freezingThreshold;
-            const warmthBlend = (this.warmth - EXPOSURE_BALANCE.freezingThreshold) / range;
-            staminaRegenMultiplier = EXPOSURE_BALANCE.minimumStaminaRegenMultiplier
-                + (1 - EXPOSURE_BALANCE.minimumStaminaRegenMultiplier) * warmthBlend;
+            const range = this.balance.coldThreshold - this.balance.freezingThreshold;
+            const warmthBlend = (this.warmth - this.balance.freezingThreshold) / range;
+            staminaRegenMultiplier = this.balance.minimumStaminaRegenMultiplier
+                + (1 - this.balance.minimumStaminaRegenMultiplier) * warmthBlend;
         }
 
         return { state, staminaRegenMultiplier, speedMultiplier };
@@ -135,7 +136,7 @@ export class ExposureSystem {
                     ? '💦'
                     : '🌊';
         const coldSeverity = clamp(
-            (EXPOSURE_BALANCE.coldThreshold - this.warmth) / EXPOSURE_BALANCE.coldThreshold,
+            (this.balance.coldThreshold - this.warmth) / this.balance.coldThreshold,
             0,
             1
         );
@@ -147,7 +148,7 @@ export class ExposureSystem {
     }
 
     setState(state = {}) {
-        this.warmth = clamp(state.warmth ?? 100, 0, EXPOSURE_BALANCE.maximum);
-        this.wetness = clamp(state.wetness ?? 0, 0, EXPOSURE_BALANCE.maximum);
+        this.warmth = clamp(state.warmth ?? 100, 0, this.balance.maximum);
+        this.wetness = clamp(state.wetness ?? 0, 0, this.balance.maximum);
     }
 }

@@ -294,12 +294,18 @@ test('Minecraft-style server list saves, edits, removes, refreshes and joins by 
     await page.goto(url); await expect(page.locator('#main-menu')).toBeVisible();
     await page.locator('#menu-multiplayer-btn').click();
     await page.locator('#network-add-server').click();
+    for (const id of ['network-name', 'network-actions', 'network-server-auth', 'network-room-auth', 'network-create-fields', 'network-join-fields', 'network-submit']) {
+        await expect(page.locator('#' + id)).toBeHidden();
+    }
+    await expect(page.locator('#network-room')).toBeVisible();
     await page.locator('#network-bookmark-name').fill('Server bạn bè');
     await page.locator('#network-server').fill(serverURL);
-    await page.locator('#network-save-server').click();
+    await page.screenshot({ path: '.cache/server-bookmark-editor.png' });
+    await page.locator('#network-server').press('Enter');
     const entry = page.locator('.network-server-entry').filter({ hasText: 'Server bạn bè' });
     await expect(entry).toContainText('Online', { timeout: 10000 });
     await page.locator('#network-edit-server').click();
+    await expect(page.locator('#network-submit')).toBeHidden();
     await page.locator('#network-bookmark-name').fill('LAN nhà mình');
     await page.locator('#network-save-server').click();
     await expect(page.locator('.network-server-entry').filter({ hasText: 'LAN nhà mình' })).toBeVisible();
@@ -313,6 +319,12 @@ test('Minecraft-style server list saves, edits, removes, refreshes and joins by 
     await page.locator('#menu-multiplayer-btn').click();
     await expect(page.locator('.network-server-entry').filter({ hasText: 'LAN đã lưu' })).toContainText('Online', { timeout: 10000 });
     await page.screenshot({ path: '.cache/server-browser-menu.png' });
+    await page.locator('#network-direct-connect').click();
+    await expect(page.locator('#network-name')).toBeVisible();
+    await expect(page.locator('#network-name')).toBeEnabled();
+    await expect(page.locator('#network-submit')).toBeVisible();
+    await expect(page.locator('#network-save-server')).toBeHidden();
+    await page.locator('#network-back').click();
     await page.locator('#network-join-selected').click();
     await ready(page);
     expect(await page.evaluate(() => window.__GAME_ENGINE__.networkClient.room)).toMatch(/^[A-Z2-9]{6}$/);

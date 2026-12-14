@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 5
+|Người chơi|
+start
+:Chọn công thức có thời gian tại trạm;
+|Hệ thống Game|
+:Kiểm tra mở khóa, trạm gần,\nhàng đợi và nguyên liệu;
+if (Hợp lệ và trừ vật tư thành công?) then ([Có])
+ :Đưa job vào hàng đợi,\nchưa cần nhiên liệu để xếp lượt;
+ while (Job chưa hoàn thành?) is ([Có])
+  if (Kho đầu ra còn chỗ và đủ nhiên liệu?) then ([Có])
+   :Tăng tiến độ theo thời gian mô phỏng,\ntiêu hao nhiên liệu khi cần;
+  else ([Không])
+   :Giữ job, báo trạng thái chờ;
+   |Người chơi|
+   :Bổ sung nhiên liệu hoặc lấy bớt\nđầu ra để sản xuất tiếp;
+   |Hệ thống Game|
+  endif
+ endwhile ([Không])
+ :Thêm sản phẩm vào kho trạm,\nxóa job hoàn thành;
+ |Người chơi|
+ :Chọn lấy thành phẩm;
+ |Hệ thống Game|
+ :Chuyển theo sức chứa túi,\ngiữ phần chưa nhận tại trạm;
+else ([Không])
+ :Báo nguyên nhân; không tạo job;
+endif
+stop
+@enduml

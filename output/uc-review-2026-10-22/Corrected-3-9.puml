@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 5
+|Người chơi|
+start
+:Mở chế tạo và chọn công thức;
+|Hệ thống Game|
+if (Công thức có thời gian sản xuất?) then ([Có])
+ :Xử lý tại trạm theo UC17\n(Hình 3.12 và Hình 3.20);
+else ([Không])
+ :Kiểm tra công thức, mở khóa\nvà nguyên liệu theo chế độ;
+ if (Đủ điều kiện?) then ([Có])
+  :Chụp trạng thái kho nguồn,\ntrừ nguyên liệu, thử thêm sản phẩm;
+  if (Thêm thành công?) then ([Có])
+   :Xác nhận giao dịch,\ncập nhật túi và giao diện;
+  else ([Không])
+   :Khôi phục các kho đã thay đổi,\nbáo không đủ chỗ;
+  endif
+ else ([Không])
+  :Từ chối; không trừ nguyên liệu;
+ endif
+endif
+stop
+@enduml

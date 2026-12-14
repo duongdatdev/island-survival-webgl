@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+left to right direction
+actor "Người chơi" as P
+rectangle "Island Survival: Escape · Thế giới và bản lưu" {
+usecase "UC01 · Quản lý thế giới\nTạo · chọn · đổi tên · xóa" as U0
+usecase "UC02 · Tiếp tục trò chơi đã lưu\nKiểm tra và phục hồi snapshot" as U1
+usecase "UC03 · Lưu tiến trình trò chơi\nGhi latest / previous / checkpoint" as U2
+usecase "UC24 · Nhập và xuất bản lưu\nSao lưu và phục hồi từ tệp" as U3
+}
+P -- U0
+P -- U1
+P -- U2
+P -- U3
+@enduml

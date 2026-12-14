@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+skinparam maxMessageSize 155
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+actor "Người chơi" as P
+participant "Crafting UI" as UI
+participant "Chế tạo" as C
+participant "Túi / rương" as I
+P -> UI : Chọn công thức; chế tạo
+UI -> C : Yêu cầu chế tạo (UC07)
+C -> C : Kiểm tra mở khóa và loại công thức
+alt Chế tạo tức thời
+C -> I : Kiểm tra nguyên liệu và sức chứa đầu ra
+alt Giao dịch hợp lệ
+I -> I : Trừ nguyên liệu; thêm sản phẩm
+I --> C : Giao dịch thành công
+else Không hợp lệ
+I --> C : Từ chối; giữ nguyên dữ liệu
+end
+else Công thức tại trạm
+C --> UI : Chuyển sang UC17
+note over UI,I : Luồng sản xuất được mô tả tại Hình 3.20.
+end
+C --> UI : Kết quả chế tạo / hướng dẫn trạm
+UI --> P : Cập nhật giao diện
+@enduml

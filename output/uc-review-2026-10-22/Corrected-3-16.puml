@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 1
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+skinparam maxMessageSize 225
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Người chơi" as P
+participant "ui :\nInventoryController" as UI
+participant "CraftingSystem\n«static»" as S
+participant "ItemContainer.js\n«module»" as T
+participant "inventory :\nInventory" as I
+note over P,I : Kịch bản chế tạo tức thời trong Classic.\nCampaign đi qua CampaignController và ProductionSystem.
+P -> UI : Chọn công thức, nhấn Chế tạo
+UI -> UI : craftItem(recipeId)
+UI -> S : craft(recipeId, inventory)
+activate S
+S -> S : canCraft(recipeId, inventory)
+S -> I : getCount(id) [từng nguyên liệu]
+I --> S : Số lượng hiện có
+alt Không đủ nguyên liệu / công thức lỗi
+ S --> UI : false
+ UI -> UI : Phát âm báo lỗi
+else Đủ nguyên liệu
+ S -> T : transactCraft([inventory], ingredients, output)
+ activate T
+ T -> I : snapshot(); removeItem(id, count)
+ T -> I : addItem(output.id, output.count)
+ I --> T : true / false
+ alt Không đủ chỗ sau khi trừ nguyên liệu
+  T -> T : Khôi phục slots đã chụp
+ else Thêm đầu ra thành công
+  T -> I : _notify()
+ end
+ T --> S : success
+ deactivate T
+ S --> UI : success
+ UI -> UI : Thành công: tăng thống kê, hiệu ứng,\nrenderCraftingPanel(); lỗi: âm báo
+end
+deactivate S
+@enduml

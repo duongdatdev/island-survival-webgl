@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+skinparam maxMessageSize 155
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+actor "Người chơi" as P
+participant "Điều phối" as E
+participant "Túi đồ" as I
+participant "Kho lưu" as R
+P -> E : Chọn rời đảo / tuyến Campaign
+E -> E : Kiểm tra điều kiện UC13
+alt Thiếu điều kiện
+E --> P : Hiện yêu cầu còn thiếu
+else Classic đủ điều kiện
+E --> P : Chạy cảnh rời đảo; hiện kết quả
+else Campaign đủ điều kiện
+E -> R : Lưu checkpoint trước khởi hành
+alt Ghi checkpoint thất bại
+R --> E : Lỗi ghi
+E --> P : Dừng; giữ nguyên vật tư
+else Ghi checkpoint thành công
+R --> E : Đã ghi
+E -> I : Chụp túi; giao dịch trừ vật tư
+alt Vật tư đã thay đổi
+I --> E : Không trừ vật tư
+E --> P : Yêu cầu chuẩn bị lại
+else Trừ thành công
+I --> E : Đã trừ; giữ bản sao túi
+E -> R : Lưu trạng thái chuyến đi
+alt Ghi chuyến đi thất bại
+R --> E : Lỗi ghi
+E -> I : Khôi phục bản sao túi
+E --> P : Hủy chuyến đi; báo lỗi
+else Ghi chuyến đi thành công
+R --> E : Đã ghi
+E --> P : Bắt đầu thử thách (Hình 3.19)
+end
+end
+end
+end
+@enduml

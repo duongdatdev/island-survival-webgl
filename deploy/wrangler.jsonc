@@ -1,0 +1,11 @@
+{
+  "name": "island-survival-edge",
+  "main": "worker.js",
+  "account_id": "745c3a0b10055781e23ea35481d3c4ea",
+  "compatibility_date": "2026-10-24",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "island.duongdatdev.click", "custom_domain": true }],
+  "vars": { "ORIGIN_URL": "https://island-origin.duongdatdev.click" },
+  "observability": { "enabled": true }
+}

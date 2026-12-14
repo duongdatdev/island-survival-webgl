@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 1
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+skinparam maxMessageSize 225
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Người chơi" as P
+participant "ending :\nCampaignEndings" as E
+participant "repository :\nWorldRepository" as R
+participant "save :\nGameSaveController" as S
+participant "challenge :\nEndingChallenge" as C
+note over P,C : CampaignUI.action('start-ending') gọi start(route).\nTúi đồ và hàm giao dịch được lược bỏ khỏi lifeline hình này.
+P -> E : Chọn khởi hành [qua CampaignUI]
+activate E
+E -> E : start(route); kiểm tra busy, state,\nroute và requirements(route)
+alt Chưa đủ điều kiện
+ E -> E : ui.report(điều kiện thiếu)
+else Được phép chuẩn bị
+ E -> S : capture()
+ S --> E : checkpoint
+ E -> R : saveWorld(id, checkpoint,\n{checkpoint:true}) [await]
+ R --> E : true / false
+ alt Ghi checkpoint thất bại
+  E -> E : Báo lỗi; giữ nguyên vật tư
+ else Checkpoint đã ghi
+  E -> E : inventory.snapshot(),\ntransactCraft(...supplies, [])
+  alt Trừ vật tư thất bại
+   E -> E : Báo vật tư đã thay đổi
+  else Đã trừ vật tư
+   E -> C : start(route, options)
+   E -> S : save(true) [await]
+   S -> R : saveWorld(id, snapshot, options)
+   R --> S : true / false
+   S --> E : true / false
+   alt Lưu chuyến đi thất bại
+    E -> E : inventory.restore(snapshot),\nchallenge.state = null; báo lỗi
+   else Lưu chuyến đi thành công
+    E -> E : Đóng UI; cho phép mô phỏng\nsau khi busy = false
+   end
+  end
+ end
+end
+deactivate E
+note over E,C : challenge.start() diễn ra trước khi lưu chuyến đi.\nMô phỏng bị giữ chờ trong khi ending.busy = true.
+@enduml

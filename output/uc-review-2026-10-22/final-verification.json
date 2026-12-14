@@ -1,0 +1,68 @@
+{
+  "pageCount": 80,
+  "figurePages": {
+    "1": 24,
+    "2": 26,
+    "3": 29,
+    "4": 30,
+    "5": 31,
+    "6": 32,
+    "7": 59,
+    "8": 60,
+    "9": 61,
+    "10": 62,
+    "11": 63,
+    "12": 64,
+    "13": 65,
+    "14": 67,
+    "15": 68,
+    "16": 69,
+    "17": 70,
+    "18": 71,
+    "19": 72,
+    "20": 73,
+    "21": 74,
+    "22": 75,
+    "23": 75,
+    "24": 76,
+    "25": 76
+  },
+  "checkedPages": [
+    5,
+    6,
+    24,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    80
+  ],
+  "preconditions": 18,
+  "chapter3Captions": 25,
+  "uniqueCaptions": 25,
+  "correctedPictureCount": 15,
+  "references": [
+    "[12] D. Bell, “Explore the UML sequence diagram,” IBM Developer. [Online]. Available: https://developer.ibm.com/articles/the-sequence-diagram/. [Accessed: Oct. 22, 2026].",
+    "[13] Sparx Systems, “Activity Diagram — UML 2 Tutorial.” [Online]. Available: https://sparxsystems.org/resources/tutorials/uml2/activity-diagram.html. [Accessed: Oct. 22, 2026].",
+    "[14] Sparx Systems, “Final,” Enterprise Architect User Guide, trích dẫn OMG UML 2.5.1, tr. 388. [Online]. Available: https://www.sparxsystems.com/enterprise_architect_user_guide/17.1/modeling_languages/final.html. [Accessed: Oct. 22, 2026]."
+  ],
+  "activityIntro": [
+    "Các Hình 3.7–3.13 sử dụng hai swimlane Người chơi và Hệ thống Game để phân chia trách nhiệm [13]. Các nhánh kết thúc được gom qua nút merge về một ActivityFinalNode theo quy ước trình bày của báo cáo [14]. Hình 3.7 chọn kịch bản tạo mới của UC01. Hình 3.12 mô tả xếp lượt, chờ điều kiện, sản xuất và lấy đầu ra; hủy lượt được trình bày trong đặc tả UC17. Nút kết thúc biểu thị kết thúc lần xử lý trong hình, không đồng nghĩa kết thúc trò chơi."
+  ],
+  "sequenceIntro": [
+    "Các Hình 3.14–3.21 mô tả những kịch bản cụ thể đã đối chiếu mã nguồn [11]. Lifeline đối tượng được ghi theo dạng tên vai trò : tên lớp, chẳng hạn inventory : Inventory và chest : WorldResource [12]. Inventory được khai báo trong tệp InventoryV2.js và kế thừa ItemContainer; InventoryV2 không phải tên lớp. Nhãn «module» và «static» là quy ước riêng để phân biệt mô-đun ES và lời gọi tĩnh; transactCraft() thuộc mô-đun ItemContainer.js. Mũi tên liền biểu diễn lời gọi, nét đứt biểu diễn kết quả trả về; alt, opt và loop thể hiện các nhánh và vòng lặp. Các bước xử lý nội bộ được tóm lược và những đối tượng bị lược bỏ được ghi chú trong hình. Hình 3.15 chọn mở rương Classic; các luồng nhặt tài nguyên và thu thập Campaign không dùng chung toàn bộ chuỗi gọi này. Hình 3.16 chọn chế tạo Classic, Hình 3.17 chọn lắp bè Campaign. Hình 3.18 thể hiện khởi tạo thử thách trước khi lưu chuyến đi, giữ mô phỏng chờ đến khi ghi thành công; Hình 3.19 chỉ xác nhận tuyến sau commit. saveMilestone() lên lịch lưu, không xác nhận thao tác ghi đã hoàn tất."
+  ]
+}

@@ -23,7 +23,7 @@ export const CAMPAIGN_RESOURCES = Object.fromEntries([
 ].map(([id, name, icon]) => [id, resource(id, name, icon)]));
 for (const [id, name, icon, model, hunger] of [
     ['carrot', 'Cà rốt', '🥕', 'food_carrot', 15],
-    ['smoked_meal', 'Thức ăn hun khói', '🍖', 'food_meat-cooked', 55],
+    ['smoked_meal', 'Thức ăn hun khói', '🍖', 'food_meat-cooked', 70],
     ['reef_fish', 'Cá rạn', '🐟', 'survival_fish', 12],
     ['ocean_fish', 'Cá biển lớn', '🐠', 'survival_fish-large', 20],
 ]) CAMPAIGN_RESOURCES[id] = resource(id, name, icon, { modelId: `campaign:${model}`, consumable: true, vitalEffect: { type: 'hunger', amount: hunger } });
@@ -120,9 +120,15 @@ export const CAMPAIGN_DIFFICULTY = {
     harsh: { name: 'Khắc nghiệt', metabolism: 1.4, damage: 1.4, dropBackpack: true, dropHotbar: true },
 };
 export const CAMPAIGN_BALANCE = Object.freeze({
-    daySeconds: 1800, hungerDrainPerSecond: 100 / 1500, thirstDrainPerSecond: 100 / 1080,
+    daySeconds: 1800, hungerDrainPerSecond: 100 / 1800, thirstDrainPerSecond: 100 / 1200,
+    depletedHealthDrainPerSecond: 0.35,
+    staminaDrainPerSecond: 8, staminaRegenPerSecond: 14, sprintRecoveryThreshold: 25,
+    sprintHungerMultiplier: 1.15, sprintThirstMultiplier: 1.25,
     gridSize: 2, maximumParts: 400, maximumStructures: 80,
     maximumSlope: 0.6, craftingRadius: 5, woodFuelSeconds: 120, charcoalFuelSeconds: 300,
-    cropFoodSeconds: 1800, cropHerbSeconds: 1200, fishTrapSeconds: 300,
-    basicOxygenSeconds: 45, equippedOxygenSeconds: 120, hookRange: 20,
+    // A cooked trap catch covers ten minutes of travel with a small Standard reserve.
+    cropFoodSeconds: 900, cropHerbSeconds: 1200, fishTrapSeconds: 600,
+    cropWaterSecondsPerUnit: 900,
+    basicOxygenSeconds: 45, equippedOxygenSeconds: 120, oxygenRegenPerSecond: 15,
+    drowningDamagePerSecond: 8, verticalSwimSpeed: 1.7, hookRange: 20,
 });

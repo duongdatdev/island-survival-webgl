@@ -1,0 +1,35 @@
+@startuml
+skinparam dpi 180
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam maxMessageSize 180
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+actor "Người chơi" as P
+participant "Tương tác" as G
+participant "Lắp ráp bè" as R
+participant "InventoryV2" as I
+P -> G : Lắp bộ phận bè
+G -> R : Kiểm tra phạm vi và bộ phận
+R -> R : Kiểm tra đã lắp / điều kiện khung
+alt Bộ phận hợp lệ và chưa lắp
+R -> I : removeItem(id, 1)
+alt Có bộ phận trong túi
+I --> R : Đã trừ thành công
+R -> R : Cập nhật cờ bộ phận và thống kê
+R --> G : Lắp thành công; lưu mốc nếu Campaign
+G --> P : Cập nhật mô hình bè và gợi ý
+else Không có vật phẩm
+I --> R : Không thay đổi túi
+R --> P : Thông báo thiếu bộ phận
+end
+else Không hợp lệ / đã lắp
+R --> P : Từ chối; không trừ vật phẩm
+end
+note over R : Classic: khung + phao + mái chèo.\nCampaign: buồm còn là điều kiện khởi hành.
+@enduml

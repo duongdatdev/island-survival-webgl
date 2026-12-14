@@ -52,6 +52,7 @@ import { BiomeType } from '../gameplay/world/BiomeGenerator.js';
 import { CollisionLayers } from '../systems/CollisionLayers.js';
 import { GameSaveController } from '../systems/GameSaveController.js';
 import { InteractionController } from '../systems/InteractionController.js';
+import { transactCraft } from '../systems/ItemContainer.js';
 import { InventoryController } from '../systems/InventoryController.js';
 import { ObjectiveTracker } from '../systems/ObjectiveTracker.js';
 import { MovementFeedback } from '../systems/MovementFeedback.js';
@@ -196,7 +197,7 @@ export class GameScene extends Scene {
             }
         }
 
-        const characterDef = CharacterRegistry.get('casual_male');
+        const characterDef = CharacterRegistry.get(CharacterRegistry.DEFAULT_ID);
         this.characterRenderer = new CharacterRenderer(characterDef);
         this.characterRenderer.load(gl, this.engine.assets);
         this.firstPersonViewModel = new FirstPersonViewModel(gl);
@@ -773,17 +774,7 @@ export class GameScene extends Scene {
             }
 
             if (this.fishingTimer <= 0.0) {
-                this.isFishing = false;
-                this.inventory.addItem('raw_fish', 1);
-                this.stats.fishCaught++;
-                this._showNotification('🐟 Bạn đã câu được: Cá Sống!');
-                this.engine.audio.playPickup();
-                
-                const angle = this.player.rotation[1];
-                this.particleSystem.emit(
-                    [this.player.position[0] + Math.sin(angle) * 3.0, 0.3, this.player.position[2] + Math.cos(angle) * 3.0],
-                    ParticleSystem.PRESET.PICKUP
-                );
+                this._finishFishing();
             }
         }
 
@@ -1635,7 +1626,7 @@ export class GameScene extends Scene {
             this.basicShader.setUniform1f('uShadowEnabled', 0);
             this.basicShader.setUniform1f('uFogDensity', 0);
             this.basicShader.setUniform3fv('uExtraLightParams[0]', new Float32Array(9));
-            this.firstPersonViewModel.draw(this.basicShader, this.camera.projectionMatrix, drawMode);
+            this.firstPersonViewModel.draw(this.basicShader, this.camera.projectionMatrix, drawMode, this.camera.pitch);
         }
 
         this._compositeFrame();
@@ -1889,43 +1880,63 @@ export class GameScene extends Scene {
         }
     }
 
-    _openTreasureChest(chest) {
-        chest.collect();
-        this.stats.chestsOpened++;
+    _finishFishing() {
+        if (!this.isFishing) return false;
+        const received = this.inventory.addItem('raw_fish', 1);
+        // World pickups already persist in saves, so a full bag cannot lose the catch.
+        if (!received && !this.resourceManager.spawnResource(this.gl, 'raw_fish',
+            this.player.position[0], this.player.position[2], this.terrain, { allowWater: true })) return false;
+        this.isFishing = false;
+        this.stats.fishCaught++;
+        this._showNotification(received ? '🐟 Bạn đã câu được: Cá Sống!'
+            : '🐟 Túi đồ đã đầy. Cá vừa câu nằm cạnh bạn; hãy dọn chỗ rồi nhặt lại.');
         this.engine.audio.playPickup();
-
+        const angle = this.player.rotation[1];
         this.particleSystem.emit(
-            [chest.position[0], chest.position[1] + 0.5, chest.position[2]],
-            ParticleSystem.PRESET.CRAFT
+            [this.player.position[0] + Math.sin(angle) * 3.0, 0.3, this.player.position[2] + Math.cos(angle) * 3.0],
+            ParticleSystem.PRESET.PICKUP
         );
+        return true;
+    }
+
+    _openTreasureChest(chest) {
+        if (!chest || chest.isCollected) return false;
 
         const rewardType = chest.rewardType || this._quadrantRewardType({
             sx: chest.position[0] >= 0 ? 1 : -1,
             sz: chest.position[2] >= 0 ? 1 : -1,
         });
 
-        let msg = '';
+        let msg = '', blueprint = null, rewards;
         if (rewardType === 'fishing') {
-            this.unlockedBlueprints.add('fishing_rod_blueprint');
-            this.inventory.addItem('rope', 4);
+            blueprint = 'fishing_rod_blueprint';
+            rewards = [{ id: 'rope', count: 4 }];
             msg = 'Bản Thiết Kế Cần Câu 🎣 + 4 Dây Thừng!';
         } else if (rewardType === 'sail') {
-            this.unlockedBlueprints.add('sail_raft_blueprint');
-            this.inventory.addItem('wood', 5);
-            this.inventory.addItem('rope', 5);
+            blueprint = 'sail_raft_blueprint';
+            rewards = [{ id: 'wood', count: 5 }, { id: 'rope', count: 5 }];
             msg = 'Bản Thiết Kế Cánh Buồm ⛵ + 5 Gỗ & 5 Dây!';
         } else if (rewardType === 'motor') {
-            this.unlockedBlueprints.add('motor_raft_blueprint');
-            this.inventory.addItem('barrel', 2);
+            blueprint = 'motor_raft_blueprint';
+            rewards = [{ id: 'barrel', count: 2 }];
             msg = 'Bản Thiết Kế Động Cơ Bè 🚀 + 2 Thùng Gỗ!';
         } else {
-            this.inventory.addItem('sail_cloth', 1);
-            this.inventory.addItem('engine_parts', 2);
+            rewards = [{ id: 'sail_cloth', count: 1 }, { id: 'engine_parts', count: 2 }];
             msg = 'Tìm thấy: ⛵ Vải Buồm & ⚙️ Phụ Tùng Động Cơ!';
         }
 
+        if (!transactCraft([this.inventory], {}, rewards)) {
+            this._showNotification('Túi đồ không đủ chỗ nhận toàn bộ phần thưởng. Vật tư và bản thiết kế vẫn ở trong rương.');
+            return false;
+        }
+        chest.collect();
+        if (blueprint) this.unlockedBlueprints.add(blueprint);
+        this.stats.chestsOpened++;
+        this.engine.audio.playPickup();
+        this.particleSystem.emit([chest.position[0], chest.position[1] + 0.5, chest.position[2]], ParticleSystem.PRESET.CRAFT);
         this._showNotification(`🎉 Mở Rương: ${msg}`);
         this.inventoryController.renderCraftingPanel();
+        return true;
     }
 
     _quadrantRewardType(quadrant) {

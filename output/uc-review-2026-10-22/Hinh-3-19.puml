@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+skinparam maxMessageSize 155
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+actor "Người chơi" as P
+participant "Thử thách" as C
+participant "Điều phối" as E
+participant "Kho lưu" as R
+P -> C : Điều khiển bè / tín hiệu cứu hộ
+C --> E : Kết quả thử thách
+alt Thử thách thất bại
+E --> P : Cho phép thử lại từ checkpoint
+P -> E : Chọn thử lại
+E -> R : Đọc checkpoint
+R --> E : Bản lưu hợp lệ / lỗi
+E --> P : Chuẩn bị lại hoặc báo lỗi
+note over P,R : Lần khởi hành tiếp theo thực hiện lại Hình 3.18.
+else Thử thách hoàn thành
+P -> E : Trở về căn cứ
+E -> R : Đọc checkpoint
+alt Không đọc được
+R --> E : Lỗi phục hồi
+E --> P : Giữ phiên hiện tại; cho phép thử lại
+else Đọc thành công
+R --> E : Checkpoint hợp lệ
+E -> E : Khôi phục căn cứ; giữ kết quả tuyến
+E -> R : Lưu trạng thái và tuyến hoàn tất
+alt Lưu thành công
+R --> E : Đã commit
+E --> P : Xác nhận hoàn tất; cập nhật thành tựu
+else Lưu thất bại
+R --> E : Chưa commit
+E --> P : Báo chưa lưu; cho phép lưu lại
+note over E,R : Chỉ xác nhận tuyến hoàn tất sau khi lưu thành công.
+end
+end
+end
+@enduml

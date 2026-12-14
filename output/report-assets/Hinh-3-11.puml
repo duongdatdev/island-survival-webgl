@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam maxMessageSize 180
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+actor "Người chơi" as P
+participant "Crafting UI" as UI
+participant "Chế tạo" as C
+participant "Túi / rương" as I
+participant "Sản xuất" as S
+P -> UI : Chọn công thức và chế tạo
+UI -> C : Yêu cầu chế tạo
+C -> C : Kiểm tra mở khóa và loại công thức
+alt Chế tạo tức thời
+C -> I : transactCraft: kiểm tra đầu vào / đầu ra
+I --> C : Commit hoặc rollback toàn giao dịch
+else Công thức tại trạm (Campaign)
+C -> S : Kiểm tra trạm, nhiên liệu, hàng đợi
+S -> I : Giữ / trừ nguyên liệu nếu đủ điều kiện
+S --> C : Job hợp lệ hoặc từ chối
+note over S : Xử lý job và nhận thành phẩm\ntừ kho đầu ra của trạm.
+end
+C --> UI : Kết quả và trạng thái mới
+UI --> P : Cập nhật nguyên liệu / sản phẩm / job
+@enduml

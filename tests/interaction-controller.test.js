@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { InteractionController } from '../src/systems/InteractionController.js';
+import { Inventory } from '../src/systems/InventoryV2.js';
 
 function createClassList(...initialClasses) {
     const classes = new Set(initialClasses);
@@ -171,13 +172,28 @@ test('rain-weakened campfires still cook and report their status', () => {
 
     assert.match(controller._updateCampfire('E'), /Lửa đang yếu vì mưa/);
 
-    fixture.items.set('raw_fish', 1);
-    fixture.addInventory(1);
+    fixture.scene.inventory = new Inventory();
+    fixture.scene.inventory.addItem('raw_fish', 1);
     fixture.pressInteract();
     const prompt = controller._updateCampfire('E');
     assert.match(prompt, /Lửa yếu vì mưa/);
-    assert.equal(fixture.items.get('raw_fish'), 0);
-    assert.equal(fixture.items.get('cooked_meal'), 1);
+    assert.equal(fixture.scene.inventory.getCount('raw_fish'), 0);
+    assert.equal(fixture.scene.inventory.getCount('cooked_meal'), 1);
+});
+
+test('the visible waterfall prompt owns E even when a cookable campfire overlaps it', () => {
+    const fixture = createScene();
+    fixture.scene.waterfall = { isPlayerInPond: () => true };
+    fixture.scene.campfire.isPlayerNear = () => true;
+    fixture.scene.campfire.isPlayerInWarmthRange = () => true;
+    fixture.scene.inventory = new Inventory();
+    fixture.scene.inventory.addItem('raw_fish', 1);
+    fixture.pressInteract();
+    new InteractionController(fixture.scene).update(1 / 60);
+    assert.equal(fixture.events.filter(event => event === 'drink').length, 1);
+    assert.equal(fixture.scene.inventory.getCount('raw_fish'), 1);
+    assert.equal(fixture.scene.stats.mealsCooked, 0);
+    assert.match(fixture.pickupHint.innerHTML, /Uống nước thác/);
 });
 
 test('campfire prompt offers passive warming when there is no food to cook', () => {
@@ -189,4 +205,13 @@ test('campfire prompt offers passive warming when there is no food to cook', () 
     assert.match(prompt, /Sưởi ấm/);
     assert.match(prompt, /Hong khô/);
     assert.doesNotMatch(prompt, /hint-key/);
+});
+
+test('passive warmth does not hide an actionable collector prompt', () => {
+    const fixture = createScene();
+    fixture.scene.campfire.isPlayerInWarmthRange = () => true;
+    fixture.scene.waterCollector.isPlayerNear = () => true;
+    fixture.scene.waterCollector.waterStored = 1;
+    new InteractionController(fixture.scene).update(1 / 60);
+    assert.match(fixture.pickupHint.innerHTML, /Lấy nước/);
 });

@@ -7,11 +7,18 @@ import { oceanLane } from './EndingChallenge.js';
 import { getSleepPlan } from './SleepSystem.js';
 import { CIRCUIT_DIRECTIONS } from './RepairCircuit.js';
 import { SURVEY_STATIONS, SURVEY_CAPACITIES, pressureReadings, pourSurveyWater } from './FieldSurvey.js';
+import { projectWorldPoint } from '../renderer/WorldSpaceUI.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const button = (action, label, argument = '', disabled = false, { ariaLabel, pressed } = {}) => `<button type="button" data-action="${action}" data-arg="${escape(argument)}"${disabled ? ' disabled' : ''}${ariaLabel ? ` aria-label="${escape(ariaLabel)}"` : ''}${pressed === undefined ? '' : ` aria-pressed="${!!pressed}"`}>${escape(label)}</button>`;
 const toolbarButton = (key, label, argument, icon) => `<button type="button" class="campaign-tool" data-action="panel" data-arg="${escape(argument)}" aria-label="${escape(`${key} · ${label}`)}" title="${escape(`${key} · ${label}`)}"><svg class="ui-icon campaign-tool-icon" aria-hidden="true"><use href="#${icon}"/></svg><span class="campaign-tool-key">${escape(key)}</span><span class="campaign-tool-label">${escape(label)}</span></button>`;
 const countLabel = item => `${getResourceDef(item.id)?.name || item.id} ×${item.count}`;
+const interactionHintMarkup = message => {
+    const [key, title, ...details] = message.split(' · ');
+    if (!title) return escape(message);
+    const separator = '<span class="world-hint-separator"> · </span>';
+    return `<kbd class="world-hint-key">${escape(key)}</kbd>${separator}<span class="world-hint-copy"><span class="world-hint-title">${escape(title)}</span>${details.length ? `<span class="world-hint-detail">${separator}${escape(details.join(' · '))}</span>` : ''}</span>`;
+};
 
 /** Campaign panels use gameplay APIs; DOM code never owns simulation state. */
 export class CampaignUI {
@@ -35,6 +42,7 @@ export class CampaignUI {
         this.panel = this.root.querySelector('#campaign-panel');
         this.body = this.root.querySelector('#campaign-panel-body');
         this.feedback = this.root.querySelector('#campaign-panel-feedback');
+        this.actionHint = this.root.querySelector('#campaign-action-hint');
         this.onClick = event => {
             const target = event.target.closest('[data-action]');
             if (target) this.action(target.dataset.action, target.dataset.arg);
@@ -106,6 +114,7 @@ export class CampaignUI {
             this.scene.engine.input.releasePointerLock();
         }
         this.panel.classList.remove('hidden');
+        this.hint('');
         this.scene.tutorial?.notifyPanel(kind);
         this.render();
         this.panel.querySelector('button:not(:disabled)')?.focus();
@@ -463,7 +472,39 @@ export class CampaignUI {
         }
     }
 
-    hint(message) { this.root.querySelector('#campaign-action-hint').textContent = message; }
+    hint(message, position = null, height = 0.6) {
+        const hint = this.actionHint;
+        const changed = hint.textContent !== message;
+        const modeChanged = hint.classList.contains('world-hint') !== !!position;
+        if (changed || modeChanged) {
+            if (position && message) hint.innerHTML = interactionHintMarkup(message);
+            else hint.textContent = message;
+            this.hintSize = null;
+        }
+        hint.classList.toggle('world-hint', !!position);
+        if (!position || !message) {
+            hint.hidden = !message;
+            hint.style.removeProperty('left');
+            hint.style.removeProperty('top');
+            return;
+        }
+
+        // Canvas pixels can differ from CSS pixels with resolution scaling or HiDPI.
+        const viewport = this.scene.gl.canvas.getBoundingClientRect();
+        const point = projectWorldPoint(this.scene.camera, position, viewport, height);
+        hint.hidden = !point;
+        if (!point) return;
+        if (this.hintViewportWidth !== viewport.width || !this.hintSize) {
+            this.hintSize = { width: hint.offsetWidth, height: hint.offsetHeight };
+            this.hintViewportWidth = viewport.width;
+        }
+        const halfWidth = this.hintSize.width / 2;
+        const x = Math.max(viewport.left + halfWidth + 12, Math.min(viewport.right - halfWidth - 12, point.x));
+        const y = Math.max(viewport.top + this.hintSize.height + 12, point.y - 18);
+        hint.style.left = `${x}px`;
+        hint.style.top = `${y}px`;
+        hint.style.setProperty('--hint-arrow-x', `${Math.max(8, Math.min(this.hintSize.width - 8, point.x - x + halfWidth))}px`);
+    }
     activity(fishing, oxygen, swimY, hookReward, salvage, mining) {
         const panel = this.root.querySelector('#campaign-activity');
         const label = this.root.querySelector('#campaign-activity-label');
@@ -483,9 +524,9 @@ export class CampaignUI {
             label.textContent = text;
             reel.value = fishing.progress; tension.value = fishing.tension;
         } else if (diving) {
-            label.textContent = (salvage ? `${salvage.name} · giữ ${this.scene.engine.input.getBindingDisplayName('interact')}; thả để nghỉ · ` : '') + `Oxy: ${Math.ceil(oxygen ?? 45)} giây · Space nổi lên · Ctrl lặn xuống`;
+            label.textContent = (salvage ? `${salvage.name} · giữ ${this.scene.engine.input.getBindingDisplayName('interact')}; thả để nghỉ · ` : '') + `Oxy: ${Math.ceil(oxygen ?? CAMPAIGN_BALANCE.basicOxygenSeconds)} giây · Space nổi lên · Ctrl lặn xuống`;
             if (salvage) reel.value = salvage.progress;
-            tension.value = (oxygen ?? 45) / (this.scene.inventory.hasItem('dive_kit') ? 120 : 45);
+            tension.value = (oxygen ?? CAMPAIGN_BALANCE.basicOxygenSeconds) / (this.scene.inventory.hasItem('dive_kit') ? CAMPAIGN_BALANCE.equippedOxygenSeconds : CAMPAIGN_BALANCE.basicOxygenSeconds);
         } else if (mining) {
             label.textContent = `${mining.name} · giữ ${this.scene.engine.input.getBindingDisplayName('interact')}; thả để nghỉ · 2 quặng/lượt`;
             reel.value = mining.progress;

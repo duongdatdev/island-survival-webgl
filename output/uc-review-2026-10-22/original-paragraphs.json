@@ -1,0 +1,3522 @@
+[
+  {
+    "i": 0,
+    "text": "   "
+  },
+  {
+    "i": 1,
+    "text": "                            TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN "
+  },
+  {
+    "i": 2,
+    "text": "                           VÀ TRUYỀN THÔNG VIỆT - HÀN "
+  },
+  {
+    "i": 3,
+    "text": "                        KHOA KHOA HỌC MÁY TÍNH"
+  },
+  {
+    "i": 4,
+    "text": ""
+  },
+  {
+    "i": 5,
+    "text": ""
+  },
+  {
+    "i": 6,
+    "text": ""
+  },
+  {
+    "i": 7,
+    "text": ""
+  },
+  {
+    "i": 8,
+    "text": "BÁO CÁO"
+  },
+  {
+    "i": 9,
+    "text": "THỰC TẬP DOANH NGHIỆP"
+  },
+  {
+    "i": 10,
+    "text": ""
+  },
+  {
+    "i": 11,
+    "text": ""
+  },
+  {
+    "i": 12,
+    "text": ""
+  },
+  {
+    "i": 13,
+    "text": "NGHIÊN CỨU VÀ PHÁT TRIỂN GAME SINH TỒN 3D TRÊN NỀN TẢNG WEBGL"
+  },
+  {
+    "i": 14,
+    "text": ""
+  },
+  {
+    "i": 15,
+    "text": ""
+  },
+  {
+    "i": 16,
+    "text": ""
+  },
+  {
+    "i": 17,
+    "text": ""
+  },
+  {
+    "i": 18,
+    "text": "Sinh viên thực hiện\t: Dương Bảo Đạt\t"
+  },
+  {
+    "i": 19,
+    "text": "Lớp\t: 23SE1\t"
+  },
+  {
+    "i": 20,
+    "text": "Giảng viên hướng dẫn\t: PGS.TS.Nguyễn Thanh Bình"
+  },
+  {
+    "i": 21,
+    "text": "Đơn vị thực tập \t  : Công ty TNHH MTV Công  nghệ Duy Hải (Purus Games)"
+  },
+  {
+    "i": 22,
+    "text": "Người hướng dẫn\t: Dương Quốc Khánh"
+  },
+  {
+    "i": 23,
+    "text": ""
+  },
+  {
+    "i": 24,
+    "text": ""
+  },
+  {
+    "i": 25,
+    "text": ""
+  },
+  {
+    "i": 26,
+    "text": ""
+  },
+  {
+    "i": 27,
+    "text": ""
+  },
+  {
+    "i": 28,
+    "text": ""
+  },
+  {
+    "i": 29,
+    "text": "Đà Nẵng, tháng 8 năm 2026"
+  },
+  {
+    "i": 30,
+    "text": "\f"
+  },
+  {
+    "i": 31,
+    "text": "   "
+  },
+  {
+    "i": 32,
+    "text": "                            TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN "
+  },
+  {
+    "i": 33,
+    "text": "                           VÀ TRUYỀN THÔNG VIỆT - HÀN "
+  },
+  {
+    "i": 34,
+    "text": "                        KHOA KHOA HỌC MÁY TÍNH"
+  },
+  {
+    "i": 35,
+    "text": ""
+  },
+  {
+    "i": 36,
+    "text": ""
+  },
+  {
+    "i": 37,
+    "text": ""
+  },
+  {
+    "i": 38,
+    "text": ""
+  },
+  {
+    "i": 39,
+    "text": "BÁO CÁO"
+  },
+  {
+    "i": 40,
+    "text": "THỰC TẬP DOANH NGHIỆP"
+  },
+  {
+    "i": 41,
+    "text": ""
+  },
+  {
+    "i": 42,
+    "text": ""
+  },
+  {
+    "i": 43,
+    "text": ""
+  },
+  {
+    "i": 44,
+    "text": "NGHIÊN CỨU VÀ PHÁT TRIỂN GAME SINH TỒN 3D TRÊN NỀN TẢNG WEBGL"
+  },
+  {
+    "i": 45,
+    "text": ""
+  },
+  {
+    "i": 46,
+    "text": ""
+  },
+  {
+    "i": 47,
+    "text": ""
+  },
+  {
+    "i": 48,
+    "text": ""
+  },
+  {
+    "i": 49,
+    "text": "Sinh viên thực hiện\t: Dương Bảo Đạt\t"
+  },
+  {
+    "i": 50,
+    "text": "Lớp\t: 23SE1\t"
+  },
+  {
+    "i": 51,
+    "text": "Giảng viên hướng dẫn\t: PGS.TS.Nguyễn Thanh Bình"
+  },
+  {
+    "i": 52,
+    "text": "Đơn vị thực tập \t  : Công ty TNHH MTV Công  nghệ Duy Hải (Purus Games)"
+  },
+  {
+    "i": 53,
+    "text": "Người hướng dẫn\t: Dương Quốc Khánh"
+  },
+  {
+    "i": 54,
+    "text": ""
+  },
+  {
+    "i": 55,
+    "text": ""
+  },
+  {
+    "i": 56,
+    "text": ""
+  },
+  {
+    "i": 57,
+    "text": ""
+  },
+  {
+    "i": 58,
+    "text": ""
+  },
+  {
+    "i": 59,
+    "text": ""
+  },
+  {
+    "i": 60,
+    "text": "Đà Nẵng, tháng 8 năm 2026"
+  },
+  {
+    "i": 61,
+    "text": ""
+  },
+  {
+    "i": 62,
+    "text": "PHIẾU NHẬN XÉT CỦA ĐƠN VỊ THỰC TẬP"
+  },
+  {
+    "i": 63,
+    "text": "\t"
+  },
+  {
+    "i": 64,
+    "text": "\t"
+  },
+  {
+    "i": 65,
+    "text": "\t"
+  },
+  {
+    "i": 66,
+    "text": "\t"
+  },
+  {
+    "i": 67,
+    "text": "\t"
+  },
+  {
+    "i": 68,
+    "text": "\t"
+  },
+  {
+    "i": 69,
+    "text": "\t"
+  },
+  {
+    "i": 70,
+    "text": "\t"
+  },
+  {
+    "i": 71,
+    "text": "\t"
+  },
+  {
+    "i": 72,
+    "text": "\t"
+  },
+  {
+    "i": 73,
+    "text": "\t"
+  },
+  {
+    "i": 74,
+    "text": "\t"
+  },
+  {
+    "i": 75,
+    "text": "\f"
+  },
+  {
+    "i": 76,
+    "text": "LỜI CẢM ƠN"
+  },
+  {
+    "i": 77,
+    "text": "Để đồ án này đạt kết quả tốt đẹp, em đã nhận được sự hỗ trợ của thầy cô, anh chị trong công ty, bạn bè. Với tình cảm chân thành, sâu sắc, cho phép em được bày tỏ lòng biết ơn sâu sắc đến tất cả mọi người đã tạo điều kiện giúp đỡ trong quá trình học tập và nghiên cứu đề tài một cách tốt nhất."
+  },
+  {
+    "i": 78,
+    "text": "Trước hết em xin gửi tới các thầy cô khoa Khoa học máy tính lời chào trân trọng, các anh chị trong công ty Purus Games lời chúc sức khỏe và lời cảm ơn sâu sắc. Với sự quan tâm, dạy dỗ, chỉ bảo tận tình chu đáo của thầy cô, anh chị  đến nay em đã có thể hoàn thành đề tài: “Nghiên cứu và phát triển game sinh tồn 3D trên nền tảng WebGL”. Đặc biệt em xin gửi lời cảm ơn chân thành nhất tới PGS.TS.Nguyễn Thanh Bình đã quan tâm giúp đỡ, hướng dẫn em hoàn thành tốt đồ án này trong thời gian qua."
+  },
+  {
+    "i": 79,
+    "text": "Tuy nhiên, khi làm về đề tài này với trình độ kiến thức và lượng kinh nghiệm còn hạn chế, nên không thể tránh khỏi có những sơ sót. Vì vậy, em rất mong có sự đóng góp ý kiến và đánh giá chân thành của các thầy, các cô các anh chị trong công ty để đề tài này của em được có điều kiện bổ sung, hoàn thiện một cách tốt nhất có thể. Em xin chân thành cảm ơn."
+  },
+  {
+    "i": 80,
+    "text": "\f"
+  },
+  {
+    "i": 81,
+    "text": "MỤC LỤC"
+  },
+  {
+    "i": 82,
+    "text": "PHIẾU NHẬN XÉT CỦA ĐƠN VỊ THỰC TẬP\ti"
+  },
+  {
+    "i": 83,
+    "text": "LỜI CẢM ƠN\tii"
+  },
+  {
+    "i": 84,
+    "text": "MỤC LỤC\tiii"
+  },
+  {
+    "i": 85,
+    "text": "PHẦN MỞ ĐẦU\t1"
+  },
+  {
+    "i": 86,
+    "text": "CHƯƠNG 1:\tGIỚI THIỆU VỀ PURUS GAMES\t2"
+  },
+  {
+    "i": 87,
+    "text": "1.\tCƠ QUAN THỰC TẬP\t2"
+  },
+  {
+    "i": 88,
+    "text": "2.\tGIỚI THIỆU CHUNG\t2"
+  },
+  {
+    "i": 89,
+    "text": "3.\tMỤC TIÊU HOẠT ĐỘNG\t3"
+  },
+  {
+    "i": 90,
+    "text": "4.\tTỔ CHỨC HOẠT ĐỘNG\t3"
+  },
+  {
+    "i": 91,
+    "text": "5.\tLĨNH VỰC HOẠT ĐỘNG\t3"
+  },
+  {
+    "i": 92,
+    "text": "6.\tCÁC SẢN PHẨM/PHƯƠNG ÁN/GIẢI PHÁP\t4"
+  },
+  {
+    "i": 93,
+    "text": "CHƯƠNG 2: PHÂN TÍCH BÀI TOÁN VÀ YÊU CẦU PHÁT TRIỂN GAME\t5"
+  },
+  {
+    "i": 94,
+    "text": "2.1\tPhân tích bài toán\t5"
+  },
+  {
+    "i": 95,
+    "text": "2.1.1\tBối cảnh và vấn đề đặt ra\t5"
+  },
+  {
+    "i": 96,
+    "text": "2.1.2\tÝ tưởng sản phẩm\t5"
+  },
+  {
+    "i": 97,
+    "text": "2.2\tPhân tích yêu cầu sản phẩm\t6"
+  },
+  {
+    "i": 98,
+    "text": "2.2.1\tYêu cầu về điều khiển và tương tác\t6"
+  },
+  {
+    "i": 99,
+    "text": "2.2.2\tYêu cầu về hệ thống sinh tồn\t7"
+  },
+  {
+    "i": 100,
+    "text": "2.2.3\tYêu cầu về Inventory và Crafting\t7"
+  },
+  {
+    "i": 101,
+    "text": "2.2.4\tYêu cầu về môi trường và bản đồ\t9"
+  },
+  {
+    "i": 102,
+    "text": "2.2.5\tYêu cầu về sinh vật và chiến đấu\t11"
+  },
+  {
+    "i": 103,
+    "text": "2.2.6\tYêu cầu về lưu trữ và các chức năng hỗ trợ\t11"
+  },
+  {
+    "i": 104,
+    "text": "2.2.7\tYêu cầu về mục tiêu hoàn thành\t12"
+  },
+  {
+    "i": 105,
+    "text": "2.3\tCác vấn đề cần giải quyết trong quá trình phát triển\t13"
+  },
+  {
+    "i": 106,
+    "text": "2.3.1\tTính nhất quán của các hệ thống gameplay\t13"
+  },
+  {
+    "i": 107,
+    "text": "2.3.2\tSinh thế giới theo seed và khôi phục trạng thái\t14"
+  },
+  {
+    "i": 108,
+    "text": "2.3.3\tCân bằng gameplay sinh tồn\t14"
+  },
+  {
+    "i": 109,
+    "text": "2.3.4\tHiệu năng hiển thị của môi trường 3D\t14"
+  },
+  {
+    "i": 110,
+    "text": "2.3.5\tDung lượng bản build\t15"
+  },
+  {
+    "i": 111,
+    "text": "2.4\tĐịnh hướng giải pháp\t15"
+  },
+  {
+    "i": 112,
+    "text": "2.4.1\tLựa chọn công nghệ phát triển\t15"
+  },
+  {
+    "i": 113,
+    "text": "2.4.2\tTối ưu quá trình render\t15"
+  },
+  {
+    "i": 114,
+    "text": "2.4.3\tĐiều chỉnh chất lượng đồ họa\t16"
+  },
+  {
+    "i": 115,
+    "text": "2.4.4\tGiải pháp quản lý dữ liệu và Save/Load\t16"
+  },
+  {
+    "i": 116,
+    "text": "CHƯƠNG 3:\tPHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG\t17"
+  },
+  {
+    "i": 117,
+    "text": "3.1\tTổng quan kiến trúc hệ thống\t17"
+  },
+  {
+    "i": 118,
+    "text": "3.1.1\tKiến trúc tổng thể\t17"
+  },
+  {
+    "i": 119,
+    "text": "3.1.2\tLuồng hoạt động chính của trò chơi\t18"
+  },
+  {
+    "i": 120,
+    "text": "3.2\tPhân tích chức năng\t20"
+  },
+  {
+    "i": 121,
+    "text": "3.2.1\tXác định tác nhân\t20"
+  },
+  {
+    "i": 122,
+    "text": "3.2.2\tDanh sách Use Case\t21"
+  },
+  {
+    "i": 123,
+    "text": "3.2.3\tSơ đồ Use Case tổng quát\t22"
+  },
+  {
+    "i": 124,
+    "text": "3.2.4\tĐặc tả các Use Case chính\t22"
+  },
+  {
+    "i": 125,
+    "text": "3.2.4.1\tUC01: Quản lý thế giới\t22"
+  },
+  {
+    "i": 126,
+    "text": "3.2.4.2\tUC05: Thu thập tài nguyên và phần thưởng\t24"
+  },
+  {
+    "i": 127,
+    "text": "3.2.4.3\tUC06: Quản lý và sử dụng vật phẩm\t26"
+  },
+  {
+    "i": 128,
+    "text": "3.2.4.4\tUC07: Chế tạo vật phẩm\t28"
+  },
+  {
+    "i": 129,
+    "text": "3.2.4.5\tUC11: Chiến đấu với sinh vật\t30"
+  },
+  {
+    "i": 130,
+    "text": "3.2.4.6\tUC12: Lắp ráp bè\t32"
+  },
+  {
+    "i": 131,
+    "text": "3.2.4.7\tUC13: Thoát khỏi đảo\t33"
+  },
+  {
+    "i": 132,
+    "text": "3.2.5\tBiểu đồ hoạt động\t36"
+  },
+  {
+    "i": 133,
+    "text": "3.2.6\tBiểu đồ tuần tự\t40"
+  },
+  {
+    "i": 134,
+    "text": "3.3\tThiết kế giao diện người dùng\t46"
+  },
+  {
+    "i": 135,
+    "text": "3.3.1\tMain Menu và Settings\t46"
+  },
+  {
+    "i": 136,
+    "text": "3.3.2\tHUD\t46"
+  },
+  {
+    "i": 137,
+    "text": "3.3.3\tInventory và Crafting\t47"
+  },
+  {
+    "i": 138,
+    "text": "KIẾN NGHỊ VÀ KẾT LUẬN\t48"
+  },
+  {
+    "i": 139,
+    "text": "1.\tKết luận\t48"
+  },
+  {
+    "i": 140,
+    "text": "TÀI LIỆU THAM KHẢO\t50"
+  },
+  {
+    "i": 141,
+    "text": ""
+  },
+  {
+    "i": 142,
+    "text": ""
+  },
+  {
+    "i": 143,
+    "text": ""
+  },
+  {
+    "i": 144,
+    "text": "\f"
+  },
+  {
+    "i": 145,
+    "text": ""
+  },
+  {
+    "i": 146,
+    "text": "PHẦN MỞ ĐẦU"
+  },
+  {
+    "i": 147,
+    "text": "Trong những năm gần đây, trò chơi trên nền tảng web ngày càng phát triển nhờ khả năng tiếp cận nhanh, không yêu cầu cài đặt và có thể chạy trực tiếp trên trình duyệt. Tuy nhiên, việc xây dựng một game 3D có nhiều hệ thống gameplay và môi trường tương đối lớn trên nền tảng web vẫn đặt ra nhiều yêu cầu về hiệu năng, quản lý tài nguyên và khả năng tương thích."
+  },
+  {
+    "i": 148,
+    "text": "Đề tài “Nghiên cứu và phát triển game sinh tồn 3D trên nền tảng WebGL” tập trung xây dựng Island Survival: Escape, một game sinh tồn 3D góc nhìn thứ nhất dành cho một người chơi. Sản phẩm có chế độ Classic với mục tiêu lắp bè rời đảo và chế độ Campaign mở rộng theo sáu chương, kết hợp xây dựng căn cứ, sản xuất, khám phá và hai tuyến kết thúc."
+  },
+  {
+    "i": 149,
+    "text": "Mục đích của đề tài là nghiên cứu quy trình phát triển game 3D trực tiếp trên trình duyệt bằng JavaScript và WebGL2, đồng thời xây dựng các hệ thống gameplay cơ bản và áp dụng một số giải pháp tối ưu phù hợp với môi trường web."
+  },
+  {
+    "i": 150,
+    "text": "Phương pháp nghiên cứu bao gồm tìm hiểu các công nghệ liên quan đến JavaScript, WebGL2 và đồ họa 3D; tiến hành xây dựng từng chức năng của trò chơi; kiểm thử, sửa lỗi và đánh giá sản phẩm trong quá trình phát triển. Phạm vi nghiên cứu tập trung vào game single-player chạy trên trình duyệt desktop, không bao gồm chức năng multiplayer hoặc hệ thống máy chủ."
+  },
+  {
+    "i": 151,
+    "text": "Nội dung nghiên cứu trình bày quá trình phân tích bài toán, xây dựng các hệ thống gameplay, phát triển môi trường 3D, triển khai các kỹ thuật tối ưu hiển thị và hoàn thiện sản phẩm để có thể build và hoạt động trực tiếp trên nền tảng WebGL2."
+  },
+  {
+    "i": 152,
+    "text": ""
+  },
+  {
+    "i": 153,
+    "text": "\f"
+  },
+  {
+    "i": 154,
+    "text": "GIỚI THIỆU VỀ PURUS GAMES"
+  },
+  {
+    "i": 155,
+    "text": "CƠ QUAN THỰC TẬP"
+  },
+  {
+    "i": 156,
+    "text": "Tên cơ quan: Công ty TNHH MTV Công nghệ Duy Hải (Purus Games)"
+  },
+  {
+    "i": 157,
+    "text": "Địa chỉ: 284 Khúc Hạo, phường Sơn Trà, thành phố Đà Nẵng."
+  },
+  {
+    "i": 158,
+    "text": "Tên thương hiệu: Purus Games"
+  },
+  {
+    "i": 159,
+    "text": "Email: hi@purusgames.com"
+  },
+  {
+    "i": 160,
+    "text": "Website: https://purusgames.com"
+  },
+  {
+    "i": 161,
+    "text": ""
+  },
+  {
+    "i": 162,
+    "text": "Hình 1.1: Vị trí văn phòng trên bản đồ"
+  },
+  {
+    "i": 163,
+    "text": "GIỚI THIỆU CHUNG"
+  },
+  {
+    "i": 164,
+    "text": "Purus Games là một studio phát triển trò chơi điện tử có trụ sở tại thành phố Đà Nẵng. Studio tập trung vào việc nghiên cứu, thiết kế và phát triển các sản phẩm trò chơi trên nhiều nền tảng khác nhau, đặc biệt là thiết bị di động và trình duyệt web."
+  },
+  {
+    "i": 165,
+    "text": "Trong quá trình hoạt động, Purus Games tham gia phát triển nhiều loại sản phẩm như Mobile Games, HTML5 Games và Playable Ads. Studio sử dụng nhiều công nghệ và công cụ phục vụ quá trình phát triển trò chơi, trong đó có Unity và các công nghệ liên quan đến HTML5."
+  },
+  {
+    "i": 166,
+    "text": "Đội ngũ của Purus Games bao gồm các lập trình viên, nhà thiết kế và nhân sự đồ họa cùng phối hợp trong quá trình xây dựng sản phẩm. Các thành viên tham gia từ giai đoạn hình thành ý tưởng, thiết kế gameplay, lập trình, xây dựng giao diện, tích hợp tài nguyên cho đến kiểm thử và tối ưu hóa sản phẩm."
+  },
+  {
+    "i": 167,
+    "text": "Bên cạnh việc phát triển các sản phẩm riêng, Purus Games còn thực hiện các dự án phát triển trò chơi theo yêu cầu của khách hàng và đối tác."
+  },
+  {
+    "i": 168,
+    "text": ""
+  },
+  {
+    "i": 169,
+    "text": "Hình 1.2: Logo công ty Purus Games"
+  },
+  {
+    "i": 170,
+    "text": "MỤC TIÊU HOẠT ĐỘNG"
+  },
+  {
+    "i": 171,
+    "text": "Purus Games hướng đến việc xây dựng các sản phẩm trò chơi có chất lượng, tính sáng tạo cao và mang lại trải nghiệm tốt cho người chơi. Trong quá trình phát triển, studio chú trọng sự kết hợp giữa yếu tố kỹ thuật, nội dung, đồ họa và trải nghiệm người dùng nhằm tạo ra các sản phẩm phù hợp với nhu cầu của thị trường."
+  },
+  {
+    "i": 172,
+    "text": "Một trong những mục tiêu của Purus Games là phát triển các trò chơi có khả năng hoạt động trên nhiều nền tảng và nhiều loại thiết bị khác nhau. Bên cạnh chất lượng nội dung, studio cũng quan tâm đến vấn đề hiệu năng, khả năng mở rộng và tính ổn định của sản phẩm."
+  },
+  {
+    "i": 173,
+    "text": "Ngoài việc phát triển sản phẩm, Purus Games còn hướng đến việc xây dựng mối quan hệ hợp tác lâu dài với các khách hàng và đối tác thông qua việc cung cấp các giải pháp phát triển trò chơi phù hợp với yêu cầu của từng dự án."
+  },
+  {
+    "i": 174,
+    "text": "Thông qua hoạt động nghiên cứu và phát triển, Purus Games từng bước nâng cao năng lực chuyên môn của đội ngũ, cập nhật các công nghệ mới và hoàn thiện quy trình phát triển sản phẩm."
+  },
+  {
+    "i": 175,
+    "text": "TỔ CHỨC HOẠT ĐỘNG"
+  },
+  {
+    "i": 176,
+    "text": "Purus Games hoạt động theo mô hình studio phát triển trò chơi với đội ngũ có quy mô gọn, trong đó các thành viên có sự phối hợp chặt chẽ trong quá trình thực hiện dự án."
+  },
+  {
+    "i": 177,
+    "text": "Hoạt động phát triển sản phẩm có thể được chia thành một số nhóm chức năng chính như sau:"
+  },
+  {
+    "i": 178,
+    "text": "Nhóm phát triển trò chơi (Game Development): thực hiện công việc lập trình các chức năng của trò chơi, xây dựng gameplay, xử lý logic, tích hợp tài nguyên, sửa lỗi và tối ưu hiệu năng của sản phẩm."
+  },
+  {
+    "i": 179,
+    "text": "Nhóm thiết kế (Game Design/UI/UX): phụ trách xây dựng ý tưởng, cơ chế gameplay, bố cục giao diện và trải nghiệm người dùng nhằm đảm bảo trò chơi có tính trực quan, dễ sử dụng và phù hợp với đối tượng người chơi."
+  },
+  {
+    "i": 180,
+    "text": "Nhóm đồ họa (Game Art): thực hiện việc thiết kế và xây dựng các tài nguyên hình ảnh phục vụ trò chơi như nhân vật, môi trường, giao diện, biểu tượng và các thành phần đồ họa khác."
+  },
+  {
+    "i": 181,
+    "text": "Trong quá trình thực hiện một dự án, các thành viên thuộc các nhóm chức năng phối hợp với nhau từ giai đoạn phân tích yêu cầu, xây dựng ý tưởng, phát triển sản phẩm, kiểm thử, sửa lỗi, tối ưu cho đến khi sản phẩm hoàn thiện."
+  },
+  {
+    "i": 182,
+    "text": "Mô hình tổ chức gọn giúp quá trình trao đổi thông tin giữa các thành viên diễn ra nhanh chóng, đồng thời tạo điều kiện thuận lợi trong việc điều chỉnh sản phẩm theo yêu cầu thực tế của từng dự án."
+  },
+  {
+    "i": 183,
+    "text": "LĨNH VỰC HOẠT ĐỘNG"
+  },
+  {
+    "i": 184,
+    "text": "Purus Games hoạt động chủ yếu trong lĩnh vực nghiên cứu và phát triển trò chơi điện tử. Các lĩnh vực hoạt động tiêu biểu của studio bao gồm:"
+  },
+  {
+    "i": 185,
+    "text": "Phát triển trò chơi trên thiết bị di động: Purus Games thực hiện thiết kế và phát triển các trò chơi dành cho các thiết bị di động, trong đó một số sản phẩm được phát hành trên nền tảng Google Play."
+  },
+  {
+    "i": 186,
+    "text": "Phát triển HTML5 Games: studio xây dựng các trò chơi có khả năng hoạt động trực tiếp trên trình duyệt web. Các sản phẩm dạng này có ưu điểm là người dùng có thể trải nghiệm mà không cần cài đặt ứng dụng."
+  },
+  {
+    "i": 187,
+    "text": "Phát triển trò chơi bằng Unity: Unity là một trong những công nghệ được sử dụng trong quá trình xây dựng các dự án trò chơi của studio. Công cụ này hỗ trợ phát triển trò chơi trên nhiều nền tảng khác nhau."
+  },
+  {
+    "i": 188,
+    "text": "Phát triển Playable Ads: Purus Games thực hiện các sản phẩm quảng cáo tương tác dưới dạng trò chơi ngắn, cho phép người dùng trực tiếp trải nghiệm một phần nội dung hoặc cơ chế của trò chơi thông qua quảng cáo."
+  },
+  {
+    "i": 189,
+    "text": "Gia công và phát triển trò chơi theo yêu cầu: bên cạnh các sản phẩm riêng, Purus Games còn tham gia thực hiện các dự án phát triển trò chơi cho khách hàng và đối tác dựa trên các yêu cầu về gameplay, nền tảng, giao diện và hiệu năng."
+  },
+  {
+    "i": 190,
+    "text": "Thông qua các lĩnh vực trên, Purus Games có khả năng tham gia vào nhiều giai đoạn khác nhau của quá trình phát triển một sản phẩm trò chơi, từ ý tưởng ban đầu đến triển khai và hoàn thiện sản phẩm."
+  },
+  {
+    "i": 191,
+    "text": "CÁC SẢN PHẨM/PHƯƠNG ÁN/GIẢI PHÁP"
+  },
+  {
+    "i": 192,
+    "text": "Trong quá trình hoạt động, Purus Games đã tham gia phát triển nhiều sản phẩm trò chơi thuộc các thể loại khác nhau trên nền tảng web và thiết bị di động."
+  },
+  {
+    "i": 193,
+    "text": "Một số sản phẩm được Purus Games giới thiệu bao gồm Water Sort Puzzle, Block Puzzle, Bubble Shooter Hawaii, Bubble Shooter Arena, Tiles Hop, Bus Jam, Merge Fruit, Bubble Royal và Bubble Piggies. Các sản phẩm tập trung chủ yếu vào những thể loại phổ biến như giải đố, casual game và trò chơi có thời lượng trải nghiệm ngắn."
+  },
+  {
+    "i": 194,
+    "text": "Trên nền tảng Google Play, Purus Games cũng phát hành một số trò chơi dành cho thiết bị di động như Merge Memes và Fast Food Sort."
+  },
+  {
+    "i": 195,
+    "text": "Bên cạnh việc phát triển các sản phẩm game hoàn chỉnh, Purus Games còn cung cấp các giải pháp liên quan đến phát triển HTML5 Games, Mobile Games và Playable Ads. Các giải pháp này có thể bao gồm xây dựng gameplay, thiết kế giao diện, tích hợp tài nguyên, tối ưu hiệu năng và triển khai sản phẩm trên các nền tảng phù hợp."
+  },
+  {
+    "i": 196,
+    "text": "Việc phát triển sản phẩm trên nhiều nền tảng giúp Purus Games có khả năng đáp ứng đa dạng nhu cầu của người dùng và khách hàng, đồng thời tạo điều kiện cho studio tiếp cận nhiều công nghệ và phương pháp phát triển trò chơi khác nhau."
+  },
+  {
+    "i": 197,
+    "text": "\f"
+  },
+  {
+    "i": 198,
+    "text": "CHƯƠNG 2: PHÂN TÍCH BÀI TOÁN VÀ YÊU CẦU PHÁT TRIỂN GAME"
+  },
+  {
+    "i": 199,
+    "text": ""
+  },
+  {
+    "i": 200,
+    "text": "Phân tích bài toán"
+  },
+  {
+    "i": 201,
+    "text": "Bối cảnh và vấn đề đặt ra"
+  },
+  {
+    "i": 202,
+    "text": "Trong quá trình thực tập tại Purus Games, em thực hiện đề tài “Nghiên cứu và phát triển game sinh tồn 3D trên nền tảng WebGL” với sản phẩm có tên Island Survival: Escape. Đây là một trò chơi sinh tồn 3D dành cho một người chơi, được xây dựng mới với định hướng có thể chạy trực tiếp trên trình duyệt web của máy tính mà không yêu cầu người dùng cài đặt game."
+  },
+  {
+    "i": 203,
+    "text": "Các trò chơi chạy trên nền tảng web có ưu điểm về khả năng tiếp cận. Người chơi chỉ cần sử dụng một trình duyệt có hỗ trợ WebGL2 để truy cập trò chơi, từ đó giảm được các bước tải xuống và cài đặt ứng dụng như đối với game desktop thông thường. Tuy nhiên, khi áp dụng hình thức này cho một trò chơi 3D thuộc thể loại sinh tồn, nhiều vấn đề cần được xem xét ngay từ quá trình phát triển."
+  },
+  {
+    "i": 204,
+    "text": "Game sinh tồn thường yêu cầu một môi trường tương đối rộng, nhiều loại tài nguyên, vật phẩm và sinh vật cùng tồn tại. Đồng thời, nhiều hệ thống phải hoạt động trong suốt quá trình chơi như điều khiển nhân vật, quản lý máu, đói, khát, túi đồ, chế tạo vật phẩm, trí tuệ nhân tạo của sinh vật, thời tiết, chu kỳ ngày – đêm và lưu trạng thái trò chơi."
+  },
+  {
+    "i": 205,
+    "text": "Trong khi đó, khi chạy trên trình duyệt, trò chơi còn phải quan tâm đến lượng dữ liệu cần tải, khả năng xử lý đồ họa của thiết bị, giới hạn của trình duyệt và sự khác nhau giữa các GPU hoặc driver. Vì vậy, bài toán của đề tài không chỉ là xây dựng một game sinh tồn hoàn chỉnh về mặt gameplay mà còn phải đảm bảo sản phẩm phù hợp với môi trường WebGL2."
+  },
+  {
+    "i": 206,
+    "text": "Bên cạnh đó, Island Survival: Escape không sử dụng một game engine hoàn chỉnh như Unity, Unreal Engine, Three.js hay Babylon.js. Phần đồ họa 3D của trò chơi được xây dựng trực tiếp bằng WebGL2 kết hợp với JavaScript. Điều này cho phép chủ động hơn trong việc quản lý quá trình render nhưng đồng thời cũng làm tăng yêu cầu trong việc tổ chức và xử lý các thành phần đồ họa của game."
+  },
+  {
+    "i": 207,
+    "text": "Từ những yếu tố trên, bài toán tổng quát của dự án được xác định là: xây dựng một game sinh tồn 3D có vòng lặp gameplay hoàn chỉnh, có thể chạy trực tiếp trên trình duyệt desktop bằng WebGL2 và có cấu trúc phù hợp để tiếp tục tối ưu, bảo trì và mở rộng."
+  },
+  {
+    "i": 208,
+    "text": "Ý tưởng sản phẩm"
+  },
+  {
+    "i": 209,
+    "text": "Island Survival: Escape được xây dựng với bối cảnh người chơi bị mắc kẹt trên một hòn đảo hoang và phải tìm cách sinh tồn trước khi có thể rời khỏi đảo."
+  },
+  {
+    "i": 210,
+    "text": "Người chơi bắt đầu với lượng tài nguyên hạn chế và phải khám phá môi trường để tìm kiếm các vật phẩm cần thiết. Trong quá trình di chuyển trên đảo, người chơi có thể chặt cây, thu thập tài nguyên tự nhiên, nhặt những vật phẩm trôi dạt, tìm kiếm rương và khám phá các khu vực khác nhau."
+  },
+  {
+    "i": 211,
+    "text": "Tài nguyên được sử dụng để duy trì sự sống và chế tạo công cụ, vũ khí, lửa trại, bộ hứng nước hoặc các bộ phận bè. Trong Campaign, người chơi còn xây căn cứ modular, sử dụng rương chia sẻ nguyên liệu, vận hành trạm sản xuất có nhiên liệu, trồng trọt, khai thác mỏ, sửa thiết bị và khám phá xác tàu dưới nước."
+  },
+  {
+    "i": 212,
+    "text": "Vòng lặp gameplay chính của sản phẩm được xác định theo thứ tự như sau:"
+  },
+  {
+    "i": 213,
+    "text": "Khám phá đảo "
+  },
+  {
+    "i": 214,
+    "text": "Thu thập tài nguyên"
+  },
+  {
+    "i": 215,
+    "text": "Duy trì trạng thái sinh tồn"
+  },
+  {
+    "i": 216,
+    "text": "Chế tạo vật phẩm"
+  },
+  {
+    "i": 217,
+    "text": "Đối phó với nguy hiểm"
+  },
+  {
+    "i": 218,
+    "text": "Chế tạo, xây dựng và hoàn thành các điều kiện tiến trình"
+  },
+  {
+    "i": 219,
+    "text": "Rời đảo bằng bè trong Classic; hoàn thành tuyến bè buồm hoặc cứu hộ trong Campaign."
+  },
+  {
+    "i": 220,
+    "text": ""
+  },
+  {
+    "i": 221,
+    "text": "Hình 2.2. Góc nhìn thứ nhất và giao diện HUD trong trò chơi"
+  },
+  {
+    "i": 222,
+    "text": "Classic yêu cầu lắp đủ khung bè, phao thùng và mái chèo để rời đảo. Campaign mặc định tạo đảo 640 m và tổ chức tiến trình thành sáu chương; người chơi khám phá mỏ, trạm khí tượng, xác tàu, sau đó chuẩn bị tuyến bè buồm hoặc sửa hệ thống radio và tháp tín hiệu để gọi cứu hộ."
+  },
+  {
+    "i": 223,
+    "text": "Việc xây dựng một mục tiêu kết thúc giúp sản phẩm có tiến trình cụ thể, đồng thời tạo động lực để người chơi tiếp tục khám phá, thu thập và sử dụng các hệ thống gameplay khác nhau trong game."
+  },
+  {
+    "i": 224,
+    "text": "Phân tích yêu cầu sản phẩm"
+  },
+  {
+    "i": 225,
+    "text": "Yêu cầu về điều khiển và tương tác"
+  },
+  {
+    "i": 226,
+    "text": "Trò chơi sử dụng góc nhìn thứ nhất để người chơi trực tiếp quan sát và khám phá môi trường 3D."
+  },
+  {
+    "i": 227,
+    "text": "Theo thiết lập mặc định, người chơi dùng WASD để di chuyển, Shift để chạy, chuột để điều khiển góc nhìn và nút chuột trái để tấn công. Phím E dùng để tương tác, Tab hoặc C mở Inventory/Crafting và Q sử dụng hoặc đặt vật phẩm. Các action điều khiển có thể được gán lại trong Settings."
+  },
+  {
+    "i": 228,
+    "text": "Trong quá trình chơi, nhân vật cần có khả năng tương tác với nhiều loại đối tượng khác nhau. Các thao tác chính bao gồm chặt cây, thu thập tài nguyên, nhặt vật phẩm và sử dụng những đối tượng được đặt trong môi trường."
+  },
+  {
+    "i": 229,
+    "text": "Hệ thống tương tác cần xác định đúng đối tượng mà người chơi đang hướng đến hoặc đang ở trong phạm vi cho phép, từ đó thực hiện hành động tương ứng."
+  },
+  {
+    "i": 230,
+    "text": "Yêu cầu về hệ thống sinh tồn"
+  },
+  {
+    "i": 231,
+    "text": "Các chỉ số sinh tồn là một trong những thành phần chính tạo nên gameplay của Island Survival: Escape."
+  },
+  {
+    "i": 232,
+    "text": "Các chỉ số cốt lõi gồm máu, đói và khát; thể lực giới hạn khả năng chạy. Trong Campaign, hệ thống còn theo dõi oxy khi lặn, tình trạng lạnh và ướt, giấc ngủ và hồi sinh:"
+  },
+  {
+    "i": 233,
+    "text": "Máu;"
+  },
+  {
+    "i": 234,
+    "text": "Đói;"
+  },
+  {
+    "i": 235,
+    "text": "Khát."
+  },
+  {
+    "i": 236,
+    "text": "Các chỉ số này thay đổi trong quá trình chơi và yêu cầu người chơi phải thường xuyên tìm kiếm nguồn thức ăn và nước uống. Khi thiếu tài nguyên cần thiết, khả năng sinh tồn của nhân vật bị ảnh hưởng."
+  },
+  {
+    "i": 237,
+    "text": "Việc quản lý các chỉ số trên giúp tạo áp lực cho quá trình khám phá. Người chơi không thể chỉ tập trung vào mục tiêu cuối cùng mà còn phải cân nhắc lượng tài nguyên đang có và duy trì trạng thái của nhân vật."
+  },
+  {
+    "i": 238,
+    "text": "Ngoài việc thu thập thức ăn trực tiếp, người chơi còn có thể sử dụng các hệ thống hỗ trợ như nấu ăn, câu cá và bộ hứng nước."
+  },
+  {
+    "i": 239,
+    "text": "Yêu cầu về Inventory và Crafting"
+  },
+  {
+    "i": 240,
+    "text": "Các vật phẩm thu thập được trong quá trình chơi được quản lý thông qua hệ thống Inventory."
+  },
+  {
+    "i": 241,
+    "text": "Inventory có 28 ô, gồm 20 ô túi chính và 8 ô Hotbar. Vật phẩm cùng loại được ghép chồng theo giới hạn riêng. Campaign bổ sung rương lưu trữ và cho phép dùng nguyên liệu từ những rương mà người chơi đã bật quyền chia sẻ khi chế tạo."
+  },
+  {
+    "i": 242,
+    "text": ""
+  },
+  {
+    "i": 243,
+    "text": "Hình 2.3. Giao diện Inventory và Hotbar"
+  },
+  {
+    "i": 244,
+    "text": "Hệ thống Inventory cần thực hiện các chức năng cơ bản như thêm vật phẩm, loại bỏ vật phẩm, kiểm tra số lượng vật phẩm và kiểm tra dung lượng còn trống trước khi thực hiện các thao tác liên quan."
+  },
+  {
+    "i": 245,
+    "text": "Bên cạnh Inventory, hệ thống Crafting cho phép sử dụng các nguyên liệu đã thu thập để tạo ra những vật phẩm mới."
+  },
+  {
+    "i": 246,
+    "text": "Các sản phẩm chế tạo có thể bao gồm công cụ, vũ khí, vật phẩm phục vụ sinh tồn và các bộ phận cần thiết để hoàn thiện chiếc bè."
+  },
+  {
+    "i": 247,
+    "text": ""
+  },
+  {
+    "i": 248,
+    "text": "Hình 2.4. Chi tiết công thức chế tạo và nguyên liệu trong Campaign"
+  },
+  {
+    "i": 249,
+    "text": "Crafting kiểm tra công thức đã mở khóa, nguyên liệu và khả năng nhận sản phẩm trước khi xác nhận giao dịch. Campaign mở rộng công nghệ theo tiến trình; các công thức sản xuất tại trạm còn phụ thuộc trạm phù hợp, nhiên liệu, hàng đợi và dung lượng đầu ra."
+  },
+  {
+    "i": 250,
+    "text": "Yêu cầu về môi trường và bản đồ"
+  },
+  {
+    "i": 251,
+    "text": "Bản đồ của Island Survival: Escape được tạo dựa trên seed thay vì sử dụng một bản đồ cố định hoàn toàn."
+  },
+  {
+    "i": 252,
+    "text": "Seed và phiên bản bộ sinh thế giới được lưu để tái tạo đúng cấu trúc đảo. Thế giới Classic cũ được giữ theo chế độ và bộ sinh tương ứng; thế giới Campaign mới dùng cấu hình mở rộng, có thêm rừng rậm, rừng ngập mặn ven biển, savanna và các điểm khám phá theo chương."
+  },
+  {
+    "i": 253,
+    "text": "Môi trường trên đảo gồm nhiều khu vực khác nhau như:"
+  },
+  {
+    "i": 254,
+    "text": "Bãi biển;"
+  },
+  {
+    "i": 255,
+    "text": "Khu vực rừng;"
+  },
+  {
+    "i": 256,
+    "text": "Vùng đá;"
+  },
+  {
+    "i": 257,
+    "text": "Hang;"
+  },
+  {
+    "i": 258,
+    "text": "Thác nước;"
+  },
+  {
+    "i": 259,
+    "text": "Các vị trí xuất hiện rương kho báu;"
+  },
+  {
+    "i": 260,
+    "text": "Khu vực dùng để lắp ráp bè."
+  },
+  {
+    "i": 261,
+    "text": ""
+  },
+  {
+    "i": 262,
+    "text": "Hình 2.5. Khu vực rừng ngập mặn trên đảo Campaign"
+  },
+  {
+    "i": 263,
+    "text": "Phần biển xung quanh đảo được xây dựng theo hướng tạo cảm giác mở rộng liên tục về mặt hiển thị, tránh để người chơi dễ dàng nhận thấy giới hạn trực quan của môi trường."
+  },
+  {
+    "i": 264,
+    "text": "Ngoài địa hình, môi trường còn có hệ thống chu kỳ ngày – đêm và các trạng thái thời tiết như mưa hoặc bão. Những yếu tố này làm thay đổi không khí của thế giới và tăng sự đa dạng trong quá trình khám phá."
+  },
+  {
+    "i": 265,
+    "text": ""
+  },
+  {
+    "i": 266,
+    "text": "Hình 2.6. Môi trường rừng rậm vào ban đêm"
+  },
+  {
+    "i": 267,
+    "text": "Yêu cầu về sinh vật và chiến đấu"
+  },
+  {
+    "i": 268,
+    "text": "Sinh vật có hành vi riêng theo loại và môi trường sống. Ngoài cua, hải âu, lợn rừng và cá mập trong vòng chơi Classic, Campaign còn có hươu, dê núi và kỳ đà, được phân bố theo khu vực phù hợp."
+  },
+  {
+    "i": 269,
+    "text": "Cua và hải âu thuộc nhóm sinh vật thụ động. Khi người chơi tiến vào phạm vi gần, chúng có xu hướng tránh xa người chơi. Cua sẽ di chuyển khỏi khu vực nguy hiểm, trong khi hải âu sẽ bay đi."
+  },
+  {
+    "i": 270,
+    "text": "Lợn rừng là sinh vật có tính nguy hiểm cao hơn và chủ yếu xuất hiện trong khu vực rừng. Khi phát hiện người chơi, lợn rừng có thể chủ động truy đuổi và thực hiện hành vi lao vào tấn công."
+  },
+  {
+    "i": 271,
+    "text": "Cá mập hoạt động tại vùng biển xung quanh đảo. Trong trạng thái bình thường, cá mập tuần tra dưới nước. Khi người chơi xuống biển và đi vào phạm vi phát hiện, cá mập sẽ tiếp cận và tấn công. Khi người chơi quay trở lại khu vực bờ, quá trình truy đuổi sẽ dừng lại."
+  },
+  {
+    "i": 272,
+    "text": ""
+  },
+  {
+    "i": 273,
+    "text": "Hình 2.7. Hươu, dê núi và kỳ đà trong môi trường Campaign"
+  },
+  {
+    "i": 274,
+    "text": "Các sinh vật nguy hiểm tạo ra rủi ro trong quá trình tìm kiếm tài nguyên và buộc người chơi phải cân nhắc giữa việc tiếp tục khám phá hoặc rút về khu vực an toàn."
+  },
+  {
+    "i": 275,
+    "text": "Yêu cầu về lưu trữ và các chức năng hỗ trợ"
+  },
+  {
+    "i": 276,
+    "text": "Tiến trình thế giới được lưu cục bộ bằng IndexedDB thông qua WorldRepository. localStorage được dùng cho một số dữ liệu hỗ trợ và làm nguồn đọc khi chuyển đổi bản lưu Classic cũ; dữ liệu cũ được giữ trong quá trình kiểm tra phục hồi."
+  },
+  {
+    "i": 277,
+    "text": "Save/Load lưu seed, chế độ, phiên bản bộ sinh và snapshot trạng thái nhân vật, vật phẩm, tài nguyên, công trình và tiến trình Campaign. Hệ thống có các slot latest, previous, checkpoint, kiểm tra dữ liệu và hỗ trợ nhập/xuất bản sao. GameSaveController đặt chu kỳ tự lưu là 30 giây khi chơi và yêu cầu lưu khi trang bị ẩn hoặc rời trang."
+  },
+  {
+    "i": 278,
+    "text": "Ngoài các chức năng gameplay chính, trò chơi còn có các chức năng hỗ trợ gồm:"
+  },
+  {
+    "i": 279,
+    "text": "Settings"
+  },
+  {
+    "i": 280,
+    "text": "Thay đổi thiết lập điều khiển"
+  },
+  {
+    "i": 281,
+    "text": "Tutorial"
+  },
+  {
+    "i": 282,
+    "text": "Achievement"
+  },
+  {
+    "i": 283,
+    "text": "Thiết lập chất lượng đồ họa"
+  },
+  {
+    "i": 284,
+    "text": "Điều chỉnh âm thanh"
+  },
+  {
+    "i": 285,
+    "text": "Các chức năng này giúp hoàn thiện trải nghiệm tổng thể và hỗ trợ người chơi làm quen với các cơ chế của sản phẩm."
+  },
+  {
+    "i": 286,
+    "text": "Yêu cầu về mục tiêu hoàn thành"
+  },
+  {
+    "i": 287,
+    "text": "Mục tiêu hoàn thành được xác định theo chế độ chơi. Classic kết thúc bằng cảnh rời đảo trên bè; Campaign cho phép chọn tuyến bè buồm hoặc cứu hộ sau khi đáp ứng các điều kiện tiến trình và vật tư."
+  },
+  {
+    "i": 288,
+    "text": "Trong Classic, khung bè, phao thùng và mái chèo là ba bộ phận bắt buộc; buồm và động cơ là nâng cấp tùy chọn. Với tuyến bè Campaign, buồm là điều kiện khởi hành cùng la bàn, tọa độ đảo và vật tư. Tuyến cứu hộ yêu cầu khôi phục radio và máy phát tại tháp tín hiệu."
+  },
+  {
+    "i": 289,
+    "text": ""
+  },
+  {
+    "i": 290,
+    "text": "Hình 2.8. Khu vực bè và gợi ý nâng cấp trong Classic"
+  },
+  {
+    "i": 291,
+    "text": "Classic chuyển sang cảnh rời đảo khi bè đủ điều kiện. Campaign kiểm tra chương, thiết bị và vật tư, lưu checkpoint trước khi khởi hành rồi chạy thử thách thời gian thực. Khi hoàn thành, tuyến kết thúc được ghi nhận; người chơi có thể trở lại cùng thế giới để thử tuyến còn lại."
+  },
+  {
+    "i": 292,
+    "text": ""
+  },
+  {
+    "i": 293,
+    "text": "Hình 2.9. Màn hình hoàn thành tuyến bè trong Campaign"
+  },
+  {
+    "i": 294,
+    "text": "Nhờ có mục tiêu này, các hệ thống như khám phá, sinh tồn, Inventory và Crafting được liên kết thành một tiến trình gameplay thống nhất."
+  },
+  {
+    "i": 295,
+    "text": "Các vấn đề cần giải quyết trong quá trình phát triển"
+  },
+  {
+    "i": 296,
+    "text": "Tính nhất quán của các hệ thống gameplay"
+  },
+  {
+    "i": 297,
+    "text": "Trong quá trình phát triển, một trong những vấn đề thực tế gặp phải là việc đảm bảo trạng thái giữa các hệ thống luôn đồng nhất."
+  },
+  {
+    "i": 298,
+    "text": "Ví dụ, hệ thống từng xuất hiện trường hợp vật phẩm bị mất khi người chơi thực hiện thao tác nhận vật phẩm trong lúc Inventory đã đầy. Điều này xảy ra khi trạng thái của túi đồ chưa được kiểm tra đầy đủ trước khi vật phẩm được loại khỏi nguồn ban đầu."
+  },
+  {
+    "i": 299,
+    "text": "Tương tự, quá trình đặt lại một số Structure từng có thể làm mất vật phẩm nếu trình tự cập nhật giữa Inventory và đối tượng trong thế giới không được xử lý phù hợp."
+  },
+  {
+    "i": 300,
+    "text": "Các trường hợp này cho thấy thao tác thay đổi dữ liệu cần được thực hiện theo một quy trình thống nhất: kiểm tra điều kiện trước, thực hiện thay đổi và chỉ xác nhận thao tác khi tất cả các điều kiện đều hợp lệ."
+  },
+  {
+    "i": 301,
+    "text": "Một vấn đề khác từng xuất hiện là ngưỡng xác định khu vực bờ biển chưa được sử dụng thống nhất giữa các hệ thống. Khi nhiều chức năng sử dụng các giá trị riêng để xác định cùng một khu vực, kết quả có thể khác nhau và gây ra những hành vi không mong muốn."
+  },
+  {
+    "i": 302,
+    "text": "Do đó, các quy tắc chung của thế giới cần được quản lý tập trung và sử dụng thống nhất trong toàn bộ hệ thống."
+  },
+  {
+    "i": 303,
+    "text": "Sinh thế giới theo seed và khôi phục trạng thái"
+  },
+  {
+    "i": 304,
+    "text": "Việc sử dụng bản đồ sinh theo seed giúp mỗi phiên chơi mới có thể mang lại sự khác biệt nhưng cũng tạo thêm yêu cầu đối với hệ thống Save/Load."
+  },
+  {
+    "i": 305,
+    "text": "Seed cần được lưu chính xác để khi người chơi tải lại game, cấu trúc cơ bản của môi trường có thể được tái tạo đúng."
+  },
+  {
+    "i": 306,
+    "text": "Trong quá trình phát triển, việc xác định ranh giới của hòn đảo từng sử dụng các giá trị cố định. Cách xử lý này thiếu linh hoạt khi kích thước hoặc hình dạng môi trường thay đổi. Vì vậy, logic liên quan đến ranh giới cần dựa vào dữ liệu thực tế của thế giới thay vì phụ thuộc vào các giá trị hard-code."
+  },
+  {
+    "i": 307,
+    "text": "Ngoài ra, khi tài nguyên hoặc vật thể được sinh trên bản đồ, vị trí của chúng cần được kiểm tra với bề mặt địa hình. Nếu không thực hiện đúng, vật thể có thể nằm cao hơn mặt đất, chìm xuống địa hình hoặc xuất hiện tại vị trí không phù hợp."
+  },
+  {
+    "i": 308,
+    "text": "Đây là vấn đề quan trọng đối với một bản đồ được tạo bằng thuật toán thay vì bố trí hoàn toàn thủ công."
+  },
+  {
+    "i": 309,
+    "text": "Cân bằng gameplay sinh tồn"
+  },
+  {
+    "i": 310,
+    "text": "Bên cạnh các lỗi kỹ thuật, cân bằng gameplay cũng là một vấn đề cần điều chỉnh trong quá trình phát triển."
+  },
+  {
+    "i": 311,
+    "text": "Các chỉ số đói và khát cần tạo đủ áp lực để người chơi phải tìm kiếm tài nguyên nhưng không được giảm quá nhanh đến mức làm gián đoạn quá trình khám phá."
+  },
+  {
+    "i": 312,
+    "text": "Tương tự, lượng tài nguyên xuất hiện, phần thưởng trong rương và các vật phẩm mà người chơi nhận được cần phù hợp với tiến trình chung của trò chơi."
+  },
+  {
+    "i": 313,
+    "text": "Một số logic liên quan đến môi trường như chu kỳ mặt trăng, phần thưởng trong rương và các giá trị trạng thái sinh tồn cũng cần được kiểm tra và điều chỉnh nhằm tránh trường hợp một cơ chế hoạt động không đúng hoặc làm mất cân bằng tiến trình chơi."
+  },
+  {
+    "i": 314,
+    "text": "Cần chơi thử với người mới để đo thời gian đạt các mốc, nguyên nhân chết và đoạn thu gom lặp lại. Mục tiêu Campaign kéo dài 8–12 giờ hoạt động là định hướng thiết kế, chưa có bằng chứng chơi thử người mới để xác nhận."
+  },
+  {
+    "i": 315,
+    "text": "Hiệu năng hiển thị của môi trường 3D"
+  },
+  {
+    "i": 316,
+    "text": "Môi trường của Island Survival: Escape chứa nhiều đối tượng như cây, đá, tài nguyên, sinh vật và các vật thể trang trí."
+  },
+  {
+    "i": 317,
+    "text": "Nếu tất cả các đối tượng đều được xử lý và gửi đến GPU trong mỗi khung hình, hệ thống sẽ phải thực hiện nhiều thao tác không cần thiết, kể cả đối với những vật thể nằm ngoài góc nhìn hoặc ở khoảng cách quá xa."
+  },
+  {
+    "i": 318,
+    "text": "Đây là vấn đề đặc biệt cần quan tâm khi sản phẩm hướng tới WebGL2 bởi cấu hình thiết bị của người sử dụng không đồng nhất."
+  },
+  {
+    "i": 319,
+    "text": "Tuy nhiên, trong phạm vi hiện tại của dự án chưa có bộ số liệu benchmark đầy đủ để khẳng định chính xác mức FPS hoặc lượng RAM trên từng cấu hình. Vì vậy, vấn đề hiệu năng được xem xét theo hướng chủ động tối ưu quá trình render thay vì đưa ra các nhận định chưa được đo đạc."
+  },
+  {
+    "i": 320,
+    "text": "Dung lượng bản build"
+  },
+  {
+    "i": 321,
+    "text": "Một vấn đề thực tế đáng chú ý là dung lượng của bản production."
+  },
+  {
+    "i": 322,
+    "text": "Thư mục dist hiện có 435 tệp, tổng 25.442.744 byte (khoảng 24,26 MiB). Đây là kích thước toàn bộ đầu ra trên đĩa tại thời điểm rà soát, bao gồm các tài nguyên được đóng gói; không đồng nghĩa toàn bộ dữ liệu đều tải ngay khi mở game."
+  },
+  {
+    "i": 323,
+    "text": "Dung lượng tải lần đầu phụ thuộc những tài nguyên thực sự được yêu cầu, bộ nhớ đệm và nén truyền tải. Bản production chỉ sao chép model và manifest được dùng ở runtime, loại các tệp nguồn Blender/FBX và biến thể không sử dụng khỏi đầu ra."
+  },
+  {
+    "i": 324,
+    "text": "Do đó, quản lý và tối ưu tài nguyên là một trong những vấn đề cần tiếp tục nghiên cứu khi hoàn thiện sản phẩm."
+  },
+  {
+    "i": 325,
+    "text": "Định hướng giải pháp"
+  },
+  {
+    "i": 326,
+    "text": "Lựa chọn công nghệ phát triển"
+  },
+  {
+    "i": 327,
+    "text": "Sản phẩm được phát triển bằng JavaScript theo cấu trúc ES Modules và sử dụng WebGL2 làm công nghệ đồ họa chính."
+  },
+  {
+    "i": 328,
+    "text": "Thay vì sử dụng một engine 3D hoàn chỉnh, renderer và shader của trò chơi được xây dựng trực tiếp dựa trên WebGL2. Cách tiếp cận này giúp chủ động quản lý quá trình render và hỗ trợ việc nghiên cứu sâu hơn về cách một ứng dụng 3D hoạt động trên trình duyệt."
+  },
+  {
+    "i": 329,
+    "text": "Vite 8 được sử dụng để xây dựng môi trường phát triển và tạo bản production của dự án."
+  },
+  {
+    "i": 330,
+    "text": "Âm thanh của trò chơi được xử lý thông qua Web Audio API. Tài nguyên 3D sử dụng các định dạng như OBJ và GLB. Dự án cũng sử dụng @gltf-transform/core trong quá trình xử lý các tài nguyên GLTF/GLB."
+  },
+  {
+    "i": 331,
+    "text": "Các công nghệ trên phù hợp với mục tiêu của đề tài là nghiên cứu và phát triển trực tiếp một game 3D trên nền tảng web."
+  },
+  {
+    "i": 332,
+    "text": "Tối ưu quá trình render"
+  },
+  {
+    "i": 333,
+    "text": "Để giảm số lượng đối tượng cần xử lý, dự án áp dụng Frustum Culling nhằm loại bỏ các vật thể nằm ngoài vùng quan sát của camera."
+  },
+  {
+    "i": 334,
+    "text": "Bên cạnh đó, Distance Culling được sử dụng để bỏ qua các vật thể nằm quá xa người chơi và không còn đóng góp đáng kể vào hình ảnh hiện tại."
+  },
+  {
+    "i": 335,
+    "text": "Back-face Culling cũng được áp dụng để loại bỏ những mặt của mô hình quay về phía ngược với camera, qua đó giảm lượng dữ liệu cần được rasterize."
+  },
+  {
+    "i": 336,
+    "text": "Các đối tượng dùng cùng model chia sẻ tài nguyên GPU; hệ thống còn sử dụng LOD, giới hạn khoảng cách hiển thị và các mức chất lượng để điều tiết chi phí. Cần đo trên từng cấu hình để đánh giá tác dụng cụ thể của các kỹ thuật tối ưu."
+  },
+  {
+    "i": 337,
+    "text": "Một số đối tượng tạm thời như debris cũng được tự động loại bỏ khi nằm quá xa khu vực cần thiết, giúp hạn chế số lượng đối tượng phải duy trì trong thế giới."
+  },
+  {
+    "i": 338,
+    "text": "Điều chỉnh chất lượng đồ họa"
+  },
+  {
+    "i": 339,
+    "text": "Do thiết bị của người chơi có khả năng xử lý khác nhau, game cung cấp các mức thiết lập đồ họa cho phép thay đổi một số thông số có ảnh hưởng trực tiếp đến hiệu năng."
+  },
+  {
+    "i": 340,
+    "text": "Các thông số chính gồm:"
+  },
+  {
+    "i": 341,
+    "text": "Render Scale"
+  },
+  {
+    "i": 342,
+    "text": "View Distance"
+  },
+  {
+    "i": 343,
+    "text": "Mật độ Particle"
+  },
+  {
+    "i": 344,
+    "text": "Render Scale cho phép điều chỉnh độ phân giải nội bộ của quá trình render. View Distance ảnh hưởng đến khoảng cách mà các đối tượng trong môi trường được hiển thị. Mật độ Particle kiểm soát số lượng hiệu ứng hạt xuất hiện."
+  },
+  {
+    "i": 345,
+    "text": "Hiệu ứng Bloom được xử lý ở độ phân giải bằng một nửa so với khung hình chính nhằm giảm lượng dữ liệu cần tính toán."
+  },
+  {
+    "i": 346,
+    "text": "Hệ thống cũng có phương án fallback trong trường hợp GPU hoặc driver không hỗ trợ framebuffer floating-point cần thiết cho quá trình xử lý hiệu ứng. Cách xử lý này giúp hạn chế việc một hiệu ứng đồ họa làm cho toàn bộ trò chơi không thể hoạt động trên một số thiết bị."
+  },
+  {
+    "i": 347,
+    "text": "Giải pháp quản lý dữ liệu và Save/Load"
+  },
+  {
+    "i": 348,
+    "text": "WorldRepository cung cấp API bất đồng bộ cho dữ liệu thế giới trên IndexedDB, với hai object store worlds và snapshots. SnapshotCodec mã hóa, giải mã, nâng cấp và kiểm tra snapshot. Dữ liệu Classic cũ từ localStorage được đọc để chuyển đổi và được giữ lại nếu chưa xác minh phục hồi thành công."
+  },
+  {
+    "i": 349,
+    "text": "Mỗi thế giới lưu seed, mode và generatorVersion cùng trạng thái chơi. Ba slot latest, previous và checkpoint hỗ trợ tiếp tục và phục hồi; checkpoint còn được dùng trước thử thách kết thúc Campaign. Nhập/xuất bản lưu giúp người chơi chủ động giữ bản sao cục bộ."
+  },
+  {
+    "i": 350,
+    "text": "GameSaveController chụp snapshot và chỉ báo lưu thành công sau khi thao tác ghi hoàn tất. Các giao dịch vật phẩm kiểm tra sức chứa, nguyên liệu và đầu ra; khi thất bại phải giữ hoặc khôi phục trạng thái thay vì mất vật tư."
+  },
+  {
+    "i": 351,
+    "text": "Các giá trị chung liên quan đến thế giới cũng cần được quản lý thống nhất để tránh việc nhiều hệ thống sử dụng những ngưỡng hoặc quy tắc khác nhau cho cùng một đối tượng."
+  },
+  {
+    "i": 352,
+    "text": "\f"
+  },
+  {
+    "i": 353,
+    "text": "PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG"
+  },
+  {
+    "i": 354,
+    "text": "Tổng quan kiến trúc hệ thống"
+  },
+  {
+    "i": 355,
+    "text": "Kiến trúc tổng thể"
+  },
+  {
+    "i": 356,
+    "text": "Island Survival: Escape được phát triển bằng JavaScript theo cấu trúc ES Modules và sử dụng WebGL2 để xử lý đồ họa 3D trực tiếp trên trình duyệt. Hệ thống được tổ chức thành nhiều mô-đun có nhiệm vụ riêng như quản lý vòng lặp game, điều khiển người chơi, tạo thế giới, xử lý gameplay, trí tuệ nhân tạo, hiển thị đồ họa, giao diện, âm thanh và lưu trữ dữ liệu."
+  },
+  {
+    "i": 357,
+    "text": "Ở tầng điều phối chính, hệ thống sử dụng Engine để khởi tạo và quản lý các thành phần dùng chung của ứng dụng như WebGL2 context, hệ thống nhập liệu, quản lý tài nguyên, âm thanh, cài đặt, thành tựu, Scene Manager và Game Loop. Các trạng thái chính của ứng dụng được chia thành Loading Scene, Main Menu Scene và Game Scene. Trong đó, Game Scene là thành phần điều phối phần lớn hoạt động khi người chơi đang ở trong trò chơi."
+  },
+  {
+    "i": 358,
+    "text": "Gameplay gồm Player, VitalsSystem, InventoryV2, CraftingSystem, CombatSystem và các controller tương tác. CampaignController phối hợp CampaignProgression, StructureRegistry, ProductionSystem, các hoạt động khám phá, sinh tồn mở rộng và CampaignEndings để tổ chức sáu chương."
+  },
+  {
+    "i": 359,
+    "text": "Thế giới trong game được tạo dựa trên seed thông qua nhóm các mô-đun sinh địa hình, biome và môi trường. Sau khi thế giới được tạo, hệ thống xây dựng các thành phần như địa hình, mặt nước, cây cối, tài nguyên, sinh vật, rương kho báu, thác nước và khu vực lắp ráp bè. Các sinh vật được quản lý dưới dạng các thực thể có hành vi khác nhau như tuần tra, bỏ chạy, truy đuổi hoặc tấn công người chơi."
+  },
+  {
+    "i": 360,
+    "text": "Phần hiển thị được xây dựng trực tiếp trên WebGL2. Camera cung cấp thông tin góc nhìn, các shader đảm nhiệm việc hiển thị những nhóm đối tượng khác nhau và hệ thống render thực hiện các kỹ thuật như Frustum Culling để hạn chế những đối tượng không cần thiết phải được vẽ. Sau khi các trạng thái gameplay được cập nhật, dữ liệu cần thiết được chuyển đến hệ thống hiển thị để tạo khung hình cuối cùng trên canvas."
+  },
+  {
+    "i": 361,
+    "text": "Giao diện DOM hiển thị Main Menu, HUD, Inventory, Crafting, Settings và các bảng Campaign. Web Audio API phát các tệp nhạc, hiệu ứng và âm thanh môi trường. WorldRepository lưu thế giới vào IndexedDB; SettingsManager và các hệ thống hỗ trợ quản lý dữ liệu cục bộ theo trách nhiệm riêng."
+  },
+  {
+    "i": 362,
+    "text": ""
+  },
+  {
+    "i": 363,
+    "text": "Hình 3.1: Kiến trúc tổng thể của Island Survival: Escape"
+  },
+  {
+    "i": 364,
+    "text": "Luồng hoạt động chính của trò chơi"
+  },
+  {
+    "i": 365,
+    "text": "Khi người dùng truy cập trò chơi bằng trình duyệt, ứng dụng bắt đầu từ tệp khởi tạo chính và tạo Engine. Hệ thống thiết lập WebGL2 context, Input Manager, Asset Manager, Audio Manager, Settings Manager và Game Loop trước khi chuyển sang màn hình tải dữ liệu."
+  },
+  {
+    "i": 366,
+    "text": "Loading Scene chuẩn bị tài nguyên và dữ liệu môi trường dùng chung trước khi chuyển đến Main Menu. Người chơi chọn thế giới hoặc tạo mới; hệ thống xác định seed, chế độ và phiên bản bộ sinh của thế giới được chọn, sau đó Game Scene tạo môi trường và khôi phục snapshot nếu có."
+  },
+  {
+    "i": 367,
+    "text": "Khi bắt đầu một lượt chơi mới, Game Scene được khởi tạo. Các thành phần của thế giới được xây dựng từ dữ liệu đã tạo, bao gồm địa hình, mặt nước, tài nguyên, sinh vật và các vị trí quan trọng. Đồng thời, hệ thống khởi tạo Player, Camera, các hệ thống gameplay, giao diện HUD, thời tiết, chu kỳ ngày – đêm và âm thanh."
+  },
+  {
+    "i": 368,
+    "text": "Trong quá trình chơi, Game Loop hoạt động liên tục bằng requestAnimationFrame. Ở mỗi khung hình, hệ thống tiếp nhận input từ người chơi, cập nhật trạng thái nhân vật và camera, xử lý va chạm, AI sinh vật, các chỉ số sinh tồn, tương tác với tài nguyên, Crafting, Combat, môi trường và các hệ thống gameplay khác. Sau khi hoàn thành bước cập nhật, hệ thống render sử dụng dữ liệu hiện tại để tạo khung hình mới."
+  },
+  {
+    "i": 369,
+    "text": "Vòng chơi kết hợp khám phá, thu gom, sinh tồn, chế tạo và chiến đấu. Campaign bổ sung nhật ký chương, bản đồ đã khám phá, xây căn cứ, sản xuất và các chuyến đi mỏ, trạm khí tượng, xác tàu; tiến trình mở dần công nghệ và điều kiện kết thúc."
+  },
+  {
+    "i": 370,
+    "text": "Classic yêu cầu đủ khung bè, phao thùng và mái chèo; buồm, động cơ là tùy chọn. Campaign có hai tuyến kết thúc: chuẩn bị bè buồm hoặc sửa tháp tín hiệu gọi cứu hộ, kèm điều kiện chương, tọa độ và vật tư của từng tuyến."
+  },
+  {
+    "i": 371,
+    "text": "Classic chạy cảnh chuyển tiếp và màn hình chiến thắng. Campaign lưu checkpoint rồi thực hiện thử thách điều khiển theo thời gian thực; thất bại cho phép thử lại. Kết quả được lưu theo tuyến và có thể quay lại cùng thế giới để hoàn thành tuyến khác."
+  },
+  {
+    "i": 372,
+    "text": ""
+  },
+  {
+    "i": 373,
+    "text": "Hình 3.2: Luồng hoạt động chính của Island Survival: Escape"
+  },
+  {
+    "i": 374,
+    "text": "Phân tích chức năng"
+  },
+  {
+    "i": 375,
+    "text": "Xác định tác nhân"
+  },
+  {
+    "i": 376,
+    "text": "Island Survival: Escape là trò chơi đơn người chơi, do đó tác nhân chính và duy nhất của hệ thống là Người chơi. Người chơi trực tiếp tương tác với trò chơi thông qua bàn phím, chuột và các thành phần giao diện."
+  },
+  {
+    "i": 377,
+    "text": "Người chơi quản lý thế giới, điều khiển nhân vật, thu thập, sử dụng vật phẩm, chế tạo, xây dựng, nấu ăn, câu cá, chiến đấu và hoàn thành mục tiêu thoát đảo. Trong Campaign, các nhóm chức năng này mở rộng tới căn cứ, sản xuất, nhật ký, bản đồ và hoạt động khám phá. Renderer, AI và kho lưu trữ là thành phần nội bộ, không phải tác nhân ngoài."
+  },
+  {
+    "i": 378,
+    "text": "Danh sách Use Case"
+  },
+  {
+    "i": 379,
+    "text": "STT"
+  },
+  {
+    "i": 380,
+    "text": "Mã"
+  },
+  {
+    "i": 381,
+    "text": "Tên Use Case"
+  },
+  {
+    "i": 382,
+    "text": "Tác nhân"
+  },
+  {
+    "i": 383,
+    "text": "Mô tả ngắn"
+  },
+  {
+    "i": 384,
+    "text": "1"
+  },
+  {
+    "i": 385,
+    "text": "UC01"
+  },
+  {
+    "i": 386,
+    "text": "Quản lý thế giới"
+  },
+  {
+    "i": 387,
+    "text": "Người chơi"
+  },
+  {
+    "i": 388,
+    "text": "Tạo mới, lựa chọn, đổi tên hoặc xóa thế giới."
+  },
+  {
+    "i": 389,
+    "text": "2"
+  },
+  {
+    "i": 390,
+    "text": "UC02"
+  },
+  {
+    "i": 391,
+    "text": "Tiếp tục trò chơi đã lưu"
+  },
+  {
+    "i": 392,
+    "text": "Người chơi"
+  },
+  {
+    "i": 393,
+    "text": "Mở một thế giới có dữ liệu lưu và tiếp tục tiến trình trước đó."
+  },
+  {
+    "i": 394,
+    "text": "3"
+  },
+  {
+    "i": 395,
+    "text": "UC03"
+  },
+  {
+    "i": 396,
+    "text": "Lưu tiến trình trò chơi"
+  },
+  {
+    "i": 397,
+    "text": "Người chơi"
+  },
+  {
+    "i": 398,
+    "text": "Lưu trạng thái hiện tại của lượt chơi để có thể tiếp tục sau."
+  },
+  {
+    "i": 399,
+    "text": "4"
+  },
+  {
+    "i": 400,
+    "text": "UC04"
+  },
+  {
+    "i": 401,
+    "text": "Điều khiển nhân vật"
+  },
+  {
+    "i": 402,
+    "text": "Người chơi"
+  },
+  {
+    "i": 403,
+    "text": "Di chuyển, chạy, điều khiển góc nhìn và lựa chọn vật phẩm trên Hotbar."
+  },
+  {
+    "i": 404,
+    "text": "5"
+  },
+  {
+    "i": 405,
+    "text": "UC05"
+  },
+  {
+    "i": 406,
+    "text": "Thu thập tài nguyên và phần thưởng"
+  },
+  {
+    "i": 407,
+    "text": "Người chơi"
+  },
+  {
+    "i": 408,
+    "text": "Thu thập tài nguyên, vật phẩm trôi, chiến lợi phẩm, chặt cây và mở rương."
+  },
+  {
+    "i": 409,
+    "text": "6"
+  },
+  {
+    "i": 410,
+    "text": "UC06"
+  },
+  {
+    "i": 411,
+    "text": "Quản lý và sử dụng vật phẩm"
+  },
+  {
+    "i": 412,
+    "text": "Người chơi"
+  },
+  {
+    "i": 413,
+    "text": "Quản lý Inventory, Hotbar và sử dụng hoặc loại bỏ vật phẩm."
+  },
+  {
+    "i": 414,
+    "text": "7"
+  },
+  {
+    "i": 415,
+    "text": "UC07"
+  },
+  {
+    "i": 416,
+    "text": "Chế tạo vật phẩm"
+  },
+  {
+    "i": 417,
+    "text": "Người chơi"
+  },
+  {
+    "i": 418,
+    "text": "Chế tạo từ túi và rương được cho phép; Campaign có công nghệ, trạm và hàng đợi sản xuất."
+  },
+  {
+    "i": 419,
+    "text": "8"
+  },
+  {
+    "i": 420,
+    "text": "UC08"
+  },
+  {
+    "i": 421,
+    "text": "Đặt công trình hỗ trợ"
+  },
+  {
+    "i": 422,
+    "text": "Người chơi"
+  },
+  {
+    "i": 423,
+    "text": "Đặt lửa trại, bộ hứng nước; Campaign bổ sung căn cứ modular và các trạm hỗ trợ."
+  },
+  {
+    "i": 424,
+    "text": "9"
+  },
+  {
+    "i": 425,
+    "text": "UC09"
+  },
+  {
+    "i": 426,
+    "text": "Nấu thức ăn"
+  },
+  {
+    "i": 427,
+    "text": "Người chơi"
+  },
+  {
+    "i": 428,
+    "text": "Sử dụng lửa trại để chế biến thực phẩm."
+  },
+  {
+    "i": 429,
+    "text": "10"
+  },
+  {
+    "i": 430,
+    "text": "UC10"
+  },
+  {
+    "i": 431,
+    "text": "Câu cá"
+  },
+  {
+    "i": 432,
+    "text": "Người chơi"
+  },
+  {
+    "i": 433,
+    "text": "Sử dụng cần câu tại khu vực phù hợp để thu thập cá."
+  },
+  {
+    "i": 434,
+    "text": "11"
+  },
+  {
+    "i": 435,
+    "text": "UC11"
+  },
+  {
+    "i": 436,
+    "text": "Chiến đấu với sinh vật"
+  },
+  {
+    "i": 437,
+    "text": "Người chơi"
+  },
+  {
+    "i": 438,
+    "text": "Sử dụng vũ khí để tấn công và đối phó với các sinh vật nguy hiểm."
+  },
+  {
+    "i": 439,
+    "text": "12"
+  },
+  {
+    "i": 440,
+    "text": "UC12"
+  },
+  {
+    "i": 441,
+    "text": "Lắp ráp bè"
+  },
+  {
+    "i": 442,
+    "text": "Người chơi"
+  },
+  {
+    "i": 443,
+    "text": "Lắp các bộ phận cần thiết và các nâng cấp cho chiếc bè."
+  },
+  {
+    "i": 444,
+    "text": "13"
+  },
+  {
+    "i": 445,
+    "text": "UC13"
+  },
+  {
+    "i": 446,
+    "text": "Thoát khỏi đảo"
+  },
+  {
+    "i": 447,
+    "text": "Người chơi"
+  },
+  {
+    "i": 448,
+    "text": "Classic rời đảo bằng bè; Campaign hoàn thành thử thách bè buồm hoặc cứu hộ."
+  },
+  {
+    "i": 449,
+    "text": "14"
+  },
+  {
+    "i": 450,
+    "text": "UC14"
+  },
+  {
+    "i": 451,
+    "text": "Thay đổi cài đặt"
+  },
+  {
+    "i": 452,
+    "text": "Người chơi"
+  },
+  {
+    "i": 453,
+    "text": "Điều chỉnh âm thanh, đồ họa, góc nhìn, độ nhạy và phím điều khiển."
+  },
+  {
+    "i": 454,
+    "text": "15"
+  },
+  {
+    "i": 455,
+    "text": "UC15"
+  },
+  {
+    "i": 456,
+    "text": "Xem hướng dẫn"
+  },
+  {
+    "i": 457,
+    "text": "Người chơi"
+  },
+  {
+    "i": 458,
+    "text": "Xem nội dung hướng dẫn các thao tác và cơ chế cơ bản của trò chơi."
+  },
+  {
+    "i": 459,
+    "text": "16"
+  },
+  {
+    "i": 460,
+    "text": "UC16"
+  },
+  {
+    "i": 461,
+    "text": "Xem thành tựu"
+  },
+  {
+    "i": 462,
+    "text": "Người chơi"
+  },
+  {
+    "i": 463,
+    "text": "Theo dõi các thành tựu và tiến độ đã đạt được."
+  },
+  {
+    "i": 464,
+    "text": ""
+  },
+  {
+    "i": 465,
+    "text": "Sơ đồ Use Case tổng quát"
+  },
+  {
+    "i": 466,
+    "text": ""
+  },
+  {
+    "i": 467,
+    "text": "Hình 3.3: Sơ đồ Use Case tổng quát của Island Survival: Escape"
+  },
+  {
+    "i": 468,
+    "text": "Đặc tả các Use Case chính"
+  },
+  {
+    "i": 469,
+    "text": "UC01: Quản lý thế giới"
+  },
+  {
+    "i": 470,
+    "text": "Mô tả"
+  },
+  {
+    "i": 471,
+    "text": "Use Case này mô tả quá trình Người chơi quản lý các thế giới chơi từ màn hình chọn thế giới. Người chơi có thể tạo thế giới mới, lựa chọn thế giới để bắt đầu chơi, đổi tên hoặc xóa thế giới đã tạo."
+  },
+  {
+    "i": 472,
+    "text": "Mỗi thế giới có tên, seed, mode, generatorVersion, thời gian chơi và trạng thái. Snapshot lưu riêng tiến trình; Campaign còn ghi các tuyến kết thúc đã hoàn thành. Thế giới mới mặc định là Campaign, thế giới Classic cũ giữ chế độ tương thích."
+  },
+  {
+    "i": 473,
+    "text": "Điều kiện kích hoạt (Preconditions)"
+  },
+  {
+    "i": 474,
+    "text": "Người chơi đang ở màn hình chính."
+  },
+  {
+    "i": 475,
+    "text": "Hệ thống đã khởi tạo dữ liệu quản lý thế giới."
+  },
+  {
+    "i": 476,
+    "text": "Luồng sự kiện chính (Main Flow)"
+  },
+  {
+    "i": 477,
+    "text": "Người chơi mở màn hình quản lý thế giới."
+  },
+  {
+    "i": 478,
+    "text": "Hệ thống hiển thị danh sách các thế giới cùng trạng thái hiện tại."
+  },
+  {
+    "i": 479,
+    "text": "Người chơi chọn chức năng tạo thế giới mới."
+  },
+  {
+    "i": 480,
+    "text": "Hệ thống hiển thị giao diện nhập tên và seed tùy chọn."
+  },
+  {
+    "i": 481,
+    "text": "Người chơi nhập thông tin và xác nhận tạo thế giới."
+  },
+  {
+    "i": 482,
+    "text": "Hệ thống kiểm tra dữ liệu, tạo thế giới bằng seed được nhập hoặc seed ngẫu nhiên."
+  },
+  {
+    "i": 483,
+    "text": "Người chơi chọn thế giới vừa tạo và bắt đầu chơi."
+  },
+  {
+    "i": 484,
+    "text": "Hệ thống chuẩn bị dữ liệu thế giới và chuyển sang màn chơi."
+  },
+  {
+    "i": 485,
+    "text": "Luồng sự kiện thay thế (Alternative Flow)"
+  },
+  {
+    "i": 486,
+    "text": "Đổi tên thế giới"
+  },
+  {
+    "i": 487,
+    "text": "Người chơi chọn chức năng đổi tên một thế giới."
+  },
+  {
+    "i": 488,
+    "text": "Hệ thống hiển thị tên hiện tại."
+  },
+  {
+    "i": 489,
+    "text": "Người chơi nhập tên mới."
+  },
+  {
+    "i": 490,
+    "text": "Hệ thống kiểm tra tính hợp lệ và cập nhật tên thế giới."
+  },
+  {
+    "i": 491,
+    "text": "Xóa thế giới"
+  },
+  {
+    "i": 492,
+    "text": "Người chơi chọn chức năng xóa thế giới."
+  },
+  {
+    "i": 493,
+    "text": "Hệ thống yêu cầu xác nhận."
+  },
+  {
+    "i": 494,
+    "text": "Người chơi xác nhận thao tác xóa."
+  },
+  {
+    "i": 495,
+    "text": "Hệ thống xóa thế giới và dữ liệu lưu tương ứng."
+  },
+  {
+    "i": 496,
+    "text": "Tên hoặc seed không hợp lệ"
+  },
+  {
+    "i": 497,
+    "text": "Tên thế giới bị rỗng, vượt quá giới hạn cho phép hoặc trùng với một thế giới khác."
+  },
+  {
+    "i": 498,
+    "text": "Seed vượt quá giới hạn cho phép."
+  },
+  {
+    "i": 499,
+    "text": "Hệ thống hiển thị thông báo lỗi và không tạo hoặc cập nhật thế giới."
+  },
+  {
+    "i": 500,
+    "text": "Tiếp tục hoặc phục hồi thế giới theo chế độ"
+  },
+  {
+    "i": 501,
+    "text": "Với Campaign, hệ thống cho phép khôi phục checkpoint phù hợp sau thất bại và trở lại thế giới sau khi hoàn thành một tuyến kết thúc."
+  },
+  {
+    "i": 502,
+    "text": "Người chơi chọn tiếp tục hoặc phương án phục hồi mà giao diện cung cấp."
+  },
+  {
+    "i": 503,
+    "text": "Hệ thống kiểm tra snapshot, dùng phiên bản bộ sinh tương ứng và khôi phục trạng thái hợp lệ; không tự coi mọi thế giới đã kết thúc là một phiên mới."
+  },
+  {
+    "i": 504,
+    "text": "Hậu điều kiện (Postconditions)"
+  },
+  {
+    "i": 505,
+    "text": "Nếu thành công: Thế giới được tạo, đổi tên, xóa hoặc lựa chọn để bắt đầu chơi; danh sách thế giới được cập nhật."
+  },
+  {
+    "i": 506,
+    "text": "Nếu không thành công: Dữ liệu thế giới không thay đổi và hệ thống hiển thị thông báo phù hợp."
+  },
+  {
+    "i": 507,
+    "text": "Bảng tương tác chính"
+  },
+  {
+    "i": 508,
+    "text": "Bảng 3.1: Bảng tương tác chính của UC01: Quản lý thế giới"
+  },
+  {
+    "i": 509,
+    "text": "Hành động của tác nhân"
+  },
+  {
+    "i": 510,
+    "text": "Phản hồi của hệ thống"
+  },
+  {
+    "i": 511,
+    "text": "1. Người chơi mở màn hình quản lý thế giới."
+  },
+  {
+    "i": 512,
+    "text": "1. Hệ thống hiển thị danh sách thế giới và trạng thái của từng thế giới."
+  },
+  {
+    "i": 513,
+    "text": "2. Người chơi chọn tạo thế giới mới và nhập thông tin."
+  },
+  {
+    "i": 514,
+    "text": "2. Hệ thống kiểm tra dữ liệu và tạo thế giới."
+  },
+  {
+    "i": 515,
+    "text": "3. Người chơi chọn thế giới và bắt đầu chơi."
+  },
+  {
+    "i": 516,
+    "text": "3. Hệ thống chuẩn bị dữ liệu và chuyển sang màn chơi."
+  },
+  {
+    "i": 517,
+    "text": "UC05: Thu thập tài nguyên và phần thưởng"
+  },
+  {
+    "i": 518,
+    "text": "Mô tả"
+  },
+  {
+    "i": 519,
+    "text": "Use Case này mô tả quá trình Người chơi thu thập các tài nguyên và phần thưởng xuất hiện trong thế giới. Người chơi có thể nhặt tài nguyên trên đảo, thu thập vật thể trôi trên biển, chặt cây, nhận chiến lợi phẩm từ sinh vật và mở các rương kho báu."
+  },
+  {
+    "i": 520,
+    "text": "Những tài nguyên thu được được sử dụng cho các hoạt động sinh tồn, chế tạo vật phẩm và hoàn thành mục tiêu của trò chơi."
+  },
+  {
+    "i": 521,
+    "text": "Điều kiện kích hoạt (Preconditions)"
+  },
+  {
+    "i": 522,
+    "text": "Người chơi đang trong màn chơi."
+  },
+  {
+    "i": 523,
+    "text": "Trò chơi không ở trạng thái tạm dừng hoặc kết thúc."
+  },
+  {
+    "i": 524,
+    "text": "Có đối tượng có thể thu thập hoặc tương tác trong phạm vi phù hợp."
+  },
+  {
+    "i": 525,
+    "text": "Luồng sự kiện chính (Main Flow)"
+  },
+  {
+    "i": 526,
+    "text": "Người chơi di chuyển đến gần một tài nguyên có thể thu thập."
+  },
+  {
+    "i": 527,
+    "text": "Hệ thống xác định đối tượng nằm trong phạm vi tương tác và hiển thị gợi ý."
+  },
+  {
+    "i": 528,
+    "text": "Người chơi thực hiện thao tác tương tác."
+  },
+  {
+    "i": 529,
+    "text": "Hệ thống kiểm tra khả năng nhận vật phẩm của Inventory."
+  },
+  {
+    "i": 530,
+    "text": "Hệ thống thêm tài nguyên vào Inventory."
+  },
+  {
+    "i": 531,
+    "text": "Hệ thống loại bỏ hoặc cập nhật trạng thái đối tượng trong môi trường."
+  },
+  {
+    "i": 532,
+    "text": "Hệ thống cập nhật giao diện và các tiến độ liên quan."
+  },
+  {
+    "i": 533,
+    "text": "Luồng sự kiện thay thế (Alternative Flow)"
+  },
+  {
+    "i": 534,
+    "text": "Thu thập vật thể trôi"
+  },
+  {
+    "i": 535,
+    "text": "Người chơi đến gần vật thể trôi trên biển."
+  },
+  {
+    "i": 536,
+    "text": "Người chơi thực hiện thao tác thu thập."
+  },
+  {
+    "i": 537,
+    "text": "Hệ thống chuyển tài nguyên từ vật thể trôi vào Inventory."
+  },
+  {
+    "i": 538,
+    "text": "Nếu thu thập thành công, vật thể được loại khỏi môi trường."
+  },
+  {
+    "i": 539,
+    "text": "Chặt cây"
+  },
+  {
+    "i": 540,
+    "text": "Người chơi trang bị rìu đá và tiếp cận cây có thể chặt."
+  },
+  {
+    "i": 541,
+    "text": "Người chơi thực hiện các đòn chặt."
+  },
+  {
+    "i": 542,
+    "text": "Sau khi đạt đủ số lần tác động, hệ thống làm cây đổ và sinh các khúc gỗ."
+  },
+  {
+    "i": 543,
+    "text": "Người chơi có thể tiếp tục thu thập các khúc gỗ theo luồng thông thường."
+  },
+  {
+    "i": 544,
+    "text": "Nhận chiến lợi phẩm từ sinh vật"
+  },
+  {
+    "i": 545,
+    "text": "Người chơi đánh bại sinh vật."
+  },
+  {
+    "i": 546,
+    "text": "Hệ thống xác định chiến lợi phẩm theo loại sinh vật và xác suất tương ứng."
+  },
+  {
+    "i": 547,
+    "text": "Chiến lợi phẩm được sinh ra trong môi trường."
+  },
+  {
+    "i": 548,
+    "text": "Người chơi có thể thu thập chiến lợi phẩm."
+  },
+  {
+    "i": 549,
+    "text": "Mở rương kho báu"
+  },
+  {
+    "i": 550,
+    "text": "Người chơi đến gần rương và thực hiện tương tác."
+  },
+  {
+    "i": 551,
+    "text": "Hệ thống kiểm tra khả năng nhận toàn bộ phần thưởng trước khi thay đổi trạng thái rương."
+  },
+  {
+    "i": 552,
+    "text": "Sau khi giao vật tư thành công, hệ thống mới thu rương, mở bản thiết kế và cập nhật thống kê; túi đầy thì rương và phần thưởng được giữ lại."
+  },
+  {
+    "i": 553,
+    "text": "Inventory đầy"
+  },
+  {
+    "i": 554,
+    "text": "Hệ thống phát hiện Inventory không còn khả năng nhận vật phẩm."
+  },
+  {
+    "i": 555,
+    "text": "Hệ thống không thêm vật phẩm vào Inventory."
+  },
+  {
+    "i": 556,
+    "text": "Đối tượng thu thập vẫn được giữ lại trong môi trường."
+  },
+  {
+    "i": 557,
+    "text": "Hệ thống thông báo Inventory đã đầy."
+  },
+  {
+    "i": 558,
+    "text": "Không có đối tượng trong phạm vi tương tác"
+  },
+  {
+    "i": 559,
+    "text": "Hệ thống không thực hiện thao tác thu thập."
+  },
+  {
+    "i": 560,
+    "text": "Inventory và trạng thái thế giới không thay đổi."
+  },
+  {
+    "i": 561,
+    "text": "Hậu điều kiện (Postconditions)"
+  },
+  {
+    "i": 562,
+    "text": "Nếu thành công: Tài nguyên hoặc phần thưởng được bổ sung vào Inventory và trạng thái của đối tượng trong thế giới được cập nhật."
+  },
+  {
+    "i": 563,
+    "text": "Nếu không thành công: Inventory không thay đổi và tài nguyên vẫn được giữ lại trong môi trường."
+  },
+  {
+    "i": 564,
+    "text": "Bảng tương tác chính"
+  },
+  {
+    "i": 565,
+    "text": "Bảng 3.2: Bảng tương tác chính của UC05: Thu thập tài nguyên và phần thưởng"
+  },
+  {
+    "i": 566,
+    "text": "Hành động của tác nhân"
+  },
+  {
+    "i": 567,
+    "text": "Phản hồi của hệ thống"
+  },
+  {
+    "i": 568,
+    "text": "1. Người chơi đến gần tài nguyên."
+  },
+  {
+    "i": 569,
+    "text": "1. Hệ thống xác định đối tượng và hiển thị gợi ý tương tác."
+  },
+  {
+    "i": 570,
+    "text": "2. Người chơi thực hiện thao tác thu thập."
+  },
+  {
+    "i": 571,
+    "text": "2. Hệ thống kiểm tra khả năng nhận vật phẩm."
+  },
+  {
+    "i": 572,
+    "text": ""
+  },
+  {
+    "i": 573,
+    "text": "3. Hệ thống thêm vật phẩm vào Inventory và cập nhật trạng thái đối tượng."
+  },
+  {
+    "i": 574,
+    "text": "UC06: Quản lý và sử dụng vật phẩm"
+  },
+  {
+    "i": 575,
+    "text": "Mô tả"
+  },
+  {
+    "i": 576,
+    "text": "Use Case này mô tả quá trình Người chơi quản lý các vật phẩm đã thu thập thông qua hệ thống Inventory. Inventory của trò chơi gồm 28 ô, trong đó có 20 ô kho chính và 8 ô Hotbar."
+  },
+  {
+    "i": 577,
+    "text": "Người chơi có thể di chuyển, đổi vị trí, gộp các vật phẩm cùng loại, loại bỏ vật phẩm hoặc sử dụng các vật phẩm tiêu hao để phục hồi các chỉ số sinh tồn."
+  },
+  {
+    "i": 578,
+    "text": "Điều kiện kích hoạt (Preconditions)"
+  },
+  {
+    "i": 579,
+    "text": "Người chơi đang trong màn chơi."
+  },
+  {
+    "i": 580,
+    "text": "Hệ thống Inventory đã được khởi tạo."
+  },
+  {
+    "i": 581,
+    "text": "Luồng sự kiện chính (Main Flow)"
+  },
+  {
+    "i": 582,
+    "text": "Người chơi mở giao diện Inventory."
+  },
+  {
+    "i": 583,
+    "text": "Hệ thống hiển thị 20 ô kho chính, 8 ô Hotbar và số lượng vật phẩm trong từng ô."
+  },
+  {
+    "i": 584,
+    "text": "Người chơi lựa chọn một vật phẩm và di chuyển đến vị trí khác."
+  },
+  {
+    "i": 585,
+    "text": "Hệ thống xử lý thao tác chuyển, đổi chỗ hoặc gộp vật phẩm."
+  },
+  {
+    "i": 586,
+    "text": "Người chơi lựa chọn một vật phẩm tiêu hao để sử dụng."
+  },
+  {
+    "i": 587,
+    "text": "Hệ thống áp dụng tác dụng của vật phẩm."
+  },
+  {
+    "i": 588,
+    "text": "Hệ thống giảm số lượng vật phẩm và cập nhật giao diện Inventory cùng chỉ số sinh tồn."
+  },
+  {
+    "i": 589,
+    "text": "Luồng sự kiện thay thế (Alternative Flow)"
+  },
+  {
+    "i": 590,
+    "text": "Gộp vật phẩm"
+  },
+  {
+    "i": 591,
+    "text": "Ô đích đang chứa cùng loại vật phẩm và chưa đạt giới hạn số lượng."
+  },
+  {
+    "i": 592,
+    "text": "Hệ thống gộp vật phẩm vào ô đích."
+  },
+  {
+    "i": 593,
+    "text": "Nếu vượt quá giới hạn, phần còn lại vẫn được giữ ở ô nguồn."
+  },
+  {
+    "i": 594,
+    "text": "Đổi vị trí vật phẩm"
+  },
+  {
+    "i": 595,
+    "text": "Ô đích đang chứa loại vật phẩm khác."
+  },
+  {
+    "i": 596,
+    "text": "Hệ thống hoán đổi vị trí của hai vật phẩm."
+  },
+  {
+    "i": 597,
+    "text": "Loại bỏ vật phẩm"
+  },
+  {
+    "i": 598,
+    "text": "Người chơi đưa vật phẩm vào khu vực loại bỏ."
+  },
+  {
+    "i": 599,
+    "text": "Hệ thống xóa chồng vật phẩm tương ứng khỏi Inventory."
+  },
+  {
+    "i": 600,
+    "text": "Hệ thống cập nhật giao diện."
+  },
+  {
+    "i": 601,
+    "text": "Sử dụng Hotbar trống"
+  },
+  {
+    "i": 602,
+    "text": "Người chơi thực hiện thao tác sử dụng khi ô Hotbar đang chọn không có vật phẩm."
+  },
+  {
+    "i": 603,
+    "text": "Hệ thống thông báo ô Hotbar đang trống."
+  },
+  {
+    "i": 604,
+    "text": "Không có thay đổi đối với Inventory hoặc trạng thái nhân vật."
+  },
+  {
+    "i": 605,
+    "text": "Vật phẩm không thể sử dụng trực tiếp"
+  },
+  {
+    "i": 606,
+    "text": "Người chơi lựa chọn một vật phẩm không thuộc nhóm tiêu hao."
+  },
+  {
+    "i": 607,
+    "text": "Hệ thống không áp dụng hiệu ứng hồi phục."
+  },
+  {
+    "i": 608,
+    "text": "Lựa chọn công trình từ Hotbar"
+  },
+  {
+    "i": 609,
+    "text": "Người chơi chọn lửa trại hoặc bộ hứng nước từ Hotbar."
+  },
+  {
+    "i": 610,
+    "text": "Hệ thống lựa chọn vật phẩm tương ứng và chuyển người chơi sang thao tác đặt công trình."
+  },
+  {
+    "i": 611,
+    "text": "Hậu điều kiện (Postconditions)"
+  },
+  {
+    "i": 612,
+    "text": "Nếu thành công: Vị trí hoặc số lượng vật phẩm được cập nhật; nếu sử dụng vật phẩm tiêu hao, chỉ số sinh tồn của nhân vật được thay đổi tương ứng."
+  },
+  {
+    "i": 613,
+    "text": "Nếu không thành công: Inventory và trạng thái sinh tồn không thay đổi."
+  },
+  {
+    "i": 614,
+    "text": "Bảng tương tác chính"
+  },
+  {
+    "i": 615,
+    "text": "Bảng 3.3: Bảng tương tác chính của UC06: Quản lý và sử dụng vật phẩm"
+  },
+  {
+    "i": 616,
+    "text": "Hành động của tác nhân"
+  },
+  {
+    "i": 617,
+    "text": "Phản hồi của hệ thống"
+  },
+  {
+    "i": 618,
+    "text": "1. Người chơi mở Inventory."
+  },
+  {
+    "i": 619,
+    "text": "1. Hệ thống hiển thị kho đồ và Hotbar."
+  },
+  {
+    "i": 620,
+    "text": "2. Người chơi di chuyển vật phẩm sang ô khác."
+  },
+  {
+    "i": 621,
+    "text": "2. Hệ thống chuyển, đổi vị trí hoặc gộp vật phẩm."
+  },
+  {
+    "i": 622,
+    "text": "3. Người chơi sử dụng vật phẩm tiêu hao."
+  },
+  {
+    "i": 623,
+    "text": "3. Hệ thống áp dụng hiệu ứng, giảm số lượng vật phẩm và cập nhật giao diện."
+  },
+  {
+    "i": 624,
+    "text": "UC07: Chế tạo vật phẩm"
+  },
+  {
+    "i": 625,
+    "text": "Mô tả"
+  },
+  {
+    "i": 626,
+    "text": "Use Case mô tả việc chế tạo công cụ, vũ khí, đồ sinh tồn, công trình và bộ phận bè. Classic dùng nguyên liệu trong Inventory; Campaign có thể dùng thêm rương được cho phép và phân biệt chế tạo tức thời với sản xuất tại trạm."
+  },
+  {
+    "i": 627,
+    "text": "Một số công thức chế tạo được mở sẵn, trong khi một số công thức khác chỉ xuất hiện sau khi Người chơi tìm được bản thiết kế tương ứng trong quá trình khám phá."
+  },
+  {
+    "i": 628,
+    "text": "Điều kiện kích hoạt (Preconditions)"
+  },
+  {
+    "i": 629,
+    "text": "Người chơi đang trong màn chơi."
+  },
+  {
+    "i": 630,
+    "text": "Người chơi có thể mở giao diện chế tạo."
+  },
+  {
+    "i": 631,
+    "text": "Công thức cần chế tạo đã được mở khóa và hiển thị trong danh sách."
+  },
+  {
+    "i": 632,
+    "text": "Luồng sự kiện chính (Main Flow)"
+  },
+  {
+    "i": 633,
+    "text": "Người chơi mở giao diện chế tạo."
+  },
+  {
+    "i": 634,
+    "text": "Hệ thống hiển thị danh sách các công thức hiện có."
+  },
+  {
+    "i": 635,
+    "text": "Người chơi lựa chọn một công thức."
+  },
+  {
+    "i": 636,
+    "text": "Hệ thống hiển thị các nguyên liệu cần thiết và số lượng hiện có."
+  },
+  {
+    "i": 637,
+    "text": "Người chơi chọn chức năng chế tạo."
+  },
+  {
+    "i": 638,
+    "text": "Hệ thống kiểm tra mở khóa, nguyên liệu, chỗ nhận đầu ra và, nếu là công thức trạm, trạm đích, nhiên liệu cùng hàng đợi."
+  },
+  {
+    "i": 639,
+    "text": "Với chế tạo tức thời, hệ thống thực hiện giao dịch trừ nguyên liệu và thêm sản phẩm nguyên tử. Công thức sản xuất tạo job tại trạm; thành phẩm được nhận từ đầu ra sau khi xử lý."
+  },
+  {
+    "i": 640,
+    "text": "Hệ thống cập nhật giao diện và thông báo kết quả chế tạo."
+  },
+  {
+    "i": 641,
+    "text": "Luồng sự kiện thay thế (Alternative Flow)"
+  },
+  {
+    "i": 642,
+    "text": "Không đủ nguyên liệu"
+  },
+  {
+    "i": 643,
+    "text": "Hệ thống xác định số lượng nguyên liệu của Người chơi chưa đáp ứng công thức."
+  },
+  {
+    "i": 644,
+    "text": "Nút chế tạo không khả dụng hoặc hệ thống từ chối yêu cầu chế tạo."
+  },
+  {
+    "i": 645,
+    "text": "Không có nguyên liệu nào bị trừ và không có sản phẩm mới được tạo."
+  },
+  {
+    "i": 646,
+    "text": "Chưa mở khóa bản thiết kế"
+  },
+  {
+    "i": 647,
+    "text": "Công thức yêu cầu bản thiết kế mà Người chơi chưa thu thập."
+  },
+  {
+    "i": 648,
+    "text": "Hệ thống không hiển thị công thức trong danh sách chế tạo."
+  },
+  {
+    "i": 649,
+    "text": "Công trình đã được xây dựng"
+  },
+  {
+    "i": 650,
+    "text": "Trong Classic, công thức công trình đơn nhất được ẩn khi công trình đã tồn tại. Campaign kiểm tra giới hạn và điều kiện đặt của từng loại công trình trong StructureRegistry."
+  },
+  {
+    "i": 651,
+    "text": "Hệ thống không hiển thị lại công thức chế tạo tương ứng."
+  },
+  {
+    "i": 652,
+    "text": "Inventory không còn khả năng nhận sản phẩm"
+  },
+  {
+    "i": 653,
+    "text": "Hệ thống không thực hiện chế tạo khi không thể bảo đảm sản phẩm được thêm vào Inventory."
+  },
+  {
+    "i": 654,
+    "text": "Nguyên liệu của Người chơi không bị thay đổi."
+  },
+  {
+    "i": 655,
+    "text": "Người chơi cần giải phóng vị trí trong Inventory trước khi tiếp tục."
+  },
+  {
+    "i": 656,
+    "text": "Hậu điều kiện (Postconditions)"
+  },
+  {
+    "i": 657,
+    "text": "Nếu thành công: Chế tạo tức thời trao sản phẩm và trừ nguyên liệu; công thức trạm tạo job hợp lệ, lưu trạng thái sản xuất và cập nhật giao diện."
+  },
+  {
+    "i": 658,
+    "text": "Nếu không thành công: Không có sản phẩm mới và nguyên liệu của Người chơi không thay đổi."
+  },
+  {
+    "i": 659,
+    "text": "Bảng tương tác chính"
+  },
+  {
+    "i": 660,
+    "text": "Bảng 3.4: Bảng tương tác chính của UC07: Chế tạo vật phẩm"
+  },
+  {
+    "i": 661,
+    "text": "Hành động của tác nhân"
+  },
+  {
+    "i": 662,
+    "text": "Phản hồi của hệ thống"
+  },
+  {
+    "i": 663,
+    "text": "1. Người chơi mở giao diện chế tạo."
+  },
+  {
+    "i": 664,
+    "text": "1. Hệ thống hiển thị các công thức hiện có."
+  },
+  {
+    "i": 665,
+    "text": "2. Người chơi lựa chọn một công thức."
+  },
+  {
+    "i": 666,
+    "text": "2. Hệ thống hiển thị nguyên liệu yêu cầu và trạng thái đáp ứng."
+  },
+  {
+    "i": 667,
+    "text": "3. Người chơi chọn chế tạo."
+  },
+  {
+    "i": 668,
+    "text": "3. Hệ thống kiểm tra điều kiện, trừ nguyên liệu, tạo sản phẩm và cập nhật giao diện."
+  },
+  {
+    "i": 669,
+    "text": "UC11: Chiến đấu với sinh vật"
+  },
+  {
+    "i": 670,
+    "text": "Mô tả"
+  },
+  {
+    "i": 671,
+    "text": "Use Case này mô tả quá trình Người chơi chiến đấu với các sinh vật trong môi trường. Người chơi có thể sử dụng đòn đánh tay không, vũ khí cận chiến hoặc cung tên tùy theo trang bị hiện tại."
+  },
+  {
+    "i": 672,
+    "text": "Khi sinh vật bị đánh bại, hệ thống có thể sinh các chiến lợi phẩm để Người chơi tiếp tục thu thập."
+  },
+  {
+    "i": 673,
+    "text": "Điều kiện kích hoạt (Preconditions)"
+  },
+  {
+    "i": 674,
+    "text": "Người chơi đang trong màn chơi."
+  },
+  {
+    "i": 675,
+    "text": "Trò chơi không ở trạng thái tạm dừng hoặc kết thúc."
+  },
+  {
+    "i": 676,
+    "text": "Người chơi không đang thực hiện thao tác làm vô hiệu hóa chiến đấu như mở Inventory hoặc câu cá."
+  },
+  {
+    "i": 677,
+    "text": "Có sinh vật còn sống trong môi trường."
+  },
+  {
+    "i": 678,
+    "text": "Luồng sự kiện chính (Main Flow)"
+  },
+  {
+    "i": 679,
+    "text": "Người chơi hướng về sinh vật và lựa chọn vũ khí phù hợp."
+  },
+  {
+    "i": 680,
+    "text": "Người chơi thực hiện thao tác tấn công."
+  },
+  {
+    "i": 681,
+    "text": "Hệ thống xác định loại vũ khí và kiểm tra điều kiện tấn công."
+  },
+  {
+    "i": 682,
+    "text": "Hệ thống kiểm tra phạm vi và hướng tấn công."
+  },
+  {
+    "i": 683,
+    "text": "Hệ thống gây sát thương lên sinh vật."
+  },
+  {
+    "i": 684,
+    "text": "Nếu sinh vật hết máu, hệ thống chuyển sinh vật sang trạng thái bị đánh bại."
+  },
+  {
+    "i": 685,
+    "text": "Hệ thống cập nhật số lượng sinh vật đã bị hạ và xác định chiến lợi phẩm được sinh ra."
+  },
+  {
+    "i": 686,
+    "text": "Luồng sự kiện thay thế (Alternative Flow)"
+  },
+  {
+    "i": 687,
+    "text": "Không trang bị vũ khí"
+  },
+  {
+    "i": 688,
+    "text": "Người chơi thực hiện tấn công khi không trang bị vũ khí."
+  },
+  {
+    "i": 689,
+    "text": "Hệ thống sử dụng đòn đánh tay không với phạm vi và sát thương tương ứng."
+  },
+  {
+    "i": 690,
+    "text": "Sử dụng cung nhưng không còn mũi tên"
+  },
+  {
+    "i": 691,
+    "text": "Người chơi thực hiện thao tác bắn."
+  },
+  {
+    "i": 692,
+    "text": "Hệ thống phát hiện không còn mũi tên."
+  },
+  {
+    "i": 693,
+    "text": "Đòn tấn công không được thực hiện và hệ thống thông báo cho Người chơi."
+  },
+  {
+    "i": 694,
+    "text": "Sinh vật ngoài phạm vi hoặc không đúng hướng"
+  },
+  {
+    "i": 695,
+    "text": "Người chơi thực hiện thao tác tấn công."
+  },
+  {
+    "i": 696,
+    "text": "Hệ thống xác định đòn đánh không trúng mục tiêu."
+  },
+  {
+    "i": 697,
+    "text": "Sinh vật không nhận sát thương."
+  },
+  {
+    "i": 698,
+    "text": "Đối với cung, mũi tên đã bắn vẫn bị tiêu hao."
+  },
+  {
+    "i": 699,
+    "text": "Vũ khí đang trong thời gian chờ"
+  },
+  {
+    "i": 700,
+    "text": "Người chơi tiếp tục thực hiện thao tác tấn công."
+  },
+  {
+    "i": 701,
+    "text": "Hệ thống không thực hiện đòn đánh mới cho đến khi hết thời gian chờ."
+  },
+  {
+    "i": 702,
+    "text": "Chiến lợi phẩm không xuất hiện"
+  },
+  {
+    "i": 703,
+    "text": "Sinh vật bị đánh bại."
+  },
+  {
+    "i": 704,
+    "text": "Hệ thống tính xác suất của từng loại chiến lợi phẩm."
+  },
+  {
+    "i": 705,
+    "text": "Một hoặc nhiều loại chiến lợi phẩm có thể không xuất hiện."
+  },
+  {
+    "i": 706,
+    "text": "Hậu điều kiện (Postconditions)"
+  },
+  {
+    "i": 707,
+    "text": "Nếu thành công: Sinh vật bị giảm máu hoặc bị đánh bại; tài nguyên chiến lợi phẩm có thể được sinh ra."
+  },
+  {
+    "i": 708,
+    "text": "Nếu không thành công: Sinh vật không nhận sát thương. Một số tài nguyên như mũi tên vẫn có thể bị tiêu hao nếu đòn bắn đã được thực hiện."
+  },
+  {
+    "i": 709,
+    "text": "Bảng tương tác chính"
+  },
+  {
+    "i": 710,
+    "text": "Bảng 3.5: Bảng tương tác chính của UC11: Chiến đấu với sinh vật"
+  },
+  {
+    "i": 711,
+    "text": "Hành động của tác nhân"
+  },
+  {
+    "i": 712,
+    "text": "Phản hồi của hệ thống"
+  },
+  {
+    "i": 713,
+    "text": "1. Người chơi lựa chọn vũ khí và hướng về sinh vật."
+  },
+  {
+    "i": 714,
+    "text": "1. Hệ thống xác định điều kiện tấn công."
+  },
+  {
+    "i": 715,
+    "text": "2. Người chơi thực hiện thao tác tấn công."
+  },
+  {
+    "i": 716,
+    "text": "2. Hệ thống kiểm tra phạm vi và gây sát thương nếu đòn đánh hợp lệ."
+  },
+  {
+    "i": 717,
+    "text": ""
+  },
+  {
+    "i": 718,
+    "text": "3. Nếu sinh vật bị đánh bại, hệ thống cập nhật trạng thái và sinh chiến lợi phẩm theo điều kiện."
+  },
+  {
+    "i": 719,
+    "text": "UC12: Lắp ráp bè"
+  },
+  {
+    "i": 720,
+    "text": "Mô tả"
+  },
+  {
+    "i": 721,
+    "text": "Use Case này mô tả quá trình lắp các bộ phận của bè. Bè phục vụ mục tiêu rời đảo trong Classic và tuyến bè buồm trong Campaign. Tuyến cứu hộ của Campaign sử dụng radio và tháp tín hiệu, không yêu cầu hoàn thiện bè."
+  },
+  {
+    "i": 722,
+    "text": "Đặc tả lắp ráp cơ bản dùng ba bộ phận khung bè, phao thùng và mái chèo. Classic cho phép thêm buồm, động cơ tùy chọn. Campaign giữ thao tác lắp từng phần nhưng tuyến bè yêu cầu lắp buồm trước khi khởi hành."
+  },
+  {
+    "i": 723,
+    "text": "Điều kiện kích hoạt (Preconditions)"
+  },
+  {
+    "i": 724,
+    "text": "Người chơi đang trong màn chơi."
+  },
+  {
+    "i": 725,
+    "text": "Trong Classic, người chơi ở gần khu vực lắp ráp bè. Trong Campaign, người chơi có thể mở bảng lắp bè và chọn bộ phận cần lắp; các điều kiện khởi hành được kiểm tra riêng trong UC13."
+  },
+  {
+    "i": 726,
+    "text": "Luồng sự kiện chính (Main Flow)"
+  },
+  {
+    "i": 727,
+    "text": "Người chơi tiếp cận khu vực bè trong Classic hoặc mở bảng lắp bè trong Campaign."
+  },
+  {
+    "i": 728,
+    "text": "Hệ thống xác định các bộ phận đã lắp và bộ phận có thể lắp tiếp; trong Campaign, phải lắp khung trước các bộ phận khác."
+  },
+  {
+    "i": 729,
+    "text": "Hệ thống hiển thị gợi ý hoặc danh sách bộ phận cùng điều kiện tương ứng."
+  },
+  {
+    "i": 730,
+    "text": "Người chơi chọn lắp một bộ phận chưa lắp và có vật phẩm tương ứng trong Inventory."
+  },
+  {
+    "i": 731,
+    "text": "Hệ thống kiểm tra lại bộ phận, chỉ cập nhật trạng thái bè sau khi trừ vật phẩm thành công; Campaign đồng thời yêu cầu lưu mốc tiến trình."
+  },
+  {
+    "i": 732,
+    "text": "Người chơi tiếp tục lắp các bộ phận còn thiếu; buồm là tùy chọn trong Classic và bắt buộc cho tuyến bè Campaign."
+  },
+  {
+    "i": 733,
+    "text": "Khi có khung bè, phao thùng và mái chèo, bè đạt trạng thái lắp ráp cơ bản. Trong Campaign, trạng thái này chưa đủ để khởi hành; hệ thống còn kiểm tra buồm, la bàn, tọa độ, tiến trình chương và vật tư."
+  },
+  {
+    "i": 734,
+    "text": "Luồng sự kiện thay thế (Alternative Flow)"
+  },
+  {
+    "i": 735,
+    "text": "Không có bộ phận cần thiết"
+  },
+  {
+    "i": 736,
+    "text": "Người chơi yêu cầu lắp một bộ phận nhưng không có vật phẩm tương ứng, bộ phận đã lắp hoặc chưa đáp ứng điều kiện khung bè."
+  },
+  {
+    "i": 737,
+    "text": "Hệ thống từ chối thao tác và hiển thị điều kiện cần đáp ứng."
+  },
+  {
+    "i": 738,
+    "text": "Trạng thái bè và Inventory không thay đổi."
+  },
+  {
+    "i": 739,
+    "text": "Lắp buồm"
+  },
+  {
+    "i": 740,
+    "text": "Sau khi đáp ứng điều kiện tương ứng, Người chơi có thể lắp thêm buồm."
+  },
+  {
+    "i": 741,
+    "text": "Hệ thống trừ buồm khỏi Inventory và cập nhật trạng thái nâng cấp của bè."
+  },
+  {
+    "i": 742,
+    "text": "Buồm là nâng cấp tùy chọn trong Classic và là điều kiện bắt buộc của tuyến bè Campaign."
+  },
+  {
+    "i": 743,
+    "text": "Lắp động cơ"
+  },
+  {
+    "i": 744,
+    "text": "Sau khi đáp ứng điều kiện tương ứng, Người chơi có thể lắp thêm động cơ."
+  },
+  {
+    "i": 745,
+    "text": "Hệ thống trừ động cơ khỏi Inventory và cập nhật trạng thái bè."
+  },
+  {
+    "i": 746,
+    "text": "Động cơ là nâng cấp tùy chọn trong cả Classic và Campaign; không thay thế buồm hoặc các điều kiện khởi hành của tuyến bè Campaign."
+  },
+  {
+    "i": 747,
+    "text": "Người chơi ở ngoài khu vực lắp ráp trong Classic"
+  },
+  {
+    "i": 748,
+    "text": "Trong Classic, hệ thống không hiển thị gợi ý lắp bè khi người chơi ở ngoài phạm vi tương tác."
+  },
+  {
+    "i": 749,
+    "text": "Không có thao tác lắp ráp nào được thực hiện."
+  },
+  {
+    "i": 750,
+    "text": "Hậu điều kiện (Postconditions)"
+  },
+  {
+    "i": 751,
+    "text": "Nếu thành công: Một bộ phận được trừ khỏi Inventory và ghi nhận trên bè. Có đủ khung, phao thùng và mái chèo chỉ xác nhận lắp ráp cơ bản; đủ điều kiện thoát đảo hay chưa được quyết định trong UC13."
+  },
+  {
+    "i": 752,
+    "text": "Nếu không thành công: Inventory và trạng thái bè không thay đổi."
+  },
+  {
+    "i": 753,
+    "text": "Bảng tương tác chính"
+  },
+  {
+    "i": 754,
+    "text": "Bảng 3.6: Bảng tương tác chính của UC12: Lắp ráp bè"
+  },
+  {
+    "i": 755,
+    "text": "Hành động của tác nhân"
+  },
+  {
+    "i": 756,
+    "text": "Phản hồi của hệ thống"
+  },
+  {
+    "i": 757,
+    "text": "1. Người chơi đến khu vực bè (Classic) hoặc mở bảng lắp bè (Campaign)."
+  },
+  {
+    "i": 758,
+    "text": "1. Hệ thống hiển thị trạng thái và các bộ phận có thể lắp."
+  },
+  {
+    "i": 759,
+    "text": "2. Người chơi chọn lắp bộ phận đang có trong túi."
+  },
+  {
+    "i": 760,
+    "text": "2. Hệ thống kiểm tra điều kiện, trừ vật phẩm rồi cập nhật bộ phận; từ chối nếu không hợp lệ."
+  },
+  {
+    "i": 761,
+    "text": "3. Người chơi lắp các bộ phận còn thiếu; tuyến bè Campaign cần thêm buồm."
+  },
+  {
+    "i": 762,
+    "text": "3. Hệ thống ghi nhận mức lắp ráp. Đủ ba bộ phận cơ bản không đồng nghĩa đủ điều kiện khởi hành Campaign."
+  },
+  {
+    "i": 763,
+    "text": "UC13: Thoát khỏi đảo"
+  },
+  {
+    "i": 764,
+    "text": "Mô tả"
+  },
+  {
+    "i": 765,
+    "text": "Use Case này mô tả việc hoàn thành trò chơi theo chế độ. Classic sử dụng bè có đủ ba bộ phận cơ bản để chạy cảnh rời đảo. Campaign cho phép chọn tuyến bè buồm hoặc cứu hộ và yêu cầu hoàn thành thử thách tương ứng."
+  },
+  {
+    "i": 766,
+    "text": "Campaign kiểm tra điều kiện riêng của từng tuyến, lưu checkpoint và lưu trạng thái chuyến đi trước khi cho phép bắt đầu. Sau khi kết thúc, hệ thống lưu kết quả theo tuyến; người chơi có thể trở về cùng thế giới để chuẩn bị tuyến còn lại."
+  },
+  {
+    "i": 767,
+    "text": "Điều kiện kích hoạt (Preconditions)"
+  },
+  {
+    "i": 768,
+    "text": "Người chơi đang trong một phiên chơi hợp lệ."
+  },
+  {
+    "i": 769,
+    "text": "Người chơi đang ở trạng thái cho phép yêu cầu kết thúc; không có cảnh rời đảo hoặc thử thách khác đang diễn ra."
+  },
+  {
+    "i": 770,
+    "text": "Người chơi có thể tiếp cận bè trong Classic hoặc mở bảng tuyến bè/cứu hộ trong Campaign."
+  },
+  {
+    "i": 771,
+    "text": "Luồng sự kiện chính (Main Flow)"
+  },
+  {
+    "i": 772,
+    "text": "Người chơi đến gần bè trong Classic; với Campaign, mở bảng khởi hành và chọn tuyến bè buồm hoặc cứu hộ."
+  },
+  {
+    "i": 773,
+    "text": "Hệ thống xác định chế độ chơi và kiểm tra các điều kiện của tuyến được chọn."
+  },
+  {
+    "i": 774,
+    "text": "Classic yêu cầu khung bè, phao thùng và mái chèo. Campaign yêu cầu đạt chương 6, có tọa độ đảo và đủ vật tư theo tuyến. Tuyến bè còn cần lắp khung, phao, mái chèo, buồm và có la bàn; tuyến cứu hộ cần khôi phục radio và máy phát tại tháp tín hiệu."
+  },
+  {
+    "i": 775,
+    "text": "Hệ thống hiển thị trạng thái điều kiện; chỉ cho phép khởi hành khi đáp ứng đầy đủ."
+  },
+  {
+    "i": 776,
+    "text": "Người chơi xác nhận rời đảo hoặc bắt đầu tuyến Campaign đã chọn."
+  },
+  {
+    "i": 777,
+    "text": "Classic bắt đầu cảnh rời đảo. Campaign lưu checkpoint, kiểm tra và trừ vật tư theo giao dịch, rồi lưu trạng thái chuyến đi; chỉ bắt đầu thử thách khi các bước này thành công."
+  },
+  {
+    "i": 778,
+    "text": "Classic điều khiển bè theo cảnh chuyển tiếp. Campaign nhận thao tác điều khiển của người chơi trong thử thách vượt biển hoặc phát tín hiệu cứu hộ."
+  },
+  {
+    "i": 779,
+    "text": "Khi hoàn thành, hệ thống hiển thị kết quả, cập nhật thành tựu và lưu trạng thái tương ứng. Campaign ghi nhận tuyến đã hoàn thành, giữ thế giới để có thể quay lại."
+  },
+  {
+    "i": 780,
+    "text": "Luồng sự kiện thay thế (Alternative Flow)"
+  },
+  {
+    "i": 781,
+    "text": "Chưa đáp ứng điều kiện kết thúc"
+  },
+  {
+    "i": 782,
+    "text": "Người chơi yêu cầu rời đảo khi còn thiếu điều kiện của chế độ hoặc tuyến đã chọn."
+  },
+  {
+    "i": 783,
+    "text": "Hệ thống xác định bộ phận, tiến trình, thiết bị hoặc vật tư còn thiếu."
+  },
+  {
+    "i": 784,
+    "text": "Hệ thống không bắt đầu cảnh rời đảo hay thử thách; hiển thị gợi ý hoặc danh sách điều kiện còn thiếu."
+  },
+  {
+    "i": 785,
+    "text": "Người chơi tiếp tục sinh tồn, lắp bè hoặc chuẩn bị tuyến cứu hộ rồi thử lại."
+  },
+  {
+    "i": 786,
+    "text": "Người chơi rời xa bè trong Classic"
+  },
+  {
+    "i": 787,
+    "text": "Trong Classic, bè đã hoàn chỉnh nhưng người chơi di chuyển ra khỏi phạm vi tương tác."
+  },
+  {
+    "i": 788,
+    "text": "Hệ thống ẩn giao diện thoát đảo."
+  },
+  {
+    "i": 789,
+    "text": "Người chơi phải quay lại gần bè để thực hiện thao tác."
+  },
+  {
+    "i": 790,
+    "text": "Bè có buồm hoặc động cơ trong Classic"
+  },
+  {
+    "i": 791,
+    "text": "Hệ thống xác định các nâng cấp hiện có trên bè."
+  },
+  {
+    "i": 792,
+    "text": "Trong Classic, tốc độ hoặc nội dung cảnh rời đảo được điều chỉnh theo nâng cấp hiện có."
+  },
+  {
+    "i": 793,
+    "text": "Điều kiện của Classic vẫn là đủ ba bộ phận cơ bản. Trong Campaign, buồm bắt buộc với tuyến bè; động cơ tùy chọn và không thay thế các yêu cầu khác."
+  },
+  {
+    "i": 794,
+    "text": "Hậu điều kiện (Postconditions)"
+  },
+  {
+    "i": 795,
+    "text": "Nếu thành công: Kết quả hoàn thành và thành tựu được cập nhật; Campaign chỉ xác nhận tuyến hoàn tất sau khi lưu thành công và cho phép quay lại thế giới."
+  },
+  {
+    "i": 796,
+    "text": "Nếu chưa khởi hành: Giữ trạng thái chuẩn bị; lỗi lưu chuyến đi phải hoàn lại vật tư đã trừ. Nếu thử thách Campaign thất bại: Cho phép thử lại từ checkpoint. Nếu chưa lưu được kết quả: Thông báo lỗi và cho phép lưu lại, chưa xác nhận tuyến đã hoàn thành."
+  },
+  {
+    "i": 797,
+    "text": "\f"
+  },
+  {
+    "i": 798,
+    "text": "Bảng tương tác chính"
+  },
+  {
+    "i": 799,
+    "text": "Bảng 3.7: Bảng tương tác chính của UC13: Thoát khỏi đảo"
+  },
+  {
+    "i": 800,
+    "text": "Hành động của tác nhân"
+  },
+  {
+    "i": 801,
+    "text": "Phản hồi của hệ thống"
+  },
+  {
+    "i": 802,
+    "text": "1. Người chơi tiếp cận bè (Classic) hoặc chọn tuyến bè/cứu hộ (Campaign)."
+  },
+  {
+    "i": 803,
+    "text": "1. Hệ thống kiểm tra điều kiện theo chế độ và tuyến; hiển thị yêu cầu còn thiếu hoặc cho phép khởi hành."
+  },
+  {
+    "i": 804,
+    "text": "2. Người chơi xác nhận bắt đầu."
+  },
+  {
+    "i": 805,
+    "text": "2. Classic chạy cảnh rời đảo. Campaign lưu checkpoint, trừ vật tư và lưu chuyến đi trước khi mở thử thách; lỗi ghi sẽ chặn khởi hành và hoàn lại vật tư nếu đã trừ."
+  },
+  {
+    "i": 806,
+    "text": "3. Người chơi chờ cảnh kết thúc (Classic) hoặc điều khiển để hoàn thành thử thách (Campaign)."
+  },
+  {
+    "i": 807,
+    "text": "3. Hệ thống hiển thị kết quả và cập nhật trạng thái. Campaign lưu tuyến hoàn tất, cho phép trở lại thế giới; thất bại cho phép thử lại từ checkpoint."
+  },
+  {
+    "i": 808,
+    "text": "Biểu đồ hoạt động"
+  },
+  {
+    "i": 809,
+    "text": "Các Hình 3.4–3.7 mô tả luồng thao tác cơ bản dùng trong vòng chơi Classic và các bước dùng chung. Những điều kiện mở rộng của Campaign được kiểm tra theo từng hệ thống; Hình 3.8 thể hiện riêng sự phân nhánh giữa hai chế độ ở bước kết thúc."
+  },
+  {
+    "i": 810,
+    "text": ""
+  },
+  {
+    "i": 811,
+    "text": "Hình 3.4: Biểu đồ hoạt động quản lý thế giới"
+  },
+  {
+    "i": 812,
+    "text": ""
+  },
+  {
+    "i": 813,
+    "text": "Hình 3.5: Biểu đồ hoạt động thu thập tài nguyên và phần thưởng"
+  },
+  {
+    "i": 814,
+    "text": ""
+  },
+  {
+    "i": 815,
+    "text": "Hình 3.6: Biểu đồ hoạt động chế tạo vật phẩm"
+  },
+  {
+    "i": 816,
+    "text": ""
+  },
+  {
+    "i": 817,
+    "text": "Hình 3.7: Biểu đồ hoạt động lắp ráp bè"
+  },
+  {
+    "i": 818,
+    "text": "0"
+  },
+  {
+    "i": 819,
+    "text": "Hình 3.8: Biểu đồ hoạt động thoát khỏi đảo"
+  },
+  {
+    "i": 820,
+    "text": "Biểu đồ tuần tự"
+  },
+  {
+    "i": 821,
+    "text": "Các biểu đồ tuần tự sử dụng PlantUML, mô tả trao đổi giữa người chơi, thành phần điều phối, kho vật phẩm và kho lưu trữ. Nhánh thay thế thể hiện điều kiện từ chối, rollback hoặc phục hồi thay vì mặc định mọi yêu cầu đều thành công."
+  },
+  {
+    "i": 822,
+    "text": ""
+  },
+  {
+    "i": 823,
+    "text": "Hình 3.9: Biểu đồ tuần tự Quản lý thế giới"
+  },
+  {
+    "i": 824,
+    "text": ""
+  },
+  {
+    "i": 825,
+    "text": "Hình 3.10: Biểu đồ tuần tự Thu thập tài nguyên và phần thưởng"
+  },
+  {
+    "i": 826,
+    "text": ""
+  },
+  {
+    "i": 827,
+    "text": "Hình 3.11: Biểu đồ tuần tự Chế tạo vật phẩm"
+  },
+  {
+    "i": 828,
+    "text": ""
+  },
+  {
+    "i": 829,
+    "text": "Hình 3.12: Biểu đồ tuần tự Lắp ráp bè"
+  },
+  {
+    "i": 830,
+    "text": ""
+  },
+  {
+    "i": 831,
+    "text": "Hình 3.13: Biểu đồ tuần tự Thoát khỏi đảo"
+  },
+  {
+    "i": 832,
+    "text": "\f"
+  },
+  {
+    "i": 833,
+    "text": "Thiết kế giao diện người dùng"
+  },
+  {
+    "i": 834,
+    "text": "Main Menu và Settings"
+  },
+  {
+    "i": 835,
+    "text": "Main Menu cho phép vào danh sách thế giới, tạo hoặc tiếp tục một lượt chơi và truy cập hướng dẫn, thành tựu, cài đặt. Mỗi thế giới gắn với chế độ và seed. Settings hỗ trợ âm lượng, thiết lập đồ họa, độ nhạy, gán lại phím và giảm chuyển động để phù hợp thiết bị và nhu cầu điều khiển."
+  },
+  {
+    "i": 836,
+    "text": ""
+  },
+  {
+    "i": 837,
+    "text": "Hình 3.14: Giao diện main menu"
+  },
+  {
+    "i": 838,
+    "text": ""
+  },
+  {
+    "i": 839,
+    "text": "Hình 3.15: Giao diện settings"
+  },
+  {
+    "i": 840,
+    "text": "HUD"
+  },
+  {
+    "i": 841,
+    "text": "HUD cung cấp thông tin sinh tồn, Hotbar, thời gian, thời tiết và gợi ý tương tác theo đối tượng ưu tiên. Campaign bổ sung trạng thái chương, mục tiêu, oxy khi lặn và các bảng nhật ký, bản đồ; thông tin được cập nhật theo trạng thái gameplay hiện tại."
+  },
+  {
+    "i": 842,
+    "text": ""
+  },
+  {
+    "i": 843,
+    "text": "Hình 3.16: Giao diện HUD"
+  },
+  {
+    "i": 844,
+    "text": "Inventory và Crafting"
+  },
+  {
+    "i": 845,
+    "text": "Inventory trình bày 20 ô túi chính và 8 ô Hotbar. Bảng chế tạo cho biết công thức, nguyên liệu đang có, phần còn thiếu và điều kiện mở khóa. Trong Campaign, giao diện phân biệt công thức chế tạo tức thời với công thức trạm, hiển thị trạm đích, nhiên liệu và hàng đợi khi áp dụng."
+  },
+  {
+    "i": 846,
+    "text": ""
+  },
+  {
+    "i": 847,
+    "text": "Hình 3.17: Giao diện Inventory và Crafting\f"
+  },
+  {
+    "i": 848,
+    "text": "KIẾN NGHỊ VÀ KẾT LUẬN"
+  },
+  {
+    "i": 849,
+    "text": "Kết luận"
+  },
+  {
+    "i": 850,
+    "text": "Qua thời gian thực tập và thực hiện đề tài “Nghiên cứu và phát triển game sinh tồn 3D trên nền tảng WebGL”, đề tài đã xây dựng được game Island Survival: Escape với các chức năng chính đáp ứng mục tiêu đặt ra."
+  },
+  {
+    "i": 851,
+    "text": "Sản phẩm có vòng chơi Classic và Campaign sáu chương, cùng điều khiển góc nhìn thứ nhất, sinh tồn, Inventory/Hotbar, thu thập, chế tạo, xây dựng, chiến đấu và AI. Campaign triển khai căn cứ modular, rương chia sẻ, sản xuất dùng nhiên liệu, trồng trọt, lặn, mỏ, sửa thiết bị và hai tuyến kết thúc."
+  },
+  {
+    "i": 852,
+    "text": "Về kỹ thuật, trò chơi dùng JavaScript ES Modules, WebGL2, giao diện DOM và Web Audio API. Renderer có culling, LOD, bóng và các mức chất lượng. WorldRepository lưu snapshot vào IndexedDB với latest, previous, checkpoint; dữ liệu localStorage cũ được xử lý theo cơ chế chuyển đổi."
+  },
+  {
+    "i": 853,
+    "text": "Quá trình thực hiện đề tài giúp củng cố kiến thức về phát triển game 3D, lập trình đồ họa WebGL2, thiết kế hệ thống gameplay, quản lý tài nguyên, xây dựng AI và tổ chức mã nguồn theo các thành phần độc lập. Đồng thời, quá trình kiểm thử và hoàn thiện sản phẩm cũng giúp nâng cao kỹ năng phân tích lỗi, tối ưu hiệu năng và phát triển một sản phẩm phần mềm theo quy trình thực tế."
+  },
+  {
+    "i": 854,
+    "text": "Đề tài đã xây dựng được vòng chơi có thể chạy trên trình duyệt desktop, từ khám phá đến hoàn thành mục tiêu. Campaign vẫn đang được phát triển và nghiệm thu trải nghiệm; chưa có cơ sở xác nhận thời lượng 8–12 giờ hoặc hiệu năng đồng đều trên mọi thiết bị."
+  },
+  {
+    "i": 855,
+    "text": "Kiến nghị"
+  },
+  {
+    "i": 856,
+    "text": "Mặc dù các chức năng chính đã được xây dựng, sản phẩm vẫn còn một số hướng có thể tiếp tục hoàn thiện và phát triển trong tương lai."
+  },
+  {
+    "i": 857,
+    "text": "Cần tiếp tục kiểm thử trường hợp biên của giao dịch vật phẩm, snapshot hỏng, lỗi ghi IndexedDB và phục hồi checkpoint trên nhiều trình duyệt. Nhập/xuất hiện có hỗ trợ sao lưu thủ công; đồng bộ trực tuyến giữa thiết bị là một hướng phát triển tiếp theo."
+  },
+  {
+    "i": 858,
+    "text": "Về hiệu năng, cần đo thời gian tải, FPS thấp nhất, bộ nhớ và tài nguyên GPU trên máy yếu, khi đổi thế giới nhiều lần và khi mất WebGL context. Trên cơ sở số đo, tiếp tục điều chỉnh LOD, phân chia mã tải theo chế độ và tải tài nguyên theo nhu cầu."
+  },
+  {
+    "i": 859,
+    "text": "Về gameplay, ưu tiên chơi thử với người mới để đánh giá nhịp độ sáu chương, độ rõ của mục tiêu và lượng thu gom lặp lại. Các hướng cải tiến gồm chế tạo theo số lượng, trạng thái trạm sản xuất và marker có tên; cần phân biệt các đề xuất này với chức năng đã triển khai."
+  },
+  {
+    "i": 860,
+    "text": "Ngoài ra, giao diện người dùng cần tiếp tục được thử nghiệm trên nhiều độ phân giải và trình duyệt khác nhau để cải thiện khả năng sử dụng. Việc bổ sung các tùy chọn hỗ trợ người chơi, tối ưu thao tác và hoàn thiện phần hướng dẫn cũng sẽ giúp sản phẩm dễ tiếp cận hơn."
+  },
+  {
+    "i": 861,
+    "text": "Trong thời gian tới, nếu tiếp tục phát triển, Island Survival: Escape có thể được mở rộng cả về nội dung, hiệu năng và khả năng lưu trữ, từ đó hướng đến một sản phẩm game WebGL hoàn chỉnh hơn và có thể triển khai rộng rãi trên nền tảng web."
+  },
+  {
+    "i": 862,
+    "text": ""
+  },
+  {
+    "i": 863,
+    "text": "\f"
+  },
+  {
+    "i": 864,
+    "text": "TÀI LIỆU THAM KHẢO"
+  },
+  {
+    "i": 865,
+    "text": "[1] The Khronos Group, “WebGL 2.0 Specification,” Khronos WebGL Registry, 2017. [Online]. Available: https://registry.khronos.org/webgl/specs/2.0.0/. [Accessed: Aug. 17, 2026]."
+  },
+  {
+    "i": 866,
+    "text": "[2] Mozilla, “WebGL2RenderingContext,” MDN Web Docs. [Online]. Available: https://developer.mozilla.org/en-US/docs/Web/API/WebGL2RenderingContext. [Accessed: Aug. 17, 2026]."
+  },
+  {
+    "i": 867,
+    "text": "[3] Ecma International and TC39, “ECMAScript Language Specification,” ECMAScript Specification. [Online]. Available: https://tc39.es/ecma262/. [Accessed: Aug. 17, 2026]."
+  },
+  {
+    "i": 868,
+    "text": "[4] Vite, “Getting Started,” Vite Documentation. [Online]. Available: https://vite.dev/guide/. [Accessed: Aug. 17, 2026]."
+  },
+  {
+    "i": 869,
+    "text": "[5] Mozilla, “Web Audio API,” MDN Web Docs. [Online]. Available: https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API. [Accessed: Aug. 17, 2026]."
+  },
+  {
+    "i": 870,
+    "text": "[6] Mozilla, “Window: localStorage property,” MDN Web Docs. [Online]. Available: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage. [Accessed: Aug. 17, 2026]."
+  },
+  {
+    "i": 871,
+    "text": "[7] The Khronos Group, “glTF 2.0 Specification,” Khronos glTF Registry. [Online]. Available: https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html. [Accessed: Aug. 17, 2026]."
+  },
+  {
+    "i": 872,
+    "text": "[8] glTF Transform, “glTF Transform Documentation,” glTF Transform. [Online]. Available: https://gltf-transform.dev/. [Accessed: Aug. 17, 2026]."
+  },
+  {
+    "i": 873,
+    "text": "[9] Mozilla, “Window: requestAnimationFrame() method,” MDN Web Docs. [Online]. Available: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame. [Accessed: Aug. 17, 2026]."
+  },
+  {
+    "i": 874,
+    "text": "[10] Mozilla, “WebGL: 2D and 3D graphics for the web,” MDN Web Docs. [Online]. Available: https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API. [Accessed: Aug. 17, 2026]."
+  },
+  {
+    "i": 875,
+    "text": "[11] Dự án Island Survival: Escape, “Mã nguồn và tài liệu kỹ thuật nội bộ”: README.md; src/systems/WorldRepository.js; GameSaveController.js; CampaignEndings.js; tasks/project-audit-2026-10-18.vi.md, 2026."
+  },
+  {
+    "i": 876,
+    "text": ""
+  },
+  {
+    "i": 877,
+    "text": ""
+  },
+  {
+    "i": 878,
+    "text": ""
+  },
+  {
+    "i": 879,
+    "text": ""
+  }
+]

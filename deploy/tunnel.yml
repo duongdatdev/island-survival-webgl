@@ -1,0 +1,6 @@
+tunnel: 1cd47abf-302d-4a8f-9ae1-083045387fc4
+credentials-file: /etc/cloudflared/credentials.json
+ingress:
+  - hostname: island-origin.duongdatdev.click
+    service: http://gateway:80
+  - service: http_status:404

@@ -87,10 +87,12 @@ export class ProductionSystem {
     }
 
     cook(record, rawId, inventory, position) {
-        if (record?.type !== 'campfire' || record.fuelSeconds < 10 || !RAW_FOOD.has(rawId)) return false;
-        if (!transactCraft(this.registry.craftingSources(position, inventory), { [rawId]: 1 }, { id: 'cooked_meal', count: 1 }, inventory)) return false;
-        record.fuelSeconds -= 10;
-        this.events?.emit('cooked', { id: 'cooked_meal', count: 1 });
+        const count = rawId === 'ocean_fish' ? 2 : 1;
+        const fuelCost = count * 10;
+        if (record?.type !== 'campfire' || record.fuelSeconds < fuelCost || !RAW_FOOD.has(rawId)) return false;
+        if (!transactCraft(this.registry.craftingSources(position, inventory), { [rawId]: 1 }, { id: 'cooked_meal', count }, inventory)) return false;
+        record.fuelSeconds -= fuelCost;
+        this.events?.emit('cooked', { id: 'cooked_meal', count });
         return true;
     }
 
@@ -104,7 +106,7 @@ export class ProductionSystem {
 
     water(record, inventory) {
         if (!record?.crop || record.crop.waterSeconds >= 2400 || !inventory.removeItem('fresh_water', 1)) return false;
-        record.crop.waterSeconds = Math.min(2400, record.crop.waterSeconds + 600);
+        record.crop.waterSeconds = Math.min(2400, record.crop.waterSeconds + CAMPAIGN_BALANCE.cropWaterSecondsPerUnit);
         return true;
     }
 
@@ -158,7 +160,8 @@ export class ProductionSystem {
                 const duration = CROPS[crop.type].duration;
                 const covered = this.registry.sheltered(record.position);
                 const raining = rainFactor > 0.15 && !covered;
-                const elapsed = Math.min(seconds, duration - crop.progress, raining ? seconds : crop.waterSeconds);
+                // Old saves may already exceed a newly shortened growth duration.
+                const elapsed = Math.min(seconds, Math.max(0, duration - crop.progress), raining ? seconds : crop.waterSeconds);
                 crop.progress += elapsed;
                 if (!raining) crop.waterSeconds -= elapsed;
             }

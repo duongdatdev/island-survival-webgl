@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+!pragma useVerticalIf on
+|Người chơi|
+start
+:Mở chế tạo; chọn công thức;
+|Hệ thống Game|
+:Hiển thị nguyên liệu và điều kiện;
+if (Đã mở khóa và đủ nguyên liệu?) then (Có)
+ if (Công thức tại trạm?) then (Có)
+  :Chuyển sang UC17;\nkiểm tra trạm và hàng đợi;
+ else (Không)
+  if (Đủ sức chứa đầu ra?) then (Có)
+   :Trừ nguyên liệu và giao sản phẩm\ntrong cùng giao dịch;
+   :Cập nhật Inventory và giao diện;
+  else (Không)
+   :Thông báo túi đầy;\ngiữ nguyên nguyên liệu;
+  endif
+ endif
+else (Không)
+ :Hiện điều kiện còn thiếu;\nkhông trừ nguyên liệu;
+endif
+stop
+@enduml

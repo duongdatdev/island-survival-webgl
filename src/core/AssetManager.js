@@ -2,6 +2,7 @@ import { WebIO } from '@gltf-transform/core';
 import { Texture } from '../renderer/Texture.js';
 import { Mesh } from '../renderer/Mesh.js';
 import { ModelAsset } from '../renderer/ModelAsset.js';
+import { FirstPersonArm } from '../characters/FirstPersonArm.js';
 import { ObjParser } from './ObjParser.js';
 
 export class AssetManager {
@@ -163,7 +164,7 @@ export class AssetManager {
 
         this.totalAssets++;
         this.modelPromises[name] = this.gltfIO.read(src)
-            .then(document => ModelAsset.fromDocument(this.gl, document, options))
+            .then(document => (options?.viewArm ? FirstPersonArm : ModelAsset).fromDocument(this.gl, document, options))
             .then(model => {
                 this.models[name] = model;
                 return model;

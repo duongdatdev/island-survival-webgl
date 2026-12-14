@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 5
+|Người chơi|
+start
+:Tiếp cận tài nguyên hoặc rương;
+|Hệ thống Game|
+if (Có mục tiêu trong phạm vi?) then ([Có])
+ :Hiển thị gợi ý tương tác;
+ |Người chơi|
+ :Nhấn phím tương tác;
+ |Hệ thống Game|
+ :Thử giao vật phẩm vào túi,\nrương giao toàn bộ phần thưởng;
+ if (Giao thành công?) then ([Có])
+  :Thu hoặc cập nhật đối tượng,\nmở bản thiết kế nếu có;
+  :Cập nhật giao diện và thống kê;
+ else ([Không])
+  :Thông báo túi không đủ chỗ,\ngiữ nguyên vật phẩm ở nguồn;
+ endif
+else ([Không])
+ :Không hiển thị gợi ý thu thập;
+endif
+stop
+@enduml

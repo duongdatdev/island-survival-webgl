@@ -1,5 +1,7 @@
 # Cân bằng sinh tồn — 17/09/2026
 
+Campaign có đợt cân bằng kinh tế thức ăn riêng ngày 22/10/2026: xem [phân tích, nguồn tham khảo và thông số mới](BALANCE_CAMPAIGN.vi.md). Các chỉ số Classic dưới đây vẫn áp dụng.
+
 Mục tiêu: khám phá và dựng trại trước khi áp lực sinh tồn tăng; săn thú có lợi nhưng vẫn cần chuẩn bị. Đây là bộ chỉ số mặc định, cần chơi thử để đánh giá cảm giác và độ khó thực tế.
 
 ## Di chuyển và sinh tồn

@@ -93,6 +93,8 @@ export class Camera {
         return true;
     }
 
+    get pitch() { return this._smoothPitch; }
+
     setMode(name) {
         const next = this._states.get(name);
         if (!next || next === this._currentState) return;

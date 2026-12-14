@@ -14,6 +14,7 @@ import { SpatialGrid } from '../src/systems/SpatialGrid.js';
 import { getSleepPlan } from '../src/systems/SleepSystem.js';
 import { CAMPAIGN_BALANCE, CAMPAIGN_DIFFICULTY } from '../src/gameplay/CampaignDatabase.js';
 import { WreckSalvage } from '../src/systems/WreckSalvage.js';
+import { configureCampaignSurvival } from '../src/systems/CampaignSurvival.js';
 
 function fixture(difficulty = 'standard') {
     const c = Object.create(CampaignController.prototype); c.events = new GameEvents(); c.progress = new CampaignProgression(c.events);
@@ -32,8 +33,7 @@ function fixture(difficulty = 'standard') {
         _isPlayerInExposureWater: () => false, _updateExposureStatus() {}, _showNotification() {},
         weather: { elapsed: 0, currentWeather: 'rain', update(dt) { this.elapsed += dt; }, getGameplayEffects: () => ({ rainFactor: 1 }) },
         shelter: { covers: point => c.registry.sheltered(point) } };
-    c.scene.vitals.hungerDrainRate = CAMPAIGN_BALANCE.hungerDrainPerSecond * c.difficulty.metabolism;
-    c.scene.vitals.thirstDrainRate = CAMPAIGN_BALANCE.thirstDrainPerSecond * c.difficulty.metabolism;
+    configureCampaignSurvival(c.scene.vitals, c.scene.exposure, c.difficulty);
     c.scene.vitals.onGameOver = () => c.onDeath();
     const { structure: foundation } = c.registry.place('foundation', [0, 0, 0], 0, inventory);
     c.registry.place('roof', [0, 0, 0], 0, inventory, { parentId: foundation.id });
@@ -59,6 +59,17 @@ test('grounding a raised step cannot push the head through its low ceiling', () 
         assert.equal(c.collision.capsuleClear(s.player.position), true);
     }
     assert.ok(s.player.position[2] < -1.27);
+});
+
+test('drowning only damages the part of a frame spent without oxygen', () => {
+    const a = fixture(), b = fixture();
+    for (const c of [a, b]) {
+        c.oxygen = 0.5; c.scene.terrain.getHeight = () => -5;
+        c.scene.engine = { input: { isKeyDown: () => false } }; c.ui = { hint() {} }; c.swimY = -2;
+    }
+    a.afterMovement(1); b.afterMovement(0.5); b.afterMovement(0.5);
+    assert.equal(a.scene.vitals.health, 96);
+    assert.equal(a.scene.vitals.health, b.scene.vitals.health);
 });
 
 test('death interrupts held salvage without losing completed work or awarding its pending materials', () => {
@@ -130,6 +141,8 @@ test('real play time includes gameplay panels and their opening frame, while pau
 test('Campaign sleep stops on death and does not award a completed night; daytime rejection advances nothing', () => {
     const c = fixture(), s = c.scene; s.dayNight.timeOfDay = 0.5; c.sleep(); assert.equal(s.weather.elapsed, 0);
     s.dayNight.timeOfDay = 0.9; s.vitals.health = 0.001; s.exposure.warmth = 40; s.exposure.wetness = 40;
+    // Isolate the death interruption from weather tuning and roof insulation.
+    s.exposure.update = () => ({ damage: 0.1 });
     c.sleep(); assert.equal(c.deaths, 1); assert.equal(s.stats.nightsSurvived, 0); assert.equal(c.playSeconds, 123);
     assert.ok(s.weather.elapsed < 540); assert.equal(s.vitals._isGameOver, false);
 });

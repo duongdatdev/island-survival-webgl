@@ -3,6 +3,30 @@ import assert from 'node:assert/strict';
 
 import { ResourceManager } from '../src/systems/ResourceManager.js';
 import { DebrisManager } from '../src/systems/DebrisManager.js';
+import { Inventory } from '../src/systems/InventoryV2.js';
+import { InputManager } from '../src/core/InputManager.js';
+
+for (const kind of ['resource', 'debris']) {
+    test(`${kind} pickups obey the rebound interaction key and consume it once`, () => {
+        const input = new InputManager(null); input.setBinding('interact', 'KeyF', 0);
+        const inventory = new Inventory();
+        const manager = kind === 'resource' ? new ResourceManager() : new DebrisManager();
+        const entity = { resourceId: 'stone', resourceDef: { name: 'Stone', nameEn: 'Stone' },
+            debrisDef: { gives: { resourceId: 'stone', amount: 1 } },
+            update() {}, canPickup: () => true, distanceTo: () => 1, shouldRemove: () => false,
+            collect() { this.isCollected = true; } };
+        manager[kind === 'resource' ? 'worldResources' : 'debris'].push(entity);
+        manager._showNotification = () => {}; manager._updatePickupHint = () => {};
+        const update = () => manager.update(1 / 60, [0, 0, 0], inventory, input);
+        input.keys.KeyE = true; update();
+        assert.equal(inventory.getCount('stone'), 0);
+        assert.equal(entity.isCollected, undefined);
+        input.clearHeldInput(); input.keys.KeyF = true; update();
+        assert.equal(inventory.getCount('stone'), 1);
+        assert.equal(entity.isCollected, true);
+        assert.equal(input.isActionPressed('interact'), false);
+    });
+}
 
 function axeEquippedInventory(addCalls) {
     return {

@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam dpi 150
+skinparam ArrowThickness 1.3
+skinparam roundcorner 10
+skinparam ActivityDiamondFontSize 19
+skinparam padding 5
+|Người chơi|
+start
+:Mở quản lý thế giới;
+|Hệ thống Game|
+:Đọc và hiển thị danh sách;
+|Người chơi|
+:Chọn tạo thế giới,\nnhập tên, seed, chế độ, độ khó;
+|Hệ thống Game|
+:Kiểm tra cấu hình và tên trùng;
+if (Dữ liệu hợp lệ?) then ([Có])
+ :Ghi metadata thế giới mới;
+ if (Ghi thành công?) then ([Có])
+  :Cập nhật danh sách;
+ else ([Không])
+  :Thông báo lỗi lưu trữ;
+ endif
+else ([Không])
+ :Thông báo dữ liệu không hợp lệ;
+endif
+stop
+@enduml

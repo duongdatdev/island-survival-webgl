@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 180
+skinparam ArrowThickness 1.2
+skinparam roundcorner 8
+skinparam nodesep 22
+skinparam ranksep 25
+!pragma useVerticalIf on
+|Người chơi|
+start
+:Chọn công thức sản xuất;
+|Hệ thống Game|
+if (Đúng trạm, công thức mở,\nđủ nguyên liệu và hàng đợi còn chỗ?) then (Có)
+ :Trừ nguyên liệu bằng giao dịch;\nthêm job vào hàng đợi;
+ if (Có nhiên liệu và kho đầu ra còn chỗ?) then (Có)
+  :Xử lý job theo thời gian mô phỏng;
+  :Hoàn thành; chuyển sản phẩm\nvào kho đầu ra của trạm;
+  |Người chơi|
+  :Yêu cầu lấy thành phẩm;
+  |Hệ thống Game|
+  :Chuyển lượng túi có thể nhận;\ngiữ phần dư ở trạm;
+ else (Không)
+  :Giữ job ở trạng thái chờ;\nbáo thiếu nhiên liệu / kho đầy;
+  |Người chơi|
+  :Bổ sung nhiên liệu, lấy bớt đồ\nhoặc hủy job chưa hoàn thành;
+  |Hệ thống Game|
+  :Tiếp tục khi đủ điều kiện;\nhủy chỉ khi hoàn nguyên liệu được;
+ endif
+else (Không)
+ :Từ chối; giữ nguyên nguyên liệu;
+endif
+stop
+@enduml
